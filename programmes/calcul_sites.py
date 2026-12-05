@@ -34,7 +34,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 RE_ARABE = re.compile(r"[؀-ۿ]")
 RE_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
@@ -101,6 +101,7 @@ def main() -> int:
     ap.add_argument("--depot", required=True)
     ap.add_argument("--semaine", default="")
     ap.add_argument("--sortie", default="")
+    ap.add_argument("--registre", default="", help="chemin du registre des publications comptées (sur le Mac, dans le dossier du projet)")
     ap.add_argument("--enregistrer", action="store_true",
                     help="au moment du rapport : inscrire les publications comptées au registre (data/sites/registre.json)")
     a = ap.parse_args()
@@ -113,7 +114,7 @@ def main() -> int:
     fin = debut + timedelta(days=7)
 
     pubs, fiches = charger(depot)
-    chemin_registre = depot / "data" / "sites" / "registre.json"
+    chemin_registre = Path(a.registre) if a.registre else depot / "data" / "sites" / "registre.json"
     registre = json.loads(chemin_registre.read_text(encoding="utf-8")) if chemin_registre.exists() else {}
     cle_semaine = debut.strftime("%Y-%m-%d")
     ecartees = {"déjà comptée dans un autre rapport": 0, "menu ou page permanente": 0, "amorce sans date du site": 0, "autre domaine": 0,

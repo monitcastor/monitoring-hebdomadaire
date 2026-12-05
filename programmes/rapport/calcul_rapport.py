@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -112,9 +112,11 @@ def accessibilite(mesures: list[dict], domaines: dict) -> dict:
 
 
 # ------------------------------------------------------- sites : publications
-def publications_sites(depot: Path, debut: datetime) -> dict:
+def publications_sites(depot: Path, debut: datetime, dossier: Path) -> dict:
+    registre = dossier / "Donnees" / "registre_publications_sites.json"   # sur le Mac : persiste d'un rapport à l'autre
     sortie = subprocess.run([sys.executable, str(depot / "programmes" / "calcul_sites.py"), "--depot", str(depot),
-                             "--semaine", debut.strftime("%Y-%m-%d")], capture_output=True, text=True, check=True).stdout
+                             "--semaine", debut.strftime("%Y-%m-%d"), "--registre", str(registre)],
+                            capture_output=True, text=True, check=True).stdout
     return json.loads(sortie)
 
 
@@ -173,7 +175,7 @@ def main() -> int:
         "numero": f"{a.numero:04d}/المرصد",
         "semaine": {"debut": debut.strftime("%Y-%m-%d"), "fin": (fin - timedelta(days=1)).strftime("%Y-%m-%d")},
         "presse": presse(dossier, debut, fin),
-        "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut),
+        "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut, dossier),
                   "heures_mesurees": len({m["vu_a"][:13] for m in mesures}),
                   "premiere_mesure": min((m["vu_a"] for m in mesures), default=None)},
         "facebook": facebook(dossier, debut),
