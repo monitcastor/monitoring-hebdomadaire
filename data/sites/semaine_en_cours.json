@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-05 20:13:12",
+ "calcule_le": "2026-12-05 20:54:10",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -58,12 +58,17 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 0,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 2,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 2
+   },
    "douteux": 0
   },
   "8": {
@@ -338,6 +343,16 @@
  },
  "detail": [
   {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2030",
+   "titre": "كرو: معالي الوزير يؤدي زيارة لمحظرة ابن القاسم النموذجية",
+   "date": "2026-12-04 15:39:39",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
    "n": 24,
    "url": "https://habitat.gov.mr/ar/node/2608",
    "titre": "معالي الوزير يستعرض أمام لجنة المالية بالجمعية الوطنية بنود ميزانية القطاع لسنة 2027",
@@ -542,6 +557,16 @@
    "url": "https://mtnima.gov.mr/اختتام-الورشة-الوطنية-حولالسياسات-ال",
    "titre": "اختتام الورشة الوطنية حولالسياسات العمومية في مجال الذكاء الاصطناعي في موريتانيا",
    "date": "2026-12-05 15:30:50",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2031",
+   "titre": "كلمة معالي الوزير سيدي الحاج الداه ابّ عين خلال إشرافه على افتتاح الملتقي التكويني لصالح شيوخ المحاظر بكيفة",
+   "date": "2026-12-05 20:41:57",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
