@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-05 11:14:50",
+ "calcule_le": "2026-12-05 11:54:04",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -152,15 +152,15 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 15,
+   "publications": 9,
    "dont_bilingues": 3,
-   "arabe_seul": 11,
-   "francais_seul": 1,
+   "arabe_seul": 6,
+   "francais_seul": 0,
    "jours_publication": [
     "2026-12-05"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 15
+    "première détection (à 1 heure près)": 9
    },
    "douteux": 0
   },
@@ -300,12 +300,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-05"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "32": {
@@ -326,7 +330,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 0,
-  "hors semaine": 199
+  "hors semaine": 205
  },
  "detail": [
   {
@@ -431,66 +435,6 @@
   },
   {
    "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1493",
-   "titre": "إطلاق البوابة الرقمية للوظيفة العمومية والعمل عبر منصة خدماتي",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1492",
-   "titre": "La ministre de la Fonction publique et du Travail supervise l’ouverture d’une session de formation spécialisée sur l’aptitude médicale des gens de mer",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "fr",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1491",
-   "titre": "معالي وزيرة الوظيفة العمومية والعمل تشرف على افتتاح ورشة المصادقة الفنية على الاستراتيجية الوطنية لهجرة اليد العاملة والتنقل الدولي",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1490",
-   "titre": "وزيرة الوظيفة العمومية والعمل تقدم مشروع ميزانية القطاع 2027 أمام لجنة المالية بالجمعية الوطنية",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1489",
-   "titre": "وزيرة الوظيفة العمومية والعمل تعود لانواكشوط",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1488",
-   "titre": "وزيرة الوظيفة العمومية والعمل تجتمع مع المدير العام لمنظمة العمل الدولية",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
    "url": "https://fonctionpublique.gov.mr/ar/node/1467",
    "titre": "خدمة 01 منصة إيداع طلب معادلة الشهادات",
    "date": "2026-12-05 10:16:51",
@@ -575,6 +519,16 @@
    "titre": "الخطة السنوية لمشتريات القطاع 2026؛ بتاريخ 28 يناير 2026",
    "date": "2026-12-05 10:16:51",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/05/مفوض-حقوق-الإنسان-يتوجه-إلى-جنيف-6",
+   "titre": "مفوض حقوق الإنسان يتوجه إلى جنيف",
+   "date": "2026-12-05 11:27:30",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
