@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-05 10:54:25",
+ "calcule_le": "2026-12-05 11:14:50",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -153,8 +153,8 @@
   "16": {
    "domaine": "fonctionpublique.gov.mr",
    "publications": 15,
-   "dont_bilingues": 2,
-   "arabe_seul": 12,
+   "dont_bilingues": 3,
+   "arabe_seul": 11,
    "francais_seul": 1,
    "jours_publication": [
     "2026-12-05"
@@ -516,8 +516,8 @@
    "date": "2026-12-05 10:16:51",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://fonctionpublique.gov.mr/fr/node/1037",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 16,
