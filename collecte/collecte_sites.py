@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.3.2"
+VERSION = "1.3.3"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -132,6 +132,13 @@ def mesurer(domaine: str) -> tuple[dict, dict | None]:
         except urllib.error.HTTPError as e:
             m.update({"url_testee": url, "code_http": e.code})
             erreurs.append(f"{url} HTTP {e.code}")
+            try:   # une page d'erreur peut annoncer une maintenance (ex. Primature : 503 « الموقع قيد الصيانة »)
+                corps = e.read(200_000).decode("utf-8", "replace")
+                if MOTS_MAINTENANCE.search(texte(corps)[:3000]):
+                    m["maintenance"] = True
+                    m["titre_page"] = texte((RE_TITRE.search(corps) or [None, ""])[1])[:150]
+            except Exception:
+                pass
             break
         except Exception as e:
             erreurs.append(f"{url} {type(e).__name__}: {str(e)[:80]}")
@@ -474,7 +481,7 @@ def ecrire_tableau(debut: datetime, mesures: list[dict], nouvelles: list[dict]) 
         if m["accessible"]:
             etat = "✅ accessible"
         elif m.get("maintenance"):
-            etat = "⚠️ page de maintenance"
+            etat = "⚠️ page de maintenance" + (f" (erreur {m['code_http']})" if m.get("code_http") and m["code_http"] >= 400 else "")
         elif m.get("code_http"):
             etat = f"❌ erreur {m['code_http']}"
         else:
