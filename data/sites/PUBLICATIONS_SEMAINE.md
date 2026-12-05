@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 04/12/2026 au 10/12/2026
 
-*Calcul du 05/12/2026 à 05:19 (heure de Nouakchott), programme calcul_sites v1.0.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 05/12/2026 à 05:21 (heure de Nouakchott), programme calcul_sites v1.0.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -35,4 +35,4 @@
 | 31 | cdhahrsc.gov.mr | 0 | 0 | 0 | 0 |
 | 32 | csa.gov.mr | 0 | 0 | 0 | 0 |
 
-**Adresses écartées** : menu ou page permanente : 9 ; amorce sans date du site : 240 ; autre domaine : 10 ; doublon (même titre, même jour) : 0 ; hors semaine : 124
+**Adresses écartées** : menu ou page permanente : 9 ; amorce sans date du site : 221 ; autre domaine : 10 ; doublon (même titre, même jour) : 0 ; hors semaine : 143
