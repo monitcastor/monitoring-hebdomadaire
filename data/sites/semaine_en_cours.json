@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-05 16:54:22",
+ "calcule_le": "2026-12-05 17:12:07",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -264,16 +264,12 @@
   },
   "27": {
    "domaine": "masef.gov.mr",
-   "publications": 4,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 4,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-05"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 4
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "28": {
@@ -338,7 +334,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 0,
-  "hors semaine": 211
+  "hors semaine": 215
  },
  "detail": [
   {
@@ -547,46 +543,6 @@
    "titre": "اختتام الورشة الوطنية حولالسياسات العمومية في مجال الذكاء الاصطناعي في موريتانيا",
    "date": "2026-12-05 15:30:50",
    "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 27,
-   "url": "https://masef.gov.mr/index.php/ar/node/512",
-   "titre": "اعإعلان إيداع الترشحات لعضوية المرصد الوطني لحقوق المرأة والفتاة",
-   "date": "2026-12-05 16:53:07",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 27,
-   "url": "https://masef.gov.mr/index.php/ar/node/501",
-   "titre": "إعلان لصالح الاطفال ذوي الإعاقة بولاية لعصابة",
-   "date": "2026-12-05 16:53:07",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 27,
-   "url": "https://masef.gov.mr/index.php/ar/node/495",
-   "titre": "بلاغ لصالح مرضى القلب",
-   "date": "2026-12-05 16:53:07",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 27,
-   "url": "https://masef.gov.mr/index.php/ar/node/47",
-   "titre": "%27 من خريجي المدرسة الوطنية للإدارة و الصحافة و القضاء من النساء v2",
-   "date": "2026-12-05 16:53:07",
-   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
