@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -224,7 +224,7 @@ def lire_sitemap(base: str, corps: str, profondeur: int = 0) -> list[dict]:
 
 
 PARAMS_SUIVI = re.compile(r"^(?:utm_.*|fbclid|gclid|mc_cid|mc_eid)$", re.I)
-RE_ZONE = re.compile(r"<(nav|header|footer)\b.*?</\1>|<(?:ul|div)[^>]+(?:class|id)=[\"'][^\"']*(?:menu|navbar|nav-|breadcrumb)[^\"']*[\"'][^>]*>.*?</(?:ul|div)>", re.I | re.S)
+RE_ZONE = re.compile(r"<(nav|header|footer)\b.*?</\1>|<(?:ul|div)[^>]+(?:class|id)=[\"'][^\"']*(?:menu|nav|breadcrumb)[^\"']*[\"'][^>]*>.*?</(?:ul|div)>", re.I | re.S)
 
 
 def normaliser(url: str) -> str:
@@ -257,7 +257,8 @@ def liens_accueil(page: dict, domaine: str) -> list[dict]:
         p = urllib.parse.urlparse(url)
         if p.scheme not in ("http", "https") or not p.hostname or not p.hostname.endswith(domaine):
             continue
-        if EXCLUS_LIENS.search(url) or p.path.strip("/") in ("", "ar", "fr", "en", "index.php"):
+        # adresses d'article portées par la requête (?q=node/1827, ./?titre-de-l-article) : on garde la requête
+        if EXCLUS_LIENS.search(url) or (p.path.strip("/") in ("", "ar", "fr", "en", "index.php") and not p.query):
             continue
         titre = texte(contenu)
         # un article a en général un titre de plusieurs mots ou un chemin long
