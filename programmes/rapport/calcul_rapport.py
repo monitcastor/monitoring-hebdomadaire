@@ -139,8 +139,11 @@ def phrases_resume(r: dict) -> dict:
     pub = r["sites"]["publications"]["structures"]
     tot = sum(v["publications"] for v in pub.values())
     bil = sum(v["dont_bilingues"] for v in pub.values())
-    p["publications_sites"] = (f"نشرت المواقع الإلكترونية للقطاعات {nombre_nom(tot, 'منشور')} خلال الأسبوع، "
-                               f"منها {nombre_nom(bil, 'منشور')} باللغتين.")
+    if tot == 0:
+        p["publications_sites"] = "لم تُرصد أي منشورات جديدة على المواقع الإلكترونية للقطاعات خلال الأسبوع."
+    else:
+        p["publications_sites"] = (f"نشرت المواقع الإلكترونية للقطاعات {nombre_nom(tot, 'منشور')} خلال الأسبوع، "
+                                   + (f"منها {nombre_nom(bil, 'منشور')} باللغتين." if bil else "دون منشورات باللغتين."))
     cov = sum(v["couvertures"] for v in r["presse"]["structures"].values())
     p["presse"] = f"التغطية: رصدت المواقع الإخبارية الموريتانية الخاصة {nombre_nom(cov, 'تغطية')} ذات صلة بنشاط القطاعات خلال الأسبوع."
     return p
