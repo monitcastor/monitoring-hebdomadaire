@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.2.0",
- "calcule_le": "2026-12-05 07:40:06",
+ "calcule_le": "2026-12-05 07:54:22",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -79,8 +79,8 @@
   "9": {
    "domaine": "finances.gov.mr",
    "publications": 9,
-   "dont_bilingues": 6,
-   "arabe_seul": 3,
+   "dont_bilingues": 9,
+   "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-05"
@@ -342,8 +342,8 @@
    "date": "2026-12-05 07:38:49",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://finances.gov.mr/fr/node/900",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 9,
@@ -352,8 +352,8 @@
    "date": "2026-12-05 07:38:49",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://finances.gov.mr/fr/node/894",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 9,
@@ -362,8 +362,8 @@
    "date": "2026-12-05 07:38:49",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://finances.gov.mr/fr/node/881",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 9,
