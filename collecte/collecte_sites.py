@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -46,6 +46,7 @@ SITES = json.loads((Path(__file__).parent / "sites.json").read_text(encoding="ut
 DELAI_ACCESSIBILITE = 25          # secondes (règle de la note méthodologique)
 DELAI_SECONDAIRE = 15
 MAX_VUES_PAR_SITE = 4000
+MIN_ITEMS = 3                     # en dessous, le flux ou le plan est jugé non représentatif
 HEURES_POINTE = {10, 20}
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36 monitoring-hebdomadaire/" + VERSION)
@@ -65,6 +66,8 @@ EXCLUS_LIENS = re.compile(
 RE_LIEN = re.compile(r'<a\s[^>]*href\s*=\s*["\']([^"\'>\s]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
 RE_ALT_RSS = re.compile(r'<link[^>]+type=["\']application/(?:rss|atom)\+xml["\'][^>]*>', re.I)
 RE_HREF = re.compile(r'href=["\']([^"\']+)["\']', re.I)
+RE_META = re.compile(r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]+url=([^"\'>\s]+)', re.I)
+RE_JSLOC = re.compile(r'(?:window\.|document\.)?location(?:\.href)?\s*=\s*["\']([^"\']+)["\']', re.I)
 RE_TITRE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 
 
@@ -117,6 +120,14 @@ def mesurer(domaine: str) -> tuple[dict, dict | None]:
         try:
             page = ouvrir(url, DELAI_ACCESSIBILITE, verifier)
             m["url_testee"] = url
+            if len(page["corps"]) < 3000:
+                cible = RE_META.search(page["corps"]) or RE_JSLOC.search(page["corps"])
+                if cible:
+                    suite = ouvrir(urllib.parse.urljoin(page["url_finale"], html.unescape(cible.group(1))),
+                                   DELAI_ACCESSIBILITE, verifier)
+                    suite["ms"] += page["ms"]
+                    page = suite
+                    m["redirection_page"] = True
             break
         except urllib.error.HTTPError as e:
             m.update({"url_testee": url, "code_http": e.code})
@@ -244,7 +255,7 @@ def publications(domaine: str, page: dict | None) -> tuple[str, list[dict], list
             r = ouvrir(url, DELAI_SECONDAIRE)
             if "<rss" in r["corps"][:2000] or "<feed" in r["corps"][:2000]:
                 items = lire_rss(r["corps"])
-                if items:
+                if len(items) >= MIN_ITEMS:
                     return "rss:" + url, items, notes
         except Exception as e:
             notes.append(f"rss {url}: {type(e).__name__}")
@@ -254,7 +265,7 @@ def publications(domaine: str, page: dict | None) -> tuple[str, list[dict], list
             r = ouvrir(url, DELAI_SECONDAIRE)
             if "<urlset" in r["corps"][:3000] or "<sitemapindex" in r["corps"][:3000]:
                 items = lire_sitemap(base, r["corps"])
-                if items:
+                if len(items) >= MIN_ITEMS:
                     return "sitemap:" + url, items, notes
         except Exception as e:
             notes.append(f"sitemap {url}: {type(e).__name__}")
@@ -293,7 +304,11 @@ def main() -> int:
         m.update({"vu_a": debut.strftime(FMT), "heure_pointe": debut.hour in HEURES_POINTE})
         mesures.append(m)
         cle = str(site["n"])
-        amorce = cle not in etat["vues"]          # premier passage pour ce site
+        methode = m["methode_publications"].split(":")[0]
+        methodes = etat.setdefault("methodes", {})
+        amorce = cle not in etat["vues"] or (methode != "aucune" and methodes.get(cle) not in (None, methode))
+        if methode != "aucune":
+            methodes[cle] = methode
         vues = etat["vues"].setdefault(cle, {})
         n_nouv = 0
         for it in res["items"]:
