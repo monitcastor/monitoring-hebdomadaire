@@ -1,12 +1,12 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-05 10:16:51",
- "fin": "2026-12-05 10:18:02",
+ "debut": "2026-12-05 10:53:08",
+ "fin": "2026-12-05 10:54:25",
  "bilan": {
   "accessibles": 22,
   "sites": 30,
-  "nouvelles_publications": 27,
+  "nouvelles_publications": 0,
   "fiches_ouvertes": 6,
   "inaccessibles": [
    "primature.gov.mr",

@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-05 10:18:02",
+ "calcule_le": "2026-12-05 10:54:25",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -152,15 +152,15 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 17,
-   "dont_bilingues": 0,
-   "arabe_seul": 16,
+   "publications": 15,
+   "dont_bilingues": 2,
+   "arabe_seul": 12,
    "francais_seul": 1,
    "jours_publication": [
     "2026-12-05"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 17
+    "première détection (à 1 heure près)": 15
    },
    "douteux": 0
   },
@@ -326,7 +326,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 0,
-  "hors semaine": 197
+  "hors semaine": 199
  },
  "detail": [
   {
@@ -546,8 +546,8 @@
    "date": "2026-12-05 10:16:51",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://fonctionpublique.gov.mr/fr/node/1429",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 16,
@@ -556,8 +556,8 @@
    "date": "2026-12-05 10:16:51",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://fonctionpublique.gov.mr/fr/node/1426",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 16,
@@ -573,26 +573,6 @@
    "n": 16,
    "url": "https://fonctionpublique.gov.mr/ar/node/1410",
    "titre": "الخطة السنوية لمشتريات القطاع 2026؛ بتاريخ 28 يناير 2026",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1455",
-   "titre": "إعلان خاص بالمترجمين الفوريين المستقلين والتحريريين لصالح مفوضية الاتحاد الافريقي",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1423",
-   "titre": "إعلان: فتح باب الترشح لوظيفة مراقب داخلي بالمنظمة العربية للتنمية الإدارية",
    "date": "2026-12-05 10:16:51",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
