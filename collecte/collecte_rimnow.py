@@ -25,7 +25,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_rimnow.json"
@@ -136,6 +136,7 @@ def main() -> int:
             seuil = datetime.strptime(depuis, FMT).replace(tzinfo=timezone.utc)
             pages_max = 40
         lues = exclues = 0
+        debordement = False
         plus_recent = curseur
         for page in range(1, pages_max + 1):
             try:
@@ -158,8 +159,10 @@ def main() -> int:
                 plus_recent = max(plus_recent, d["publie_a"])
             if min(d["publie_a"] for d in depeches) < seuil:
                 break
+        else:
+            debordement = True   # toutes les pages lues sans atteindre le seuil : perte possible
         etat["curseurs"][lang] = plus_recent.strftime(FMT)
-        bilan[lang] = {"lues": lues, "exclues": exclues,
+        bilan[lang] = {"lues": lues, "exclues": exclues, "debordement": debordement,
                        "nouvelles": sum(1 for d in nouvelles if d["lang"] == lang)}
 
     # Lot du passage
@@ -190,6 +193,14 @@ def main() -> int:
         "lot": str(lot.relative_to(RACINE)) if lot else None,
         "bilan": bilan, "erreurs": erreurs,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Journal des passages (une ligne par passage) : sert à détecter les trous de collecte
+    journal = DONNEES / "journal_rimnow.tsv"
+    if not journal.exists():
+        journal.write_text("debut\tar_lues\tar_nouvelles\tar_debordement\tfr_lues\tfr_nouvelles\tfr_debordement\terreurs\n", encoding="utf-8")
+    with journal.open("a", encoding="utf-8") as f:
+        a, b = bilan.get("ar", {}), bilan.get("fr", {})
+        f.write("\t".join(str(x) for x in (debut.strftime(FMT), a.get("lues", 0), a.get("nouvelles", 0), int(a.get("debordement", False)),
+                                            b.get("lues", 0), b.get("nouvelles", 0), int(b.get("debordement", False)), len(erreurs))) + "\n")
     print(json.dumps({"bilan": bilan, "lot": str(lot) if lot else None, "erreurs": erreurs}, ensure_ascii=False))
     # Échec seulement si aucun des deux flux n'a pu être lu
     return 1 if len(erreurs) >= len(FLUX) and not nouvelles else 0

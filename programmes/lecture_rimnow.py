@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Lecture Rimnow — programme figé appelé par la tâche planifiée du Mac.
+
+Lit les lots déposés par la collecte GitHub depuis le curseur, retire les
+doublons et les médias publics, propose les structures candidates (recherche
+de mots du référentiel), signale les titres relevant d'une règle
+d'attribution, et vérifie qu'aucun trou de collecte n'a eu lieu.
+
+Usage :
+  python3 lecture_rimnow.py --depot DOSSIER_DU_DEPOT --apres "CURSEUR"
+         --referentiel referentiel_attribution.json
+         [--deja collecte_rimnow.jsonl]
+
+Le curseur porte sur l'heure de COLLECTE (vu_a), pas sur l'heure de
+publication : une dépêche collectée en retard n'est donc jamais perdue.
+Curseur vide = premier passage : lecture depuis le début de la semaine
+en cours (vendredi 00h00 UTC).
+
+Sortie (texte, sur la sortie standard) :
+  PERIODE: <de> -> <à>
+  ALERTE: aucune | <motif>
+  ## CANDIDATS
+  [n,n] source | titre | lien | publie: DATE | langue: ar|fr [| règle: …] [| FRONTIERE]
+  ## GOUVERNEMENT
+  source | titre | lien | publie: DATE | langue: … [| FRONTIERE]
+  BILAN: …
+  CURSEUR_SUIVANT: DATE
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+VERSION = "1.0.0"
+FMT = "%Y-%m-%d %H:%M:%S"
+ISO = "%Y-%m-%dT%H:%M:%SZ"
+TROU_MAX = timedelta(minutes=70)        # au-delà, un passage de collecte manque
+RETARD_MAX = timedelta(minutes=70)      # dernière collecte trop ancienne
+SOURCES_EXCLUES = {"329", "417", "602", "603"}   # AMI, AMI sport, TVM, Radio Mauritanie
+
+REGLES = [
+    ("porte-parole", re.compile(r"الناطق باسم الحكومة|الناطق الرسمي باسم الحكومة|ببانا|ببانه|Babana|[Pp]orte-parole du gouvernement")),
+    ("conseil des ministres", re.compile(r"مجلس الوزراء|[Cc]onseil des [Mm]inistres|الحكومة (?:تصادق|تقر|تصدق)")),
+    ("wali", re.compile(r"(?<![\u0600-\u06FF])(?:ال)?والي(?![\u0600-\u06FF])|\b[Ww]ali\b")),
+    ("gouvernement", re.compile(r"حكوم|[Gg]ouvernement")),
+]
+RE_GOUV = REGLES[-1][1]
+
+
+def utc(txt: str) -> datetime:
+    return datetime.strptime(txt, FMT).replace(tzinfo=timezone.utc)
+
+
+def iso(d: datetime) -> str:
+    return d.strftime(ISO)
+
+
+def lire_curseur(txt: str) -> datetime | None:
+    txt = (txt or "").strip()
+    if not txt:
+        return None
+    for f in (ISO, FMT):
+        try:
+            return datetime.strptime(txt, f).replace(tzinfo=timezone.utc)
+        except ValueError:
+            pass
+    raise SystemExit(f"CURSEUR illisible : {txt!r}")
+
+
+def debut_semaine(d: datetime) -> datetime:
+    """Vendredi 00h00 UTC précédant (ou égal à) d."""
+    jour = d.replace(hour=0, minute=0, second=0, microsecond=0)
+    return jour - timedelta(days=(jour.weekday() - 4) % 7)
+
+
+def norm(t: str) -> str:
+    t = re.sub(r"[ـً-ْ«»\"'“”‘’]", "", t or "")
+    return " ".join(t.lower().split())
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--depot", required=True)
+    ap.add_argument("--apres", default="")
+    ap.add_argument("--referentiel", required=True)
+    ap.add_argument("--deja", default="")
+    a = ap.parse_args()
+
+    depot = Path(a.depot)
+    maintenant = datetime.now(timezone.utc).replace(microsecond=0)
+    curseur = lire_curseur(a.apres)
+    depart = curseur or debut_semaine(maintenant)
+
+    ref = json.loads(Path(a.referentiel).read_text(encoding="utf-8"))
+    mots = [(d["n"], m) for d in ref["departements"] for m in d["mots"]]
+
+    deja = set()
+    if a.deja and Path(a.deja).exists():
+        for l in Path(a.deja).read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(l)
+                deja.add((norm(r.get("titre", "")), norm(r.get("source", ""))))
+                if r.get("empreinte"):
+                    deja.add(r["empreinte"])
+            except json.JSONDecodeError:
+                continue
+
+    # 1. Dépêches collectées après le curseur
+    items, max_vu = [], depart
+    for f in sorted((depot / "data" / "lots").glob("*/*.jsonl")):
+        for l in f.read_text(encoding="utf-8").splitlines():
+            d = json.loads(l)
+            vu = utc(d["vu_a"])
+            if vu <= depart:
+                continue
+            max_vu = max(max_vu, vu)
+            items.append(d)
+
+    # 2. Filtrage : médias publics, doublons, déjà enregistrés, trop anciens
+    vus, retenus, n_dbl, n_exc, n_anc = set(), [], 0, 0, 0
+    limite_ancien = debut_semaine(depart) - timedelta(hours=1)   # marge FRONTIERE
+    for d in sorted(items, key=lambda x: x["publie_a"]):
+        if d.get("source_id") in SOURCES_EXCLUES:
+            n_exc += 1
+            continue
+        if utc(d["publie_a"]) < limite_ancien:
+            n_anc += 1
+            continue
+        cle = (norm(d["titre"]), norm(d["source"]))
+        if cle in vus or cle in deja or d.get("empreinte") in deja:
+            n_dbl += 1
+            continue
+        vus.add(cle)
+        retenus.append(d)
+
+    # 3. Candidats par mots du référentiel ; titres « gouvernement » sans ministère nommé
+    candidats, gouv = [], []
+    for d in retenus:
+        t = d["titre"]
+        nums = sorted({n for n, m in mots if m in t})
+        regles = [nom for nom, rx in REGLES if rx.search(t)]
+        if nums or (regles and regles != ["gouvernement"]):
+            candidats.append((nums, regles, d))
+        elif RE_GOUV.search(t):
+            gouv.append(d)
+
+    # 4. Détection de perte
+    alertes = []
+    journal = depot / "data" / "journal_rimnow.tsv"
+    if journal.exists():
+        lignes = list(csv.DictReader(journal.open(encoding="utf-8"), delimiter="\t"))
+        passages = [utc(r["debut"]) for r in lignes]
+        if passages:
+            dernier = max(passages)
+            if maintenant - dernier > RETARD_MAX:
+                alertes.append(f"dernière collecte le {iso(dernier)} (plus de 70 minutes)")
+            fenetre = [p for p in passages if p > depart]
+            precedent = max([p for p in passages if p <= depart], default=None)
+            for p in fenetre:
+                if precedent and p - precedent > TROU_MAX:
+                    alertes.append(f"trou de collecte entre {iso(precedent)} et {iso(p)}")
+                precedent = p
+            for r in lignes:
+                if utc(r["debut"]) > depart and curseur is not None:
+                    if r["ar_debordement"] == "1" or r["fr_debordement"] == "1":
+                        alertes.append(f"débordement (pages insuffisantes) au passage {iso(utc(r['debut']))}")
+                    if r["erreurs"] not in ("0", ""):
+                        alertes.append(f"erreur de lecture au passage {iso(utc(r['debut']))}")
+    else:
+        alertes.append("journal des passages introuvable")
+
+    # 5. Sortie
+    print(f"LECTURE_RIMNOW v{VERSION}")
+    print(f"PERIODE: {iso(depart)} -> {iso(max_vu)}" + (" (premier passage : depuis le début de la semaine)" if curseur is None else ""))
+    print("ALERTE: " + ("; ".join(dict.fromkeys(alertes)) if alertes else "aucune"))
+    print("## CANDIDATS")
+    for nums, regles, d in candidats:
+        champs = [f"[{','.join(map(str, nums))}] {d['source']}", d["titre"], d["url"],
+                  f"publie: {iso(utc(d['publie_a']))}", f"langue: {d['lang']}"]
+        if regles:
+            champs.append("règle: " + ", ".join(regles))
+        if d.get("frontiere"):
+            champs.append("FRONTIERE")
+        print(" | ".join(champs))
+    print("## GOUVERNEMENT")
+    for d in gouv:
+        champs = [d["source"], d["titre"], d["url"], f"publie: {iso(utc(d['publie_a']))}", f"langue: {d['lang']}"]
+        if d.get("frontiere"):
+            champs.append("FRONTIERE")
+        print(" | ".join(champs))
+    print(f"BILAN: {len(items)} collectées, {n_exc} médias publics écartés, {n_dbl} doublons ou déjà enregistrées, "
+          f"{n_anc} trop anciennes, {len(candidats)} candidates, {len(gouv)} « gouvernement » sans ministère nommé")
+    print(f"CURSEUR_SUIVANT: {iso(max_vu)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
