@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-05 15:03:42",
+ "calcule_le": "2026-12-05 15:54:28",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -166,12 +166,16 @@
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-05"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "18": {
@@ -528,6 +532,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/05/مفوض-حقوق-الإنسان-يتوجه-إلى-جنيف-6",
    "titre": "مفوض حقوق الإنسان يتوجه إلى جنيف",
    "date": "2026-12-05 11:27:30",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 17,
+   "url": "https://mtnima.gov.mr/اختتام-الورشة-الوطنية-حولالسياسات-ال",
+   "titre": "اختتام الورشة الوطنية حولالسياسات العمومية في مجال الذكاء الاصطناعي في موريتانيا",
+   "date": "2026-12-05 15:30:50",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
