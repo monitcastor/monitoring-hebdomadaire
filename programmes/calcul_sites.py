@@ -34,7 +34,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 RE_ARABE = re.compile(r"[؀-ۿ]")
 RE_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
@@ -101,6 +101,8 @@ def main() -> int:
     ap.add_argument("--depot", required=True)
     ap.add_argument("--semaine", default="")
     ap.add_argument("--sortie", default="")
+    ap.add_argument("--enregistrer", action="store_true",
+                    help="au moment du rapport : inscrire les publications comptées au registre (data/sites/registre.json)")
     a = ap.parse_args()
     depot = Path(a.depot)
     sites = json.loads((depot / "collecte" / "sites.json").read_text(encoding="utf-8"))["sites"]
@@ -111,11 +113,17 @@ def main() -> int:
     fin = debut + timedelta(days=7)
 
     pubs, fiches = charger(depot)
-    ecartees = {"menu ou page permanente": 0, "amorce sans date du site": 0, "autre domaine": 0,
+    chemin_registre = depot / "data" / "sites" / "registre.json"
+    registre = json.loads(chemin_registre.read_text(encoding="utf-8")) if chemin_registre.exists() else {}
+    cle_semaine = debut.strftime("%Y-%m-%d")
+    ecartees = {"déjà comptée dans un autre rapport": 0, "menu ou page permanente": 0, "amorce sans date du site": 0, "autre domaine": 0,
                 "doublon (même titre, même jour)": 0, "hors semaine": 0}
     retenues = []
     for (n, u), d in pubs.items():
         fiche = fiches.get(u, {})
+        if registre.get(u) not in (None, cle_semaine):
+            ecartees["déjà comptée dans un autre rapport"] += 1
+            continue
         hote = re.sub(r"^https?://", "", u).split("/")[0]
         if not (hote == domaine.get(n) or hote.endswith("." + str(domaine.get(n)))):
             ecartees["autre domaine"] += 1
@@ -216,6 +224,13 @@ def main() -> int:
                     "paire": paire.get(p["url"], (None, None))[0], "preuve_paire": paire.get(p["url"], (None, None))[1]}
                    for p in uniques],
     }
+    if a.enregistrer:
+        for p in uniques:
+            registre.setdefault(p["url"], cle_semaine)
+            if p["url"] in paire:
+                registre.setdefault(paire[p["url"]][0], cle_semaine)
+        chemin_registre.parent.mkdir(parents=True, exist_ok=True)
+        chemin_registre.write_text(json.dumps(registre, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     texte = json.dumps(sortie, ensure_ascii=False, indent=1)
     if a.sortie:
         Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)

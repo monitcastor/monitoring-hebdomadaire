@@ -32,11 +32,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.3.3"
+VERSION = "1.4.0"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -46,6 +46,7 @@ SITES = json.loads((Path(__file__).parent / "sites.json").read_text(encoding="ut
 DELAI_ACCESSIBILITE = 25          # secondes (règle de la note méthodologique)
 DELAI_SECONDAIRE = 15
 MAX_VUES_PAR_SITE = 4000
+RECENT = (datetime.now(timezone.utc) - timedelta(days=10)).strftime("%Y-%m-%d %H:%M:%S")   # publications datées récentes : bilinguisme à vérifier
 MIN_ITEMS = 3                     # en dessous, le flux ou le plan est jugé non représentatif
 HEURES_POINTE = {10, 20}
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -234,6 +235,25 @@ PARAMS_SUIVI = re.compile(r"^(?:utm_.*|fbclid|gclid|mc_cid|mc_eid)$", re.I)
 RE_ZONE = re.compile(r"<(nav|header|footer)\b.*?</\1>|<(?:ul|div)[^>]+(?:class|id)=[\"'][^\"']*(?:menu|nav|breadcrumb)[^\"']*[\"'][^>]*>.*?</(?:ul|div)>", re.I | re.S)
 
 
+RE_OUVRANT_MENU = re.compile(r"<(nav|header|footer)\b|<(ul|div)\b[^>]*(?:class|id)=[\"'][^\"']*(?:menu|nav|breadcrumb)[^\"']*[\"']", re.I)
+
+
+def zones_menu(corps: str) -> list[tuple[int, int]]:
+    """Plages du code occupées par les menus, en tenant compte des listes imbriquées."""
+    zones = []
+    for m in RE_OUVRANT_MENU.finditer(corps):
+        balise = (m.group(1) or m.group(2)).lower()
+        rx = re.compile(rf"<(/?){balise}\b", re.I)
+        niveau, fin = 0, len(corps)
+        for t in rx.finditer(corps, m.start()):
+            niveau += -1 if t.group(1) else 1
+            if niveau == 0:
+                fin = t.end()
+                break
+        zones.append((m.start(), fin))
+    return zones
+
+
 def normaliser(url: str) -> str:
     """Forme unique d'une adresse : https, sans www, sans port, sans barre finale,
     sans paramètres de suivi, caractères décodés."""
@@ -256,7 +276,7 @@ def domaine_de(url: str) -> str:
 
 def liens_accueil(page: dict, domaine: str) -> list[dict]:
     sortie, vus = [], set()
-    zones = [(m.start(), m.end()) for m in RE_ZONE.finditer(page["corps"])]
+    zones = zones_menu(page["corps"])
     for m_lien in RE_LIEN.finditer(page["corps"]):
         href, contenu = m_lien.group(1), m_lien.group(2)
         dans_menu = any(a <= m_lien.start() < b for a, b in zones)
@@ -425,17 +445,25 @@ def main() -> int:
 
     # Fiches d'article : chaque publication sans date est ouverte une fois (6 par site et par passage)
     deja_fiche = etat.setdefault("fiches", {})
+    if not etat.get("revision_bilingue"):   # pages ouvertes avant la vérification des versions : à rouvrir
+        for f in sorted((DONNEES / "sites" / "fiches").glob("*/*.jsonl")):
+            for l in f.read_text(encoding="utf-8").splitlines():
+                d = json.loads(l)
+                if d.get("versions") and "version_verifiee" not in d:
+                    deja_fiche.pop(d["url_norm"], None)
+        etat["revision_bilingue"] = True
     a_ouvrir = []
     for f in sorted((DONNEES / "sites" / "publications").glob("*/*.jsonl")):
         for l in f.read_text(encoding="utf-8").splitlines():
             d = json.loads(l)
             u = d.get("url_norm") or normaliser(d["url"])
-            if not d.get("publie_a") and d.get("zone") != "menu" and u not in deja_fiche:
+            if d.get("zone") != "menu" and u not in deja_fiche and (not d.get("publie_a") or d["publie_a"] >= RECENT):
                 a_ouvrir.append((d["n"], d["url"], u))
     for it in nouvelles:
-        if not it.get("publie_a") and it.get("zone") != "menu" and it["url_norm"] not in deja_fiche:
+        if it.get("zone") != "menu" and it["url_norm"] not in deja_fiche and (not it.get("publie_a") or it["publie_a"] >= RECENT):
             a_ouvrir.append((it["n"], it["url"], it["url_norm"]))
     inaccessibles = {m["n"] for m in mesures if not m["accessible"]}
+    a_ouvrir = list(dict.fromkeys(a_ouvrir))
     par_site, choix = {}, []
     for n, url, u in reversed(a_ouvrir):            # les plus récentes d'abord
         if n in inaccessibles or par_site.get(n, 0) >= 6 or any(c[2] == u for c in choix):
