@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -341,8 +341,45 @@ def main() -> int:
     TRACE.write_text(json.dumps({"collecte": "sites", "version": VERSION, "debut": debut.strftime(FMT),
                                  "fin": maintenant().strftime(FMT), "bilan": bilan}, ensure_ascii=False, indent=1),
                      encoding="utf-8")
+    ecrire_tableau(debut, mesures, nouvelles)
     print(json.dumps(bilan, ensure_ascii=False))
     return 0
+
+
+def ecrire_tableau(debut: datetime, mesures: list[dict], nouvelles: list[dict]) -> None:
+    """Tableau lisible (Markdown, affiché par GitHub) du dernier passage."""
+    ok = sum(m["accessible"] for m in mesures)
+    l = [f"# Sites institutionnels — dernier passage : {debut.strftime('%d/%m/%Y à %H:%M')} (heure de Nouakchott)", "",
+         f"**{ok} sites accessibles sur {len(mesures)}.** Mise à jour automatique toutes les heures (minute 23).", "",
+         "| N° | Site | État | Temps de réponse | Certificat HTTPS | Relevé des publications | Nouvelles adresses |",
+         "|---|---|---|---|---|---|---|"]
+    for m in sorted(mesures, key=lambda x: x["n"]):
+        if m["accessible"]:
+            etat = "✅ accessible"
+        elif m.get("maintenance"):
+            etat = "⚠️ page de maintenance"
+        elif m.get("code_http"):
+            etat = f"❌ erreur {m['code_http']}"
+        else:
+            etat = "❌ pas de réponse en 25 s" if any("Timeout" in e for e in m.get("erreurs", [])) else "❌ inaccessible"
+        temps = f"{m['temps_ms'] / 1000:.1f} s".replace(".", ",") if m.get("temps_ms") else "—"
+        if m.get("cert_valide") is True:
+            cert = f"valide ({m['cert_jours_restants']} jours restants)"
+        elif m.get("cert_valide") is False:
+            cert = "❌ invalide"
+        else:
+            cert = "pas de HTTPS"
+        meth = {"rss": "flux RSS", "sitemap": "plan du site", "accueil": "page d'accueil"}.get(
+            m["methode_publications"].split(":")[0], "—")
+        l.append(f"| {m['n']} | {m['domaine']} | {etat} | {temps} | {cert} | {meth} | {m.get('nouvelles_publications', 0)} |")
+    recentes = [p for p in nouvelles if not p.get("amorce")]
+    l += ["", "## Nouvelles publications relevées à ce passage", ""]
+    if recentes:
+        l += [f"- n°{p['n']} {p['domaine']} : [{(p['titre'] or p['url'])[:120]}]({p['url']})" for p in recentes[:60]]
+    else:
+        l.append("Aucune nouvelle publication depuis le passage précédent.")
+    l += ["", "*Les adresses déjà en ligne au premier relevé (« amorce ») ne figurent pas ici.*"]
+    (DONNEES / "TABLEAU_SITES.md").write_text("\n".join(l) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
