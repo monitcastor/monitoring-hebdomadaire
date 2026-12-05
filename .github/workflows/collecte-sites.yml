@@ -1,0 +1,42 @@
+name: Collecte sites institutionnels
+
+on:
+  schedule:
+    - cron: "23 * * * *"        # toutes les heures (UTC = heure de Nouakchott)
+  workflow_dispatch: {}          # lancement manuel et secours cron-job.org
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte-sites
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collecter
+        run: python collecte/collecte_sites.py
+
+      - name: Enregistrer (5 tentatives)
+        run: |
+          git config user.name  "monitcastor-bot"
+          git config user.email "monitcastor-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Sites : passage $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "Tentative $i échouée, nouvelle synchronisation…"
+            sleep $((i * 7))
+            git pull --rebase -X theirs || { git rebase --abort; git pull --no-rebase -X ours; }
+          done
+          exit 1

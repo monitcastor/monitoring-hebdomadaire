@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Collecte horaire des 30 sites institutionnels.
+
+Pour chaque site, à chaque passage :
+  1. Mesure d'accessibilité : page d'accueil chargée en moins de 25 s,
+     code HTTP, temps de réponse, adresse finale (redirections), HTTPS,
+     validité et échéance du certificat, page de maintenance.
+  2. Relevé des publications, par ordre de préférence :
+     flux RSS -> plan du site (sitemap) -> liens de la page d'accueil.
+     Seules les adresses jamais vues sont écrites dans le lot.
+
+Sorties :
+  data/sites/mesures/AAAA-MM-JJ/HHMMSS.jsonl       (30 lignes par passage)
+  data/sites/publications/AAAA-MM-JJ/HHMMSS.jsonl  (nouvelles adresses)
+  data/etat_sites.json                             (adresses déjà vues)
+  data/derniere_execution_sites.json               (trace du passage)
+
+Heure de référence : UTC (= heure de Nouakchott). Bibliothèque standard
+Python uniquement.
+"""
+from __future__ import annotations
+
+import concurrent.futures as cf
+import html
+import json
+import re
+import socket
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+VERSION = "1.0.0"
+RACINE = Path(__file__).resolve().parent.parent
+DONNEES = RACINE / "data"
+ETAT = DONNEES / "etat_sites.json"
+TRACE = DONNEES / "derniere_execution_sites.json"
+SITES = json.loads((Path(__file__).parent / "sites.json").read_text(encoding="utf-8"))["sites"]
+
+DELAI_ACCESSIBILITE = 25          # secondes (règle de la note méthodologique)
+DELAI_SECONDAIRE = 15
+MAX_VUES_PAR_SITE = 4000
+HEURES_POINTE = {10, 20}
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/126.0 Safari/537.36 monitoring-hebdomadaire/" + VERSION)
+FMT = "%Y-%m-%d %H:%M:%S"
+
+MOTS_MAINTENANCE = re.compile(
+    r"maintenance|under construction|en construction|site (?:en|is) (?:cours|temporarily)|"
+    r"temporarily unavailable|service unavailable|coming soon|قيد الصيانة|تحت الصيانة|"
+    r"الموقع قيد الإنشاء|account suspended|this site can.t be reached|default web site page|"
+    r"index of /", re.I)
+CHEMINS_RSS = ["/feed", "/rss.xml", "/feed/", "/?feed=rss2", "/ar/rss.xml", "/fr/rss.xml", "/rss"]
+CHEMINS_SITEMAP = ["/sitemap.xml", "/sitemap_index.xml", "/wp-sitemap.xml"]
+EXCLUS_LIENS = re.compile(
+    r"\.(?:jpg|jpeg|png|gif|svg|webp|pdf|docx?|xlsx?|zip|rar|mp4|mp3|css|js|ico)(?:\?|$)|"
+    r"/(?:tag|tags|category|categories|categorie|author|page|search|login|user|wp-admin|"
+    r"wp-content|feed|contact|contactez|about|a-propos|sitemap)(?:/|$)|[?&](?:lang|page|s)=|#", re.I)
+RE_LIEN = re.compile(r'<a\s[^>]*href\s*=\s*["\']([^"\'>\s]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+RE_ALT_RSS = re.compile(r'<link[^>]+type=["\']application/(?:rss|atom)\+xml["\'][^>]*>', re.I)
+RE_HREF = re.compile(r'href=["\']([^"\']+)["\']', re.I)
+RE_TITRE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+
+
+def maintenant() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def texte(s: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
+
+
+def ouvrir(url: str, delai: float, verifier: bool = True):
+    ctx = ssl.create_default_context()
+    if not verifier:
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,fr;q=0.8"})
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
+    debut = time.monotonic()
+    with opener.open(req, timeout=delai) as r:
+        corps = r.read(3_000_000)
+        return {"code": r.status, "url_finale": r.geturl(), "corps": corps.decode("utf-8", "replace"),
+                "type": r.headers.get("Content-Type", ""), "ms": int((time.monotonic() - debut) * 1000)}
+
+
+def certificat(hote: str) -> dict:
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((hote, 443), timeout=10) as s:
+            with ctx.wrap_socket(s, server_hostname=hote) as t:
+                fin = datetime.strptime(t.getpeercert()["notAfter"], "%b %d %H:%M:%S %Y %Z").replace(tzinfo=timezone.utc)
+        return {"cert_valide": True, "cert_expire": fin.strftime("%Y-%m-%d"),
+                "cert_jours_restants": (fin - maintenant()).days}
+    except ssl.SSLCertVerificationError as e:
+        return {"cert_valide": False, "cert_erreur": (e.verify_message or str(e))[:120]}
+    except Exception as e:  # pas de HTTPS, port fermé, délai…
+        return {"cert_valide": None, "cert_erreur": type(e).__name__ + ": " + str(e)[:100]}
+
+
+def mesurer(domaine: str) -> tuple[dict, dict | None]:
+    """Retourne (mesure, page d'accueil ou None)."""
+    m = {"domaine": domaine}
+    m.update(certificat(domaine))
+    page, erreurs = None, []
+    essais = [("https://" + domaine + "/", True)]
+    if m.get("cert_valide") is False:
+        essais.append(("https://" + domaine + "/", False))
+    essais.append(("http://" + domaine + "/", True))
+    for url, verifier in essais:
+        try:
+            page = ouvrir(url, DELAI_ACCESSIBILITE, verifier)
+            m["url_testee"] = url
+            break
+        except urllib.error.HTTPError as e:
+            m.update({"url_testee": url, "code_http": e.code})
+            erreurs.append(f"{url} HTTP {e.code}")
+            break
+        except Exception as e:
+            erreurs.append(f"{url} {type(e).__name__}: {str(e)[:80]}")
+    if page:
+        titre = texte((RE_TITRE.search(page["corps"]) or [None, ""])[1])[:150]
+        maint = bool(MOTS_MAINTENANCE.search(titre)) or (
+            len(page["corps"]) < 4000 and bool(MOTS_MAINTENANCE.search(texte(page["corps"]))))
+        m.update({
+            "code_http": page["code"], "temps_ms": page["ms"], "url_finale": page["url_finale"],
+            "https_final": page["url_finale"].startswith("https://"),
+            "redirection_externe": urllib.parse.urlparse(page["url_finale"]).hostname not in (domaine, "www." + domaine),
+            "taille_octets": len(page["corps"].encode("utf-8")), "titre_page": titre, "maintenance": maint,
+        })
+        m["accessible"] = 200 <= page["code"] < 400 and not maint
+    else:
+        m["accessible"] = False
+    if erreurs:
+        m["erreurs"] = erreurs
+    return m, page
+
+
+def date_iso(valeur: str | None) -> str | None:
+    if not valeur:
+        return None
+    valeur = valeur.strip()
+    try:
+        d = parsedate_to_datetime(valeur)
+    except Exception:
+        try:
+            d = datetime.fromisoformat(valeur.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d.astimezone(timezone.utc).strftime(FMT)
+
+
+def local(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def lire_rss(corps: str) -> list[dict]:
+    racine = ET.fromstring(corps.encode("utf-8"))
+    sortie = []
+    for el in racine.iter():
+        if local(el.tag) not in ("item", "entry"):
+            continue
+        champs = {local(c.tag): c for c in el}
+        lien = champs.get("link")
+        url = (lien.text or "").strip() if lien is not None else ""
+        if lien is not None and not url:
+            url = lien.attrib.get("href", "")
+        quand = None
+        for cle in ("pubdate", "published", "updated", "date"):
+            if cle in champs:
+                quand = date_iso(champs[cle].text)
+                if quand:
+                    break
+        if url:
+            sortie.append({"url": url, "titre": texte(champs["title"].text if "title" in champs else ""),
+                           "publie_a": quand, "precision": "date_rss" if quand else "premiere_vue"})
+    return sortie
+
+
+def lire_sitemap(base: str, corps: str, profondeur: int = 0) -> list[dict]:
+    racine = ET.fromstring(corps.encode("utf-8"))
+    if local(racine.tag) == "sitemapindex" and profondeur == 0:
+        enfants = []
+        for sm in racine:
+            loc = next((c.text for c in sm if local(c.tag) == "loc"), None)
+            mod = next((c.text for c in sm if local(c.tag) == "lastmod"), None)
+            if loc:
+                enfants.append((date_iso(mod) or "", loc.strip()))
+        sortie = []
+        for _, loc in sorted(enfants, reverse=True)[:3]:   # les 3 sous-plans les plus récents
+            try:
+                sortie += lire_sitemap(base, ouvrir(loc, DELAI_SECONDAIRE)["corps"], 1)
+            except Exception:
+                pass
+        return sortie
+    sortie = []
+    for u in racine:
+        loc = next((c.text for c in u if local(c.tag) == "loc"), None)
+        mod = next((c.text for c in u if local(c.tag) == "lastmod"), None)
+        if loc:
+            q = date_iso(mod)
+            sortie.append({"url": loc.strip(), "titre": "", "publie_a": q,
+                           "precision": "lastmod_sitemap" if q else "premiere_vue"})
+    return sortie
+
+
+def liens_accueil(page: dict, domaine: str) -> list[dict]:
+    sortie, vus = [], set()
+    for href, contenu in RE_LIEN.findall(page["corps"]):
+        url = urllib.parse.urljoin(page["url_finale"], html.unescape(href)).split("#")[0]
+        p = urllib.parse.urlparse(url)
+        if p.scheme not in ("http", "https") or not p.hostname or not p.hostname.endswith(domaine):
+            continue
+        if EXCLUS_LIENS.search(url) or p.path.strip("/") in ("", "ar", "fr", "en", "index.php"):
+            continue
+        titre = texte(contenu)
+        # un article a en général un titre de plusieurs mots ou un chemin long
+        if len(titre) < 20 and len(p.path) < 25:
+            continue
+        if url not in vus:
+            vus.add(url)
+            sortie.append({"url": url, "titre": titre[:300], "publie_a": None, "precision": "premiere_vue"})
+    return sortie
+
+
+def publications(domaine: str, page: dict | None) -> tuple[str, list[dict], list[str]]:
+    if not page:
+        return "aucune", [], []
+    base = page["url_finale"]
+    notes = []
+    candidats = [urllib.parse.urljoin(base, h) for tag in RE_ALT_RSS.findall(page["corps"])
+                 for h in RE_HREF.findall(tag)[:1]]
+    candidats += [urllib.parse.urljoin(base, c) for c in CHEMINS_RSS]
+    for url in dict.fromkeys(candidats):
+        try:
+            r = ouvrir(url, DELAI_SECONDAIRE)
+            if "<rss" in r["corps"][:2000] or "<feed" in r["corps"][:2000]:
+                items = lire_rss(r["corps"])
+                if items:
+                    return "rss:" + url, items, notes
+        except Exception as e:
+            notes.append(f"rss {url}: {type(e).__name__}")
+    for chemin in CHEMINS_SITEMAP:
+        url = urllib.parse.urljoin(base, chemin)
+        try:
+            r = ouvrir(url, DELAI_SECONDAIRE)
+            if "<urlset" in r["corps"][:3000] or "<sitemapindex" in r["corps"][:3000]:
+                items = lire_sitemap(base, r["corps"])
+                if items:
+                    return "sitemap:" + url, items, notes
+        except Exception as e:
+            notes.append(f"sitemap {url}: {type(e).__name__}")
+    return "accueil", liens_accueil(page, domaine), notes
+
+
+def traiter(site: dict) -> dict:
+    try:
+        return _traiter(site)
+    except Exception as e:  # un site défaillant ne doit jamais bloquer les autres
+        return {"mesure": {"n": site["n"], "domaine": site["domaine"], "accessible": False,
+                           "methode_publications": "aucune",
+                           "erreurs": [f"interne {type(e).__name__}: {str(e)[:120]}"]}, "items": []}
+
+
+def _traiter(site: dict) -> dict:
+    debut = time.monotonic()
+    mesure, page = mesurer(site["domaine"])
+    methode, items, notes = publications(site["domaine"], page)
+    mesure.update({"n": site["n"], "methode_publications": methode})
+    if notes:
+        mesure["notes_publications"] = notes[:6]
+    mesure["duree_s"] = round(time.monotonic() - debut, 1)
+    return {"mesure": mesure, "items": items}
+
+
+def main() -> int:
+    debut = maintenant()
+    etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {"vues": {}}
+    with cf.ThreadPoolExecutor(max_workers=10) as ex:
+        resultats = list(ex.map(traiter, SITES))
+
+    mesures, nouvelles = [], []
+    for site, res in zip(SITES, resultats):
+        m = res["mesure"]
+        m.update({"vu_a": debut.strftime(FMT), "heure_pointe": debut.hour in HEURES_POINTE})
+        mesures.append(m)
+        cle = str(site["n"])
+        amorce = cle not in etat["vues"]          # premier passage pour ce site
+        vues = etat["vues"].setdefault(cle, {})
+        n_nouv = 0
+        for it in res["items"]:
+            if it["url"] in vues:
+                continue
+            vues[it["url"]] = debut.strftime(FMT)
+            n_nouv += 1
+            it.update({"n": site["n"], "domaine": site["domaine"], "vu_a": debut.strftime(FMT),
+                       "amorce": amorce, "methode": m["methode_publications"].split(":")[0]})
+            nouvelles.append(it)
+        m["nouvelles_publications"] = n_nouv
+        if len(vues) > MAX_VUES_PAR_SITE:
+            etat["vues"][cle] = dict(sorted(vues.items(), key=lambda kv: kv[1])[-MAX_VUES_PAR_SITE:])
+
+    jour, heure = debut.strftime("%Y-%m-%d"), debut.strftime("%H%M%S")
+    for nom, lignes in (("mesures", mesures), ("publications", nouvelles)):
+        if not lignes:
+            continue
+        dossier = DONNEES / "sites" / nom / jour
+        dossier.mkdir(parents=True, exist_ok=True)
+        with (dossier / f"{heure}.jsonl").open("w", encoding="utf-8") as f:
+            for l in lignes:
+                f.write(json.dumps(l, ensure_ascii=False) + "\n")
+
+    etat["version"] = VERSION
+    ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    bilan = {"accessibles": sum(m["accessible"] for m in mesures), "sites": len(mesures),
+             "nouvelles_publications": len(nouvelles),
+             "inaccessibles": [m["domaine"] for m in mesures if not m["accessible"]]}
+    TRACE.write_text(json.dumps({"collecte": "sites", "version": VERSION, "debut": debut.strftime(FMT),
+                                 "fin": maintenant().strftime(FMT), "bilan": bilan}, ensure_ascii=False, indent=1),
+                     encoding="utf-8")
+    print(json.dumps(bilan, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
