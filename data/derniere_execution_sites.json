@@ -1,13 +1,13 @@
 {
  "collecte": "sites",
  "version": "1.3.0",
- "debut": "2026-12-05 05:20:02",
- "fin": "2026-12-05 05:21:22",
+ "debut": "2026-12-05 05:21:42",
+ "fin": "2026-12-05 05:22:47",
  "bilan": {
   "accessibles": 22,
   "sites": 30,
   "nouvelles_publications": 0,
-  "fiches_ouvertes": 54,
+  "fiches_ouvertes": 47,
   "inaccessibles": [
    "primature.gov.mr",
    "majessc.gov.mr",
