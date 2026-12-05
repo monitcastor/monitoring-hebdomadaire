@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -24,7 +25,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_rimnow.json"
@@ -129,9 +130,14 @@ def main() -> int:
         curseur = (datetime.strptime(curseur_txt, FMT).replace(tzinfo=timezone.utc)
                    if curseur_txt else debut - timedelta(hours=24))
         seuil = curseur - MARGE
+        pages_max = PAGES_MAX
+        depuis = os.environ.get("RATTRAPAGE_DEPUIS", "").strip()
+        if depuis:  # rattrapage manuel : relire jusqu'à cette date (AAAA-MM-JJ HH:MM:SS)
+            seuil = datetime.strptime(depuis, FMT).replace(tzinfo=timezone.utc)
+            pages_max = 40
         lues = exclues = 0
         plus_recent = curseur
-        for page in range(1, PAGES_MAX + 1):
+        for page in range(1, pages_max + 1):
             try:
                 depeches = extraire(lire_page(gabarit.format(page=page)), lang)
             except RuntimeError as e:

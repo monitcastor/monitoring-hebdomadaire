@@ -3,7 +3,12 @@ name: Collecte Rimnow
 on:
   schedule:
     - cron: "7,37 * * * *"      # toutes les 30 minutes (UTC = heure de Nouakchott)
-  workflow_dispatch: {}          # lancement manuel
+  workflow_dispatch:             # lancement manuel
+    inputs:
+      rattrapage_depuis:
+        description: "Rattrapage : relire depuis (AAAA-MM-JJ HH:MM:SS, UTC). Vide = passage normal."
+        required: false
+        default: ""
   repository_dispatch:
     types: [collecte-rimnow]     # déclencheur de secours (cron-job.org)
 
@@ -26,6 +31,8 @@ jobs:
           python-version: "3.12"
 
       - name: Collecter
+        env:
+          RATTRAPAGE_DEPUIS: ${{ github.event.inputs.rattrapage_depuis }}
         run: python collecte/collecte_rimnow.py
 
       - name: Enregistrer le lot (5 tentatives)
