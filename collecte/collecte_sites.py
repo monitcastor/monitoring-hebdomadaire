@@ -399,7 +399,7 @@ def main() -> int:
         cle = str(site["n"])
         methode = m["methode_publications"].split(":")[0]
         methodes = etat.setdefault("methodes", {})
-        amorce = cle not in etat["vues"] or (methode != "aucune" and methodes.get(cle) not in (None, methode))
+        amorce = not etat["vues"].get(cle) or (methode != "aucune" and methodes.get(cle) not in (None, methode))
         if methode != "aucune":
             methodes[cle] = methode
         vues = etat["vues"].setdefault(cle, {})
