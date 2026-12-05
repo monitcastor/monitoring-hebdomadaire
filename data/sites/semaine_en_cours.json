@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.1.0",
- "calcule_le": "2026-12-05 05:27:04",
+ "calcule_le": "2026-12-05 05:39:16",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -188,12 +188,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 0,
+   "publications": 12,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 12,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-05"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 12
+   },
    "douteux": 0
   },
   "21": {
@@ -208,12 +212,16 @@
   },
   "23": {
    "domaine": "commerce.gov.mr",
-   "publications": 0,
+   "publications": 18,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 18,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-05"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 18
+   },
    "douteux": 0
   },
   "24": {
@@ -313,11 +321,11 @@
  },
  "douteux": [],
  "ecartees": {
-  "menu ou page permanente": 9,
-  "amorce sans date du site": 194,
+  "menu ou page permanente": 28,
+  "amorce sans date du site": 180,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 0,
-  "hors semaine": 170
+  "hors semaine": 184
  },
  "detail": [
   {
@@ -326,6 +334,306 @@
    "titre": "معالي الوزير يستعرض أمام لجنة المالية بالجمعية الوطنية بنود ميزانية القطاع لسنة 2027",
    "date": "2026-12-05 01:01:29",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?-برنامج-أولوياتي-الموسع-للرئيس-ـ-الصيد-=",
+   "titre": "برنامج أولوياتي الموسع للرئيس ـ الصيد",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?-عصرنة-الصيد-التقليدي-والشاطئي-=",
+   "titre": "عصرنة الصيد التقليدي والشاطئي",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تشرف-من-روصو-على-تدشين-منصتين-لوجستيتين-للشركة-الوطنية-لتوزيع-الأسماك-في-روصو-وألاك=",
+   "titre": "معالي الوزيرة تشرف من روصو على تدشين منصتين لوجستيتين للشركة الوطنية لتوزيع الأسماك في روصو وألاك",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-في-مكتبها-سفير-المملكة-المغربية=",
+   "titre": "معالي الوزيرة تستقبل في مكتبها سفير المملكة المغربية",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-في-مكتبها-السفير-التركي=",
+   "titre": "معالي الوزيرة تستقبل في مكتبها السفير التركي",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?افتتاح-ورشة-المصادقة-على-دراسة-سلاسل-القيمة-لقطاع-الصيد-وتربية-الأحياء-المائية-في-موريتانيا=",
+   "titre": "افتتاح ورشة المصادقة على دراسة سلاسل القيمة لقطاع الصيد وتربية الأحياء المائية في موريتانيا",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-سعادة-سفير-جمهورية-مصر-العربية=",
+   "titre": "معالي الوزيرة تستقبل سعادة سفير جمهورية مصر العربية",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-السفيرة-الإيطالية=",
+   "titre": "معالي الوزيرة تستقبل السفيرة الإيطالية",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستعرض-أمام-مجلس-الوزراء-أبرز-محاور-مشروع-اتفاقية-الصيد-الجديدة-بين-موريتانيا-والاتحاد-الأوروبي=",
+   "titre": "معالي الوزيرة تستعرض أمام مجلس الوزراء أبرز محاور مشروع اتفاقية الصيد الجديدة بين موريتانيا والاتحاد الأوروبي",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?fitiتقديم=",
+   "titre": "عرض مبادرة الشفافية في قطاع الصيد",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?أول-تقرير-لموريتانيا-في-إطار-مبادرة-الشفافية-في-مجال-الصيد-لسنة-2018=",
+   "titre": "تقارير مبادرة الشفافية",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?اللجنة-الفنية-للمرصد-426=",
+   "titre": "اللجنة الفنية للمرصد",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1827",
+   "titre": "بتعليمات سامية من فخامة رئيس الجمهورية وزارة التجارة والسياحة تطلق حملة وطنية لمراقبة الأسواق وحماية المستهلك",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1826",
+   "titre": "وزيرة التجارة تجتمع بأطر ومسؤولي القطاع وتحث على التقيد بتعليمات فخامة رئيس الجمهورية حول التصدي لانعكاسات الوضعية الدولية الراهنة",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1825",
+   "titre": "️ معالي الوزيرة تستقبل السفير البرازيلي في موريتانيا",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1824",
+   "titre": "وزيرة التجارة: معارض رمضان مكنت من بلوغ الأهداف المرسومة من قبل فخامة رئيس الجمهورية",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1823",
+   "titre": "فرق وزارة التجارة تتابع ضبط أسعار اللحوم يوم العيد",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1822",
+   "titre": "معالي الوزيرة تستقبل السفير الجزائري",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1821",
+   "titre": "فخامة رئيس الجمهورية يشرف على إطلاق معارض رمضان للمواد الغذائية المنظمة من طرف وزارة التجارة والسياحة",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1820",
+   "titre": "معالي الوزيرة تطلق حملة تفتيشية تستهدف الأسواق والمطاعم",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=caam",
+   "titre": "مركزية الشراء وتموين السوق",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1687",
+   "titre": "معالي الوزيرة تستقبل السفير الألماني",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1358",
+   "titre": "معالي الوزيرة رفقة معالي وزير التهديب، يتفقدان سير تكوين 500 شاب في الفندقة",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1330",
+   "titre": "المؤتمر الصحفي المتوج لاجتماع مجلس الوزراء",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1329",
+   "titre": "زيارة معالي الوزيرة لسوق الخضروات في انواكشوط",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1664",
+   "titre": "حصيلة عمل الحملة التحسيسية بالأسعار الجديدة",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1662",
+   "titre": "حصيلة عمل فرق حماية المستهلك لشهر أغشت2024",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1659",
+   "titre": "توقيع بروتوكول اتفاق يقضي بتخفيض أسعار المواد الأساسية",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1265",
+   "titre": "الصحراء وبيئات متنوعة",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 23,
+   "url": "https://commerce.gov.mr/?q=node/1267",
+   "titre": "الحظيرة الوطنية لحوض آركين",
+   "date": "2026-12-05 05:38:12",
+   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null

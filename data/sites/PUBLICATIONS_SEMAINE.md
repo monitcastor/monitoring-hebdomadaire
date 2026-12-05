@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 04/12/2026 au 10/12/2026
 
-*Calcul du 05/12/2026 à 05:27 (heure de Nouakchott), programme calcul_sites v1.1.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 05/12/2026 à 05:39 (heure de Nouakchott), programme calcul_sites v1.1.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -22,9 +22,9 @@
 | 17 | mtnima.gov.mr | 0 | 0 | 0 | 0 |
 | 18 | agriculture.gov.mr | 0 | 0 | 0 | 0 |
 | 19 | mmi.gov.mr | 0 | 0 | 0 | 0 |
-| 20 | peches.gov.mr | 0 | 0 | 0 | 0 |
+| 20 | peches.gov.mr | 12 | 0 | 1 | 0 |
 | 21 | elevage.gov.mr | 0 | 0 | 0 | 0 |
-| 23 | commerce.gov.mr | 0 | 0 | 0 | 0 |
+| 23 | commerce.gov.mr | 18 | 0 | 1 | 0 |
 | 24 | habitat.gov.mr | 1 | 0 | 1 | 0 |
 | 25 | transports.gov.mr | 0 | 0 | 0 | 0 |
 | 26 | culture.gov.mr | 0 | 0 | 0 | 0 |
@@ -35,4 +35,4 @@
 | 31 | cdhahrsc.gov.mr | 0 | 0 | 0 | 0 |
 | 32 | csa.gov.mr | 0 | 0 | 0 | 0 |
 
-**Adresses écartées** : menu ou page permanente : 9 ; amorce sans date du site : 194 ; autre domaine : 10 ; doublon (même titre, même jour) : 0 ; hors semaine : 170
+**Adresses écartées** : menu ou page permanente : 28 ; amorce sans date du site : 180 ; autre domaine : 10 ; doublon (même titre, même jour) : 0 ; hors semaine : 184
