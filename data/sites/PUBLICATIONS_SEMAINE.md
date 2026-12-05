@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 04/12/2026 au 10/12/2026
 
-*Calcul du 05/12/2026 à 16:07 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 05/12/2026 à 16:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -28,11 +28,11 @@
 | 24 | habitat.gov.mr | 1 | 0 | 1 | 0 |
 | 25 | transports.gov.mr | 0 | 0 | 0 | 0 |
 | 26 | culture.gov.mr | 0 | 0 | 0 | 0 |
-| 27 | masef.gov.mr | 0 | 0 | 0 | 0 |
+| 27 | masef.gov.mr | 4 | 0 | 1 | 0 |
 | 28 | environnement.gov.mr | 0 | 0 | 0 | 0 |
 | 29 | msgg.gov.mr | 0 | 0 | 0 | 0 |
 | 30 | taazour.mr | 0 | 0 | 0 | 0 |
 | 31 | cdhahrsc.gov.mr | 1 | 0 | 1 | 0 |
 | 32 | csa.gov.mr | 0 | 0 | 0 | 0 |
 
-**Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 32 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 0 ; hors semaine : 205
+**Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 49 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 0 ; hors semaine : 211
