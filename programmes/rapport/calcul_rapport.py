@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -174,7 +174,8 @@ def main() -> int:
         "semaine": {"debut": debut.strftime("%Y-%m-%d"), "fin": (fin - timedelta(days=1)).strftime("%Y-%m-%d")},
         "presse": presse(dossier, debut, fin),
         "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut),
-                  "heures_mesurees": len({m["vu_a"][:13] for m in mesures})},
+                  "heures_mesurees": len({m["vu_a"][:13] for m in mesures}),
+                  "premiere_mesure": min((m["vu_a"] for m in mesures), default=None)},
         "facebook": facebook(dossier, debut),
         "reference": json.loads(ref_f.read_text(encoding="utf-8")) if ref_f.exists() else None,
     }

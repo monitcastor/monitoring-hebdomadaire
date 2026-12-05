@@ -18,8 +18,9 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.0.0";
-const [, , fCalc, fTextes, fEntete, fSortie] = process.argv;
+const VERSION = "1.1.0";
+const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
+const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
 const T = fs.existsSync(fTextes) ? JSON.parse(fs.readFileSync(fTextes, "utf8")) : { resume: "", notes: {} };
 const NOMS = JSON.parse(fs.readFileSync(path.join(__dirname, "structures.json"), "utf8")).structures;
@@ -138,7 +139,8 @@ function pageGarde() {
     // Seuls champs saisis : la date et le numéro, sur les lignes prévues de l'en-tête
     cadre(7650, 1990, 1800, dateEnvoi),
     cadre(7300, 2360, 2700, C.numero),
-    para("", { after: 2600 }),
+    ...(ESSAI ? [para("نسخة تجريبية — ليست للإرسال", { size: 28, bold: true, color: K.rouge, align: AlignmentType.CENTER, before: 1400, after: 0 })] : []),
+    para("", { after: ESSAI ? 900 : 2600 }),
     para("التقرير الأسبوعي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 120, line: 520 }),
     para("لرصد الحضور الرقمي المؤسسي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 240, line: 520 }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 },
@@ -262,12 +264,17 @@ function accessibiliteSites() {
     lignes.push({ cellules: v.map((x, i) => cellule(x, L[i], { size: 15, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
   }
   const h = C.sites.heures_mesurees;
+  const pm = C.sites.premiere_mesure;   // première mesure de la semaine : si elle est tardive, la période manquante est signalée
+  const debutMesure = pm ? new Date(pm.replace(" ", "T") + "Z") : null;
+  const retard = debutMesure && (debutMesure - dt(debut)) > 2 * 3600 * 1000;
   return [
     bandeau("رابعا: إتاحة المواقع الإلكترونية للقطاعات"),
     para("يتم اختبار إتاحة المواقع الإلكترونية المؤسسية للقطاعات، مرة للساعة طوال أيام الأسبوع، ويتعزز رصد القياس عند الساعة العاشرة صباحا والساعة الثامنة مساء، بوصفهما وقتي ذروة.", { align: AlignmentType.JUSTIFIED }),
     para("الموقع «متاح» إذا عرض صفحته الرئيسية في أقل من 25 ثانية. وفي هذا السياق، يعتبر خضوع الموقع للصيانة عدم إتاحة.", { align: AlignmentType.JUSTIFIED }),
     para("تعد الملاحظات التالية معلومات عامة يمكن لأي زائر التحقق منها، ولا تتضمن أي اختبار أمني.", { align: AlignmentType.JUSTIFIED }),
-    para(`شمل القياس في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة في الأسبوع.`, { align: AlignmentType.JUSTIFIED }),
+    para(retard
+      ? `بدأ الرصد الآلي للمواقع الإلكترونية يوم ${dateLongue(pm.slice(0, 10))} عند الساعة ${pm.slice(11, 16)}؛ لذا تغطي نسب الإتاحة في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة، ولا تشمل منشورات الفترة السابقة إلا ما حدد الموقع تاريخ نشره.`
+      : `شمل القياس في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة في الأسبوع.`, { align: AlignmentType.JUSTIFIED }),
     tableau(L, lignes),
   ];
 }
@@ -308,7 +315,9 @@ function annexe() {
 }
 
 // ----------------------------------------------------------------- assemblage
-const enTete = new Header({ children: [para(`التقرير الأسبوعي لرصد الحضور الرقمي المؤسسي - ${PERIODE}`, { size: 16, color: K.gris, align: AlignmentType.LEFT })] });
+const enTete = new Header({ children: [
+  ...(ESSAI ? [para("نسخة تجريبية — ليست للإرسال", { size: 22, bold: true, color: K.rouge, align: AlignmentType.CENTER, after: 40 })] : []),
+  para(`التقرير الأسبوعي لرصد الحضور الرقمي المؤسسي - ${PERIODE}`, { size: 16, color: K.gris, align: AlignmentType.LEFT })] });
 const piedPage = new Footer({ children: [new Paragraph({ bidirectional: true, alignment: AlignmentType.CENTER, children: [
   ...runs(`العدد ${numeroCourt} - الصفحة `, { size: 16, color: K.gris }),
   new TextRun({ children: [PageNumber.CURRENT], size: 16, color: K.gris, font: { ascii: FR, hAnsi: FR, cs: AR } })] })] });
