@@ -36,7 +36,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 TROU_MAX = timedelta(minutes=70)        # au-delà, un passage de collecte manque
@@ -98,6 +98,8 @@ def main() -> int:
 
     ref = json.loads(Path(a.referentiel).read_text(encoding="utf-8"))
     mots = [(d["n"], m) for d in ref["departements"] for m in d["mots"]]
+    # Verrou (décision du 05/12/2026) : une expression exclue retire la structure des candidats
+    exclusions = {int(k): v for k, v in ref.get("exclusions", {}).items()}
 
     deja = set()
     if a.deja and Path(a.deja).exists():
@@ -142,7 +144,7 @@ def main() -> int:
     candidats, gouv = [], []
     for d in retenus:
         t = d["titre"]
-        nums = sorted({n for n, m in mots if m in t})
+        nums = sorted({n for n, m in mots if m in t and not any(x in t for x in exclusions.get(n, []))})
         regles = [nom for nom, rx in REGLES if rx.search(t)]
         if nums or (regles and regles != ["gouvernement"]):
             candidats.append((nums, regles, d))
