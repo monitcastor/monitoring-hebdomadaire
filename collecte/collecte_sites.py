@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -309,6 +309,21 @@ def fiche_article(url: str) -> dict:
     t = RE_OG_TITRE.search(corps) or RE_TITRE.search(corps)
     if t:
         f["titre_page"] = texte(t.group(1))[:300]
+    # Vérifier la version déclarée dans l'autre langue : elle doit exister et être
+    # réellement écrite dans cette langue (pas une page non traduite)
+    propre = "ar" if len(re.findall(r"[\u0600-\u06FF]", f.get("titre_page", ""))) >= len(re.findall(r"[A-Za-zÀ-ÿ]", f.get("titre_page", ""))) else "fr"
+    autre = "fr" if propre == "ar" else "ar"
+    cible = alt.get(autre)
+    if cible and cible != f["url_norm"]:
+        try:
+            v = ouvrir(cible, DELAI_SECONDAIRE)
+            tv = RE_OG_TITRE.search(v["corps"]) or RE_TITRE.search(v["corps"])
+            titre_v = texte(tv.group(1))[:300] if tv else ""
+            ecrit_ar = len(re.findall(r"[\u0600-\u06FF]", titre_v)) >= len(re.findall(r"[A-Za-zÀ-ÿ]", titre_v))
+            if titre_v and (ecrit_ar == (autre == "ar")) and titre_v != f.get("titre_page"):
+                f["version_verifiee"] = {"langue": autre, "url": cible, "titre": titre_v}
+        except Exception:
+            pass
     return f
 
 

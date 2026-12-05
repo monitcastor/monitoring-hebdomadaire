@@ -34,7 +34,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 RE_ARABE = re.compile(r"[؀-ۿ]")
 RE_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
@@ -138,7 +138,8 @@ def main() -> int:
             ecartees["hors semaine"] += 1
             continue
         retenues.append({"n": n, "url": u, "titre": titre, "date": date, "precision": precision,
-                         "langue": langue(titre, u), "versions": fiche.get("versions", {})})
+                         "langue": langue(titre, u), "versions": fiche.get("versions", {}),
+                         "version_verifiee": fiche.get("version_verifiee")})
 
     # Doublons : même structure, même titre, même jour
     vus, uniques = set(), []
@@ -167,6 +168,10 @@ def main() -> int:
         fr = [p for p in groupe if p["langue"] == "fr"]
         if len(ar) == 1 and len(fr) == 1:
             paire[ar[0]["url"]], paire[fr[0]["url"]] = (fr[0]["url"], "même adresse"), (ar[0]["url"], "même adresse")
+    for p in uniques:                            # a bis. version déclarée et vérifiée, même si l'autre
+        v = p.get("version_verifiee")            #        langue n'a pas été relevée séparément
+        if p["url"] not in paire and v and v["langue"] != p["langue"]:
+            paire[p["url"]] = (v["url"], "déclarée par le site et vérifiée")
     douteux = []                                 # c. indices : même jour, mêmes nombres
     seules = [p for p in uniques if p["url"] not in paire]
     for p in seules:
