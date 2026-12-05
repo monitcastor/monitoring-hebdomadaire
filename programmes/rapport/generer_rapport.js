@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -179,7 +179,6 @@ function resume() {
     para("يرصد هذا العمل الأسبوعي الحضورَ الرقمي المؤسسي للقطاعات الممثلة في خلية الاستشاريات الاتصالية التي يرأسها المستشار المكلف بالاتصال بديوان صاحب المعالي الوزير الأول، ويعرض نتائج القطاعات وفق ترتيبها البروتوكولي، دون تصنيفها حسب الأداء.", { align: AlignmentType.JUSTIFIED }),
     para(`يغطي التقرير الحالي الفترة الممتدة من ${PERIODE}، عبر ثلاث قنوات هي: الصفحات الرسمية للقطاعات على فيسبوك، ومواقعها الإلكترونية، والتغطيات المتعلقة بأنشطتها على المواقع الإخبارية الموريتانية الخاصة.`, { align: AlignmentType.JUSTIFIED }),
   ];
-  if (T.resume) out.push(para(T.resume, { align: AlignmentType.JUSTIFIED }));
   out.push(para("أبرز النتائج", { size: 26, bold: true, color: K.marine, before: 120 }));
   const P = C.phrases;
   const fbManque = C.facebook.etat === NAQ;
@@ -188,6 +187,7 @@ function resume() {
   [P.publications_sites, P.sites, P.presse].forEach((s) => s && items.push(s));
   items.forEach((s) => out.push(new Paragraph({ bidirectional: true, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80, line: 300 },
     numbering: { reference: "puces", level: 0 }, children: runs(s) })));
+  if (T.resume) out.push(para(T.resume, { align: AlignmentType.JUSTIFIED, before: 120 }));   // texte de l'agent, après les phrases chiffrées
   return out;
 }
 

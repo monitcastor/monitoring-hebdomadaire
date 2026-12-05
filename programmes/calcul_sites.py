@@ -34,7 +34,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 RE_ARABE = re.compile(r"[؀-ۿ]")
 RE_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
@@ -81,7 +81,7 @@ def cle_traduction(url: str) -> str | None:
 
 
 def charger(depot: Path):
-    sys.path.insert(0, str(depot / "collecte"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collecte"))   # code figé, pas celui du dépôt de données
     from collecte_sites import normaliser        # même mise en forme que la collecte
     pubs, fiches = {}, {}
     for f in sorted((depot / "data" / "sites" / "publications").glob("*/*.jsonl")):

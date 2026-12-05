@@ -11,7 +11,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -40,6 +40,8 @@ def main() -> int:
     ctl("aucun paragraphe commençant par « و »", not [p for p in paragraphes if re.match(r"\s*و\s", p)])
     ctl("aucun caractère de contrôle de direction", not re.search(r"[‪-‮⁦-⁩]", texte + redige))
     ctl("aucun —, · ou | dans le texte", not re.search(r"[—·|]", texte))
+    ctl("aucun « بلغ / يبلغ / ما عدده / مقابل » dans les textes rédigés",
+        not re.search(r"(?<![\u0600-\u06FF])(?:بلغ|يبلغ|بلغت|تبلغ|ما عدده|مقابل)(?![\u0600-\u06FF])", redige))
     ctl("signature « محمد المشري الرباني »", "محمد المشري الرباني" in texte)
     ctl("numéro du rapport en page de garde", C["numero"] in texte, C["numero"])
     fiches = re.findall(r"بطاقة (.+?)(?=المحور)", texte)
@@ -47,7 +49,8 @@ def main() -> int:
     ctl("aucun chiffre dans les textes rédigés", not re.search(r"[0-9٠-٩۰-۹]", redige))
     mots = [m for m in APPRECIATION if re.search(rf"(?<![؀-ۿ]){m}(?![؀-ۿ])", redige)]
     ctl("aucun mot d'appréciation dans les textes rédigés", not mots, "، ".join(mots))
-    ctl("aucune mention de Rimnow ou d'automatisation", not re.search(r"Rimnow|rimnow|موريتانيا الآن|ذكاء اصطناعي|الذكاء الاصطناعي|آلي", redige))
+    ctl("aucune mention de Rimnow ou d'automatisation",
+        not re.search(r"[Rr]imnow|موريتانيا الآن|الذكاء الاصطناعي|ذكاء اصطناعي|(?<![\u0600-\u06FF])(?:آلي|آليا|الآلي)(?![\u0600-\u06FF])", redige))
 
     echec = False
     for nom, ok, detail in res:

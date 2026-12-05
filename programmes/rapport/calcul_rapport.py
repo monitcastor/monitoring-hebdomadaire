@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent  # noqa: E402
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -107,7 +107,8 @@ def accessibilite(mesures: list[dict], domaines: dict) -> dict:
 # ------------------------------------------------------- sites : publications
 def publications_sites(depot: Path, debut: datetime, dossier: Path, figer: bool = False) -> dict:
     registre = dossier / "Donnees" / "registre_publications_sites.json"   # sur le Mac : persiste d'un rapport à l'autre
-    cmd = [sys.executable, str(depot / "programmes" / "calcul_sites.py"), "--depot", str(depot),
+    # le programme de calcul des sites est pris à côté de celui-ci (même version figée), jamais dans le dépôt de données
+    cmd = [sys.executable, str(Path(__file__).resolve().parent.parent / "calcul_sites.py"), "--depot", str(depot),
            "--semaine", debut.strftime("%Y-%m-%d"), "--registre", str(registre)]
     if figer:
         cmd.append("--enregistrer")
