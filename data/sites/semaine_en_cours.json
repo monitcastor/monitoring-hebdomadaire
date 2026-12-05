@@ -1,0 +1,334 @@
+{
+ "programme": "calcul_sites v1.0.0",
+ "calcule_le": "2026-12-05 05:19:35",
+ "semaine": {
+  "debut": "2026-12-04 00:00:00",
+  "fin": "2026-12-11 00:00:00"
+ },
+ "structures": {
+  "1": {
+   "domaine": "primature.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "2": {
+   "domaine": "majessc.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "3": {
+   "domaine": "justice.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "4": {
+   "domaine": "diplomatie.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "5": {
+   "domaine": "defense.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "7": {
+   "domaine": "affairesislamiques.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "8": {
+   "domaine": "economie.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "9": {
+   "domaine": "finances.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "10": {
+   "domaine": "mfpam.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "11": {
+   "domaine": "education.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "12": {
+   "domaine": "mesrs.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "13": {
+   "domaine": "sante.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "14": {
+   "domaine": "hydraulique.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "15": {
+   "domaine": "energies-petrole.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "16": {
+   "domaine": "fonctionpublique.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "17": {
+   "domaine": "mtnima.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "18": {
+   "domaine": "agriculture.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "19": {
+   "domaine": "mmi.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "20": {
+   "domaine": "peches.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "21": {
+   "domaine": "elevage.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "23": {
+   "domaine": "commerce.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "24": {
+   "domaine": "habitat.gov.mr",
+   "publications": 1,
+   "dont_bilingues": 0,
+   "arabe_seul": 1,
+   "francais_seul": 0,
+   "jours_publication": [
+    "2026-12-05"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
+   "douteux": 0
+  },
+  "25": {
+   "domaine": "transports.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "26": {
+   "domaine": "culture.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "27": {
+   "domaine": "masef.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "28": {
+   "domaine": "environnement.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "29": {
+   "domaine": "msgg.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "30": {
+   "domaine": "taazour.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "31": {
+   "domaine": "cdhahrsc.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  },
+  "32": {
+   "domaine": "csa.gov.mr",
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
+   "francais_seul": 0,
+   "jours_publication": [],
+   "precision": {},
+   "douteux": 0
+  }
+ },
+ "douteux": [],
+ "ecartees": {
+  "menu ou page permanente": 9,
+  "amorce sans date du site": 240,
+  "autre domaine": 10,
+  "doublon (même titre, même jour)": 0,
+  "hors semaine": 124
+ },
+ "detail": [
+  {
+   "n": 24,
+   "url": "https://habitat.gov.mr/ar/node/2608",
+   "titre": "معالي الوزير يستعرض أمام لجنة المالية بالجمعية الوطنية بنود ميزانية القطاع لسنة 2027",
+   "date": "2026-12-05 01:01:29",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  }
+ ]
+}
