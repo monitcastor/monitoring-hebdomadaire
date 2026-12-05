@@ -26,6 +26,9 @@ jobs:
       - name: Collecter
         run: python collecte/collecte_sites.py
 
+      - name: Calculer les publications de la semaine
+        run: python programmes/calcul_sites.py --depot . --sortie data/sites/semaine_en_cours.json
+
       - name: Enregistrer (5 tentatives)
         run: |
           git config user.name  "monitcastor-bot"

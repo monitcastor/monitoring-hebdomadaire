@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -223,9 +223,36 @@ def lire_sitemap(base: str, corps: str, profondeur: int = 0) -> list[dict]:
     return sortie
 
 
+PARAMS_SUIVI = re.compile(r"^(?:utm_.*|fbclid|gclid|mc_cid|mc_eid)$", re.I)
+RE_ZONE = re.compile(r"<(nav|header|footer)\b.*?</\1>|<(?:ul|div)[^>]+(?:class|id)=[\"'][^\"']*(?:menu|navbar|nav-|breadcrumb)[^\"']*[\"'][^>]*>.*?</(?:ul|div)>", re.I | re.S)
+
+
+def normaliser(url: str) -> str:
+    """Forme unique d'une adresse : https, sans www, sans port, sans barre finale,
+    sans paramètres de suivi, caractères décodés."""
+    p = urllib.parse.urlsplit(url.strip())
+    hote = (p.hostname or "").lower()
+    if hote.startswith("www."):
+        hote = hote[4:]
+    chemin = urllib.parse.unquote(p.path or "/")
+    if len(chemin) > 1:
+        chemin = chemin.rstrip("/")
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if not PARAMS_SUIVI.match(k)]
+    requete = urllib.parse.unquote(urllib.parse.urlencode(sorted(q)))
+    return "https://" + hote + chemin + ("?" + requete if requete else "")
+
+
+def domaine_de(url: str) -> str:
+    h = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+
 def liens_accueil(page: dict, domaine: str) -> list[dict]:
     sortie, vus = [], set()
-    for href, contenu in RE_LIEN.findall(page["corps"]):
+    zones = [(m.start(), m.end()) for m in RE_ZONE.finditer(page["corps"])]
+    for m_lien in RE_LIEN.finditer(page["corps"]):
+        href, contenu = m_lien.group(1), m_lien.group(2)
+        dans_menu = any(a <= m_lien.start() < b for a, b in zones)
         url = urllib.parse.urljoin(page["url_finale"], html.unescape(href)).split("#")[0]
         p = urllib.parse.urlparse(url)
         if p.scheme not in ("http", "https") or not p.hostname or not p.hostname.endswith(domaine):
@@ -238,13 +265,58 @@ def liens_accueil(page: dict, domaine: str) -> list[dict]:
             continue
         if url not in vus:
             vus.add(url)
-            sortie.append({"url": url, "titre": titre[:300], "publie_a": None, "precision": "premiere_vue"})
+            sortie.append({"url": url, "titre": titre[:300], "publie_a": None, "precision": "premiere_vue",
+                           "zone": "menu" if dans_menu else "contenu"})
     return sortie
+
+
+RE_DATES_CACHEES = [
+    re.compile(r'"datePublished"\s*:\s*"([^"]+)"'),
+    re.compile(r'<meta[^>]+(?:property|name)=["\'](?:article:published_time|og:published_time|date|DC\.date(?:\.issued)?|dcterms\.created|pubdate)["\'][^>]+content=["\']([^"\']+)', re.I),
+    re.compile(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:article:published_time|og:published_time|date|DC\.date)["\']', re.I),
+    re.compile(r'<time[^>]+datetime=["\']([^"\']+)', re.I),
+]
+RE_ALTERNATE = re.compile(r'<(?:link|a)\b[^>]*hreflang=["\'](ar|fr)[^"\']*["\'][^>]*>', re.I)
+RE_DATE_URL = re.compile(r"/(20\d\d)[/-](\d\d)[/-](\d\d)(?:/|$|-)")
+RE_OG_TITRE = re.compile(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', re.I)
+
+
+def fiche_article(url: str) -> dict:
+    """Ouvre la page d'une publication une seule fois : date cachée, versions
+    dans l'autre langue (hreflang), titre si la page d'accueil n'en donnait pas."""
+    f = {"url_norm": normaliser(url)}
+    m = RE_DATE_URL.search(urllib.parse.unquote(url))
+    if m:
+        f["date_cachee"], f["source_date"] = f"{m.group(1)}-{m.group(2)}-{m.group(3)} 00:00:00", "adresse"
+    try:
+        r = ouvrir(url, DELAI_SECONDAIRE)
+    except Exception as e:
+        f["erreur"] = type(e).__name__
+        return f
+    corps = r["corps"]
+    for rx in RE_DATES_CACHEES:
+        m = rx.search(corps)
+        if m and date_iso(m.group(1)):
+            f["date_cachee"], f["source_date"] = date_iso(m.group(1)), "code_page"
+            break
+    alt = {}
+    for tag in RE_ALTERNATE.finditer(corps):
+        h = RE_HREF.search(tag.group(0))
+        if h:
+            alt[tag.group(1).lower()] = normaliser(urllib.parse.urljoin(r["url_finale"], html.unescape(h.group(1))))
+    if alt:
+        f["versions"] = alt
+    t = RE_OG_TITRE.search(corps) or RE_TITRE.search(corps)
+    if t:
+        f["titre_page"] = texte(t.group(1))[:300]
+    return f
 
 
 def publications(domaine: str, page: dict | None) -> tuple[str, list[dict], list[str]]:
     if not page:
         return "aucune", [], []
+    if domaine_de(page["url_finale"]) != domaine:
+        return "redirection:" + domaine_de(page["url_finale"]), [], ["le site renvoie vers un autre domaine"]
     base = page["url_finale"]
     notes = []
     candidats = [urllib.parse.urljoin(base, h) for tag in RE_ALT_RSS.findall(page["corps"])
@@ -285,6 +357,8 @@ def _traiter(site: dict) -> dict:
     debut = time.monotonic()
     mesure, page = mesurer(site["domaine"])
     methode, items, notes = publications(site["domaine"], page)
+    items = [dict(it, url_norm=normaliser(it["url"])) for it in items
+             if domaine_de(it["url"]) == site["domaine"] or domaine_de(it["url"]).endswith("." + site["domaine"])]
     mesure.update({"n": site["n"], "methode_publications": methode})
     if notes:
         mesure["notes_publications"] = notes[:6]
@@ -294,7 +368,10 @@ def _traiter(site: dict) -> dict:
 
 def main() -> int:
     debut = maintenant()
-    etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {"vues": {}}
+    etat = json.loads(ETAT.read_text(encoding="utf-8")) if ETAT.exists() else {"vues": {}, "normalise": True}
+    if not etat.get("normalise"):   # migration v1.3.0 : clés des adresses déjà vues mises sous forme unique
+        etat["vues"] = {k: {normaliser(u): t for u, t in v.items()} for k, v in etat["vues"].items()}
+        etat["normalise"] = True
     with cf.ThreadPoolExecutor(max_workers=10) as ex:
         resultats = list(ex.map(traiter, SITES))
 
@@ -312,9 +389,9 @@ def main() -> int:
         vues = etat["vues"].setdefault(cle, {})
         n_nouv = 0
         for it in res["items"]:
-            if it["url"] in vues:
+            if it["url_norm"] in vues or it["url"] in vues:
                 continue
-            vues[it["url"]] = debut.strftime(FMT)
+            vues[it["url_norm"]] = debut.strftime(FMT)
             n_nouv += 1
             it.update({"n": site["n"], "domaine": site["domaine"], "vu_a": debut.strftime(FMT),
                        "amorce": amorce, "methode": m["methode_publications"].split(":")[0]})
@@ -323,8 +400,32 @@ def main() -> int:
         if len(vues) > MAX_VUES_PAR_SITE:
             etat["vues"][cle] = dict(sorted(vues.items(), key=lambda kv: kv[1])[-MAX_VUES_PAR_SITE:])
 
+    # Fiches d'article : chaque publication sans date est ouverte une fois (6 par site et par passage)
+    deja_fiche = etat.setdefault("fiches", {})
+    a_ouvrir = []
+    for f in sorted((DONNEES / "sites" / "publications").glob("*/*.jsonl")):
+        for l in f.read_text(encoding="utf-8").splitlines():
+            d = json.loads(l)
+            u = d.get("url_norm") or normaliser(d["url"])
+            if not d.get("publie_a") and d.get("zone") != "menu" and u not in deja_fiche:
+                a_ouvrir.append((d["n"], d["url"], u))
+    for it in nouvelles:
+        if not it.get("publie_a") and it.get("zone") != "menu" and it["url_norm"] not in deja_fiche:
+            a_ouvrir.append((it["n"], it["url"], it["url_norm"]))
+    inaccessibles = {m["n"] for m in mesures if not m["accessible"]}
+    par_site, choix = {}, []
+    for n, url, u in reversed(a_ouvrir):            # les plus récentes d'abord
+        if n in inaccessibles or par_site.get(n, 0) >= 6 or any(c[2] == u for c in choix):
+            continue
+        par_site[n] = par_site.get(n, 0) + 1
+        choix.append((n, url, u))
+    with cf.ThreadPoolExecutor(max_workers=10) as ex:
+        fiches = list(ex.map(lambda c: dict(fiche_article(c[1]), n=c[0], vu_a=debut.strftime(FMT)), choix))
+    for f in fiches:
+        deja_fiche[f["url_norm"]] = debut.strftime(FMT)
+
     jour, heure = debut.strftime("%Y-%m-%d"), debut.strftime("%H%M%S")
-    for nom, lignes in (("mesures", mesures), ("publications", nouvelles)):
+    for nom, lignes in (("mesures", mesures), ("publications", nouvelles), ("fiches", fiches)):
         if not lignes:
             continue
         dossier = DONNEES / "sites" / nom / jour
@@ -336,7 +437,7 @@ def main() -> int:
     etat["version"] = VERSION
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     bilan = {"accessibles": sum(m["accessible"] for m in mesures), "sites": len(mesures),
-             "nouvelles_publications": len(nouvelles),
+             "nouvelles_publications": len(nouvelles), "fiches_ouvertes": len(fiches),
              "inaccessibles": [m["domaine"] for m in mesures if not m["accessible"]]}
     TRACE.write_text(json.dumps({"collecte": "sites", "version": VERSION, "debut": debut.strftime(FMT),
                                  "fin": maintenant().strftime(FMT), "bilan": bilan}, ensure_ascii=False, indent=1),
