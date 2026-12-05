@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 04/12/2026 au 10/12/2026
 
-*Calcul du 05/12/2026 à 06:54 (heure de Nouakchott), programme calcul_sites v1.2.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 05/12/2026 à 07:40 (heure de Nouakchott), programme calcul_sites v1.2.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | 5 | defense.gov.mr | 0 | 0 | 0 | 0 |
 | 7 | affairesislamiques.mr | 0 | 0 | 0 | 0 |
 | 8 | economie.gov.mr | 0 | 0 | 0 | 0 |
-| 9 | finances.gov.mr | 0 | 0 | 0 | 0 |
+| 9 | finances.gov.mr | 9 | 6 | 1 | 0 |
 | 10 | mfpam.gov.mr | 0 | 0 | 0 | 0 |
 | 11 | education.gov.mr | 0 | 0 | 0 | 0 |
 | 12 | mesrs.gov.mr | 0 | 0 | 0 | 0 |

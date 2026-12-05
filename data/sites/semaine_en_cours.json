@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.2.0",
- "calcule_le": "2026-12-05 06:54:26",
+ "calcule_le": "2026-12-05 07:40:06",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -78,12 +78,16 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 0,
-   "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "publications": 9,
+   "dont_bilingues": 6,
+   "arabe_seul": 3,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-05"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 9
+   },
    "douteux": 0
   },
   "10": {
@@ -330,6 +334,96 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/900",
+   "titre": "وزارة العمل الاجتماعي - إطار النفقات على المدى المتوسط 2026-2028",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/894",
+   "titre": "بلاغ حول المعاشات التقاعدية",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/881",
+   "titre": "المشروع السنوي للأداء",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/876",
+   "titre": "التقرير الاقتصادي والمالي (ملحق بمشروع قانون المالية الأصلي لعام 2027 )",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/876",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/875",
+   "titre": "تقرير النفقات الجبائية لسنة 2025 ( ملحق بمشروع قانون المالية الأصلي لعام 2027)",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/875",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/893",
+   "titre": "وزارة المالية تستكمل برنامجاً تكوينيا حول استعاب مقاربة ميزانية البرامج",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/893",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/892",
+   "titre": "المفتشية العامة للمالية تعزز قدرات المكلفين بمتابعة وتقييم أداء البرامج الميزانوية",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/892",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/886",
+   "titre": "لجنة المالية بالجمعية الوطنية تعقد اجتماعاً لدراسة مشروع قانون المالية الأصلي لسنة 2027",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/886",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/DAAF",
+   "titre": "مديرية الشؤون الإدارية والمالية",
+   "date": "2026-12-05 07:38:49",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/DAAF",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
