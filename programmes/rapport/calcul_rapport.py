@@ -11,8 +11,8 @@ Entrées
   --depot     copie du dépôt GitHub (collectes publiques : sites, journal)
   --semaine   vendredi de début de semaine, AAAA-MM-JJ
   --numero    numéro du rapport (ex. 2 -> 0002/المرصد)
-  [--mesures-archive DOSSIER]  mesures horaires d'accessibilité d'une autre
-               source pour combler une période (décision au cas par cas)
+  [--figer]   au moment du rapport : inscrire les publications des sites comptées
+              au registre du Mac, pour qu'aucune ne compte dans deux rapports
 Sortie
   --sortie    fichier JSON
 """
@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent  # noqa: E402
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -66,17 +66,11 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
 
 
 # ------------------------------------------------------- sites : mesures
-def lire_mesures(dossier_mesures: Path, debut: datetime, fin: datetime, archive: bool = False) -> list[dict]:
+def lire_mesures(dossier_mesures: Path, debut: datetime, fin: datetime) -> list[dict]:
     out = []
     for f in sorted(dossier_mesures.glob("*/*.jsonl")):
         for l in f.read_text(encoding="utf-8").splitlines():
             d = json.loads(l)
-            if archive:   # format de l'ancienne chaîne
-                t = utc(d["t"])
-                d = {"n": d["n"], "vu_a": t.strftime(FMT), "accessible": bool(d.get("en_ligne")),
-                     "temps_ms": int(d["secondes"] * 1000) if d.get("en_ligne") and d.get("secondes") else None,
-                     "cert_expire": (d.get("certificat") or {}).get("expire", "")[:10] or None,
-                     "source": "archive"}
             t = utc(d["vu_a"])
             if debut <= t < fin:
                 out.append(d)
@@ -84,10 +78,10 @@ def lire_mesures(dossier_mesures: Path, debut: datetime, fin: datetime, archive:
 
 
 def accessibilite(mesures: list[dict], domaines: dict) -> dict:
-    # une seule mesure par site et par heure (la nôtre prime sur l'archive)
+    # une seule mesure par site et par heure (la première de l'heure)
     par_heure = {}
-    for m in sorted(mesures, key=lambda x: x.get("source") == "archive", reverse=True):
-        par_heure[(m["n"], m["vu_a"][:13])] = m
+    for m in sorted(mesures, key=lambda x: x["vu_a"]):
+        par_heure.setdefault((m["n"], m["vu_a"][:13]), m)
     res = {}
     for n, dom in domaines.items():
         ms = [m for (k, _), m in par_heure.items() if k == n]
@@ -106,17 +100,18 @@ def accessibilite(mesures: list[dict], domaines: dict) -> dict:
             "certificat_expire": certs[-1] if certs else None,
             "maintenance": sum(1 for m in ms if m.get("maintenance")),
             "redirection": next((m.get("url_finale") for m in ms if m.get("redirection_externe")), None),
-            "sources": sorted({m.get("source", "collecte") for m in ms}),
         }
     return res
 
 
 # ------------------------------------------------------- sites : publications
-def publications_sites(depot: Path, debut: datetime, dossier: Path) -> dict:
+def publications_sites(depot: Path, debut: datetime, dossier: Path, figer: bool = False) -> dict:
     registre = dossier / "Donnees" / "registre_publications_sites.json"   # sur le Mac : persiste d'un rapport à l'autre
-    sortie = subprocess.run([sys.executable, str(depot / "programmes" / "calcul_sites.py"), "--depot", str(depot),
-                             "--semaine", debut.strftime("%Y-%m-%d"), "--registre", str(registre)],
-                            capture_output=True, text=True, check=True).stdout
+    cmd = [sys.executable, str(depot / "programmes" / "calcul_sites.py"), "--depot", str(depot),
+           "--semaine", debut.strftime("%Y-%m-%d"), "--registre", str(registre)]
+    if figer:
+        cmd.append("--enregistrer")
+    sortie = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     return json.loads(sortie)
 
 
@@ -157,7 +152,7 @@ def main() -> int:
     ap.add_argument("--depot", required=True)
     ap.add_argument("--semaine", required=True)
     ap.add_argument("--numero", type=int, required=True)
-    ap.add_argument("--mesures-archive", default="")
+    ap.add_argument("--figer", action="store_true")
     ap.add_argument("--sortie", required=True)
     a = ap.parse_args()
     dossier, depot = Path(a.dossier), Path(a.depot)
@@ -166,8 +161,6 @@ def main() -> int:
     domaines = {s["n"]: s["domaine"] for s in json.loads((depot / "collecte" / "sites.json").read_text(encoding="utf-8"))["sites"]}
 
     mesures = lire_mesures(depot / "data" / "sites" / "mesures", debut, fin)
-    if a.mesures_archive:
-        mesures += lire_mesures(Path(a.mesures_archive), debut, fin, archive=True)
     ref_f = dossier / "Donnees" / "reference_rapport_0001.json"
     r = {
         "programme": f"calcul_rapport v{VERSION}",
@@ -175,7 +168,7 @@ def main() -> int:
         "numero": f"{a.numero:04d}/المرصد",
         "semaine": {"debut": debut.strftime("%Y-%m-%d"), "fin": (fin - timedelta(days=1)).strftime("%Y-%m-%d")},
         "presse": presse(dossier, debut, fin),
-        "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut, dossier),
+        "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut, dossier, a.figer),
                   "heures_mesurees": len({m["vu_a"][:13] for m in mesures}),
                   "premiere_mesure": min((m["vu_a"] for m in mesures), default=None)},
         "facebook": facebook(dossier, debut),

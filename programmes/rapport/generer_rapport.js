@@ -18,11 +18,17 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
 const T = fs.existsSync(fTextes) ? JSON.parse(fs.readFileSync(fTextes, "utf8")) : { resume: "", notes: {} };
+// Les textes de l'agent ne contiennent AUCUN chiffre (les phrases chiffrées sont écrites par les programmes)
+{
+  const tous = [T.resume || "", ...Object.values(T.notes || {})].join(" ");
+  if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(tous)) { console.error("REFUS : chiffre présent dans textes.json"); process.exit(2); }
+  if (/[\u202A-\u202E\u2066-\u2069]/.test(tous)) { console.error("REFUS : caractère de contrôle de direction dans textes.json"); process.exit(2); }
+}
 const NOMS = JSON.parse(fs.readFileSync(path.join(__dirname, "structures.json"), "utf8")).structures;
 
 // ----------------------------------------------------------------- couleurs (charte)
@@ -139,7 +145,7 @@ function pageGarde() {
     // Seuls champs saisis : la date et le numéro, sur les lignes prévues de l'en-tête
     cadre(7650, 1990, 1800, dateEnvoi),
     cadre(7300, 2360, 2700, C.numero),
-    ...(ESSAI ? [para("نسخة تجريبية — ليست للإرسال", { size: 28, bold: true, color: K.rouge, align: AlignmentType.CENTER, before: 1400, after: 0 })] : []),
+    ...(ESSAI ? [para("نسخة تجريبية، ليست للإرسال", { size: 28, bold: true, color: K.rouge, align: AlignmentType.CENTER, before: 1400, after: 0 })] : []),
     para("", { after: ESSAI ? 900 : 2600 }),
     para("التقرير الأسبوعي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 120, line: 520 }),
     para("لرصد الحضور الرقمي المؤسسي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 240, line: 520 }),
@@ -316,7 +322,7 @@ function annexe() {
 
 // ----------------------------------------------------------------- assemblage
 const enTete = new Header({ children: [
-  ...(ESSAI ? [para("نسخة تجريبية — ليست للإرسال", { size: 22, bold: true, color: K.rouge, align: AlignmentType.CENTER, after: 40 })] : []),
+  ...(ESSAI ? [para("نسخة تجريبية، ليست للإرسال", { size: 22, bold: true, color: K.rouge, align: AlignmentType.CENTER, after: 40 })] : []),
   para(`التقرير الأسبوعي لرصد الحضور الرقمي المؤسسي - ${PERIODE}`, { size: 16, color: K.gris, align: AlignmentType.LEFT })] });
 const piedPage = new Footer({ children: [new Paragraph({ bidirectional: true, alignment: AlignmentType.CENTER, children: [
   ...runs(`العدد ${numeroCourt} - الصفحة `, { size: 16, color: K.gris }),
