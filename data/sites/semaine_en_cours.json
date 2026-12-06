@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-06 22:09:00",
+ "calcule_le": "2026-12-06 22:54:26",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -269,12 +269,16 @@
   },
   "27": {
    "domaine": "masef.gov.mr",
-   "publications": 0,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 2,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-06"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 2
+   },
    "douteux": 0
   },
   "28": {
@@ -339,7 +343,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 1,
-  "hors semaine": 215
+  "hors semaine": 221
  },
  "detail": [
   {
@@ -568,6 +572,26 @@
    "titre": "كلمة معالي الوزير سيدي الحاج الداه ابّ عين خلال إشرافه على افتتاح الملتقي التكويني لصالح شيوخ المحاظر بكيفة",
    "date": "2026-12-05 20:41:57",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 27,
+   "url": "https://masef.gov.mr/ar/node/528",
+   "titre": "تهنئة معالي وزيرة العمل الاجتماعي والطفولة والأسرة بمناسبة عيد الفطر المبارك.",
+   "date": "2026-12-06 22:53:08",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 27,
+   "url": "https://masef.gov.mr/ar/node/527",
+   "titre": "الأمين العام يواصل تفقد سير عملية تسليم المبالغ النقدية للمستفيدين من برنامج \"تضامنية رمضان 2025\"",
+   "date": "2026-12-06 22:53:08",
+   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
