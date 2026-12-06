@@ -3,6 +3,8 @@
 
 Usage : python3 controles.py BROUILLON.docx CALCULS.json TEXTES.json
 Affiche une ligne par contrôle (OK / ECHEC) et sort avec le code 1 si un contrôle échoue.
+Les lignes AVIS (même moule de phrase repris dans beaucoup de paragraphes) n'ont pas d'effet sur le
+résultat : elles signalent des passages à relire pour le Standard d'humanisation des livrables.
 """
 from __future__ import annotations
 
@@ -11,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -40,8 +42,10 @@ def main() -> int:
     ctl("aucun paragraphe commençant par « و »", not [p for p in paragraphes if re.match(r"\s*و\s", p)])
     ctl("aucun caractère de contrôle de direction", not re.search(r"[‪-‮⁦-⁩]", texte + redige))
     ctl("aucun —, · ou | dans le texte", not re.search(r"[—·|]", texte))
-    ctl("aucun « بلغ / يبلغ / ما عدده / مقابل » dans les textes rédigés",
-        not re.search(r"(?<![\u0600-\u06FF])(?:بلغ|يبلغ|بلغت|تبلغ|ما عدده|مقابل)(?![\u0600-\u06FF])", redige))
+    ctl("aucun « بلغ / يبلغ / ما عدده / مقابل » dans le document",
+        not re.search(r"(?<![\u0600-\u06FF])(?:بلغ|يبلغ|بلغت|تبلغ|ما عدده|مقابل)(?![\u0600-\u06FF])", texte))
+    comptes = re.findall(r"(?<![0-9.,%])[012] (?:منشور|تفاعل|تغطي|صفح|موقع|قطاع|متابع)", texte)
+    ctl("aucun « 0 », « 1 » ou « 2 » en chiffre devant un nom compté", not comptes, "، ".join(sorted(set(comptes))))
     ctl("signature « محمد المشري الرباني »", "محمد المشري الرباني" in texte)
     ctl("numéro du rapport en page de garde", C["numero"] in texte, C["numero"])
     fiches = re.findall(r"بطاقة (.+?)(?=المحور)", texte)
@@ -49,14 +53,25 @@ def main() -> int:
     ctl("aucun chiffre dans les textes rédigés", not re.search(r"[0-9٠-٩۰-۹]", redige))
     mots = [m for m in APPRECIATION if re.search(rf"(?<![؀-ۿ]){m}(?![؀-ۿ])", redige)]
     ctl("aucun mot d'appréciation dans les textes rédigés", not mots, "، ".join(mots))
-    ctl("aucune mention de Rimnow ou d'automatisation",
-        not re.search(r"[Rr]imnow|موريتانيا الآن|الذكاء الاصطناعي|ذكاء اصطناعي|(?<![\u0600-\u06FF])(?:آلي|آليا|الآلي)(?![\u0600-\u06FF])", redige))
+    ctl("aucune mention de Rimnow ou d'automatisation dans le document",
+        not re.search(r"[Rr]imnow|موريتانيا الآن|الذكاء الاصطناعي|ذكاء اصطناعي|(?<![\u0600-\u06FF])(?:آلي|آليا|الآلي)(?![\u0600-\u06FF])", texte + redige))
+
+    # Avis (sans effet sur le résultat) : même moule de phrase repris dans beaucoup de fiches. Les chiffres
+    # sont neutralisés pour comparer les moules ; la phrase imposée « لم تُرصد معطيات كافية » est exclue.
+    moules = {}
+    for ph in re.split(r"(?<=[.؛])\s+", " ".join(paragraphes)):
+        m = re.sub(r"[0-9][0-9.,]*", "#", ph.strip())
+        if len(m) > 30 and "معطيات كافية" not in m and not m.startswith(("بطاقة", "المحور")):
+            moules[m] = moules.get(m, 0) + 1
+    avis = [(k, m) for m, k in moules.items() if k >= 6]
 
     echec = False
     for nom, ok, detail in res:
         print(("OK     " if ok else "ECHEC  ") + nom + (f" ({detail})" if detail and not ok else ""))
         echec |= not ok
-    print(f"CONTROLES v{VERSION} : {'ECHEC' if echec else 'TOUS OK'}")
+    for k, m in sorted(avis, reverse=True):
+        print(f"AVIS   même moule de phrase dans {k} paragraphes : « {m[:90]} »")
+    print(f"CONTROLES v{VERSION} : {'ECHEC' if echec else 'TOUS OK'}" + (f" ({len(avis)} avis de répétition)" if avis else ""))
     return 1 if echec else 0
 
 

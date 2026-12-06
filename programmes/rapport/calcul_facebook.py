@@ -31,9 +31,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from accords import milliers, nombre_nom, pourcent  # noqa: E402
+from accords import milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
 SIX_JOURS = timedelta(hours=144)
@@ -171,16 +171,6 @@ def compteurs(l: dict) -> tuple[int, int, int] | None:
     if all(v is None for v in vals):
         return None
     return tuple(int(v or 0) for v in vals)
-
-
-DUEL_ACC = {"منشور": "منشورين", "تفاعل": "تفاعلين", "متابع": "متابعَين", "صفحة": "صفحتين"}
-
-
-def nombre_objet(n: int, nom: str) -> str:
-    """Comme nombre_nom, mais au cas direct (complément d'objet) : 2 -> duel accusatif (« منشورين »)."""
-    if abs(int(n)) == 2 and nom in DUEL_ACC:
-        return DUEL_ACC[nom]
-    return nombre_nom(n, nom)
 
 
 def mediane(valeurs: list[float]) -> str:
@@ -364,7 +354,7 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             "nom_change": bool(ident.get(n) and ident_prec.get(n) and ident[n]["nom_affiche"] != ident_prec[n]["nom_affiche"]),
             "couverture_cloture": (cov_jeudi.get(n) or {}).get("statut"),
         }
-        e["phrase"] = phrase_structure(e)
+        e["phrase"] = phrase_structure(e, n)
         struct[str(n)] = e
 
         if dispo_S:
@@ -392,21 +382,51 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
 
 
 # ---------------------------------------------------------------- phrases (écrites par le programme)
-def phrase_structure(e: dict) -> str:
-    if e["publications"] is None:
+def _variation_nulle(v: str) -> bool:
+    return v in ("%0,00", "%0,00+", "%0,00-")
+
+
+def _abonnes(e: dict, n: int) -> str:
+    """Fin de phrase sur l'audience ; deux tournures équivalentes, choisies selon le numéro de la structure."""
+    v = e.get("variation")
+    if e.get("abonnes") is None:
         return ""
-    morceaux = []
-    if e["publications"] == 0:
-        morceaux.append("لم تنشر صفحة القطاع على فيسبوك أي منشور خلال الأسبوع.")
+    if v in (None, NAQ):
+        return f"، ويتابع الصفحة عند الإغلاق {quantite(e['abonnes'], 'متابع')}"
+    if _variation_nulle(v):
+        return "، دون أي تغير في عدد متابعي الصفحة"
+    return (f"، وتغير عدد متابعي الصفحة بنسبة {v}" if (n // 2) % 2 == 0 else f"، مع تغير في عدد متابعي الصفحة قدره {v}")
+
+
+def phrase_structure(e: dict, n: int) -> str:
+    """Phrase Facebook de la fiche, dans la manière des fiches du rapport 1 : une phrase liée
+    (production, interactions, audience) plutôt qu'une suite de phrases sur un même moule.
+    Le choix entre tournures équivalentes dépend du numéro de la structure : même entrée, même texte."""
+    p = e.get("publications")
+    if p is None:
+        if e.get("abonnes") is not None and e.get("variation") not in (None, NAQ):
+            return "تعذر رصد منشورات صفحة القطاع على فيسبوك هذا الأسبوع" + _abonnes(e, n) + "."
+        return "لم تُرصد معطيات صفحة القطاع على فيسبوك هذا الأسبوع."
+    if p == 0:
+        debut = ("لم تنشر صفحة القطاع على فيسبوك أي منشور خلال الأسبوع" if n % 2
+                 else "خلت صفحة القطاع على فيسبوك من أي منشور جديد طوال الأسبوع")
+        return debut + _abonnes(e, n) + "."
+    P = quantite(p, "منشور", objet=True)
+    i, t = e.get("interactions"), e.get("taux_median")
+    taux = ""
+    if isinstance(t, str) and t.startswith("%") and i:
+        taux = (f"، بنسبة تفاعل قدرها {t}" if e.get("publications_mesurees") == 1 else f"، بوسيط نسبة تفاعل قدره {t}")
+    if i is None:
+        s = f"نشرت صفحة القطاع على فيسبوك {P} خلال الأسبوع، ولم يتسنّ قياس تفاعلاتها عند الإغلاق"
+    elif i == 0:
+        s = f"نشرت صفحة القطاع على فيسبوك {P} خلال الأسبوع، دون أي تفاعل مسجل عند الإغلاق"
+    elif n % 2:
+        sujet = {1: "وسجل هذا المنشور", 2: "وسجل المنشوران"}.get(p, "وسجلت هذه المنشورات")
+        s = f"نشرت صفحة القطاع على فيسبوك {P} خلال الأسبوع، {sujet} {quantite(i, 'تفاعل', objet=True)} عند الإغلاق"
     else:
-        t = f"نشرت صفحة القطاع على فيسبوك {nombre_objet(e['publications'], 'منشور')} خلال الأسبوع"
-        if e["interactions"] is not None:
-            t += f"، وسجلت {nombre_objet(e['interactions'], 'تفاعل')} عند إغلاق الأسبوع (قيمة مؤقتة)"
-        morceaux.append(t + ".")
-    if e["abonnes"] is not None:
-        t = f"وكان عدد متابعيها {milliers(e['abonnes'])} عند الإغلاق"
-        morceaux.append(t + (f"، بتغير أسبوعي قدره {e['variation']}." if e["variation"] != NAQ else "."))
-    return " ".join(morceaux)
+        verbe = {1: "سجل", 2: "سجلا"}.get(p, "سجلت")
+        s = f"على مستوى فيسبوك، نشرت صفحة القطاع خلال الأسبوع {P} {verbe} {quantite(i, 'تفاعل', objet=True)} عند الإغلاق"
+    return s + taux + _abonnes(e, n) + "."
 
 
 def phrases_resume(fb: dict) -> dict:
@@ -416,22 +436,29 @@ def phrases_resume(fb: dict) -> dict:
     T, total = fb["totaux"], fb["pages"]
     p = {}
     if T["pages_avec_abonnes"]:
-        t = f"الجمهور: يتابع الصفحات الرسمية للقطاعات على فيسبوك {nombre_objet(T['abonnes'], 'متابع')} عند إغلاق الأسبوع"
+        t = f"الجمهور: يتابع الصفحات الرسمية للقطاعات على فيسبوك {quantite(T['abonnes'], 'متابع')} عند إغلاق الأسبوع"
         if T["abonnes_prec_paires"]:
             t += f"، بتغير أسبوعي قدره {pourcent(100 * (T['abonnes_paires'] - T['abonnes_prec_paires']) / T['abonnes_prec_paires'], 2, signe=True)}"
         if T["pages_avec_abonnes"] < total:
-            t += f"، وذلك على أساس {nombre_nom(T['pages_avec_abonnes'], 'صفحة')} من أصل {total}"
+            t += f"، استنادا إلى معطيات {quantite(T['pages_avec_abonnes'], 'صفحة', objet=True)} من أصل {total}"
         p["facebook_audience"] = t + "."
     if T["pages_avec_donnees"]:
-        t = f"الإنتاج: نشرت الصفحات الرسمية للقطاعات {nombre_objet(T['publications'], 'منشور')} على فيسبوك خلال الأسبوع"
-        if T["pages_sans_publication"]:
-            t += f"، ولم تنشر {nombre_nom(T['pages_sans_publication'], 'صفحة')} أي منشور"
+        if T["publications"]:
+            t = f"الإنتاج: نشرت الصفحات الرسمية للقطاعات {quantite(T['publications'], 'منشور', objet=True)} على فيسبوك خلال الأسبوع"
+            if T["pages_sans_publication"]:
+                t += f"، في حين خلت {quantite(T['pages_sans_publication'], 'صفحة')} من أي منشور"
+        else:
+            t = "الإنتاج: لم تنشر الصفحات الرسمية للقطاعات أي منشور على فيسبوك خلال الأسبوع"
+        t += "."
         if T["pages_avec_donnees"] < total:
-            t += f"، وذلك على أساس {nombre_nom(T['pages_avec_donnees'], 'صفحة')} من أصل {total}"
-        p["facebook_production"] = t + "."
-        p["facebook_interaction"] = f"التفاعل: سجلت منشورات الأسبوع {nombre_objet(T['interactions'], 'تفاعل')} عند إغلاق الأسبوع (قيمة مؤقتة)."
+            t += f" وتخص هذه الأرقام {quantite(T['pages_avec_donnees'], 'صفحة', objet=True)} من أصل {total}."
+        p["facebook_production"] = t
+        if T["publications"]:
+            p["facebook_interaction"] = (f"التفاعل: وصل الإجمالي المؤقت لتفاعلات منشورات الأسبوع إلى {milliers(T['interactions'])}، "
+                                         "على أن يُرصد الإجمالي النهائي بعد ستة أيام من النشر." if T["interactions"]
+                                         else "التفاعل: لم تسجل منشورات الأسبوع أي تفاعل عند الإغلاق.")
     if fb.get("etat") == "partielle":
-        p["facebook_reserve"] = "لم تكتمل عملية الرصد الختامية لصفحات فيسبوك هذا الأسبوع، وتُعرض المعطيات المتاحة كما هي."
+        p["facebook_reserve"] = "لم يكتمل الرصد الختامي لصفحات فيسبوك هذا الأسبوع؛ لذا تقتصر الأرقام الواردة أعلاه على ما أمكن رصده."
     return p
 
 

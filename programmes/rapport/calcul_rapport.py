@@ -6,6 +6,10 @@ jamais le dossier du projet). Produit un fichier JSON unique dont le
 générateur Word reprend chaque chiffre et chaque phrase chiffrée : aucun
 chiffre n'est écrit par l'agent.
 
+Les phrases chiffrées (résumé et paragraphe de chaque fiche) suivent le Standard d'humanisation
+des livrables : phrases liées, de longueur inégale, dans la manière du rapport 1 ; un et deux en
+lettres ; tournures équivalentes alternées selon le numéro de la structure (même entrée, même texte).
+
 Entrées
   --dossier   dossier du projet (Monitoring hebdomadaire)
   --depot     copie du dépôt GitHub (collectes publiques : sites, journal)
@@ -27,14 +31,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent  # noqa: E402
+from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
 HORS_GOV = {7, 30}
+NAQ = "ناقصة"
 
 
 def utc(t: str) -> datetime:
@@ -130,20 +135,95 @@ def phrases_resume(r: dict) -> dict:
     p = dict(calcul_facebook.phrases_resume(r["facebook"]))
     acc = r["sites"]["accessibilite"]
     pb = [n for n, a in acc.items() if a.get("tests") and a["accessibilite"] < 100]
-    p["sites"] = (f"المواقع الإلكترونية: لا يملك {nombre_nom(len(SANS_SITE), 'قطاع')} موقعا إلكترونيا مؤسسيا، "
-                  f"ويقع {nombre_nom(len(HORS_GOV), 'موقع')} خارج النطاق الحكومي gov.mr، فيما رُصدت مشاكل تتعلق بالوصول "
-                  f"إلى {nombre_nom(len(pb), 'موقع')}.") if pb else ""
     pub = r["sites"]["publications"]["structures"]
     tot = sum(v["publications"] for v in pub.values())
     bil = sum(v["dont_bilingues"] for v in pub.values())
     if tot == 0:
-        p["publications_sites"] = "لم تُرصد أي منشورات جديدة على المواقع الإلكترونية للقطاعات خلال الأسبوع."
+        s = "المواقع الإلكترونية: لم تُرصد أي منشورات جديدة على المواقع الإلكترونية للقطاعات خلال الأسبوع."
     else:
-        p["publications_sites"] = (f"نشرت المواقع الإلكترونية للقطاعات {calcul_facebook.nombre_objet(tot, 'منشور')} خلال الأسبوع، "
-                                   + (f"منها {nombre_nom(bil, 'منشور')} باللغتين." if bil else "دون منشورات باللغتين."))
-    cov = sum(v["couvertures"] for v in r["presse"]["structures"].values())
-    p["presse"] = f"التغطية: رصدت المواقع الإخبارية الموريتانية الخاصة {nombre_nom(cov, 'تغطية')} ذات صلة بنشاط القطاعات خلال الأسبوع."
+        s = (f"المواقع الإلكترونية: نشرت مواقع القطاعات {quantite(tot, 'منشور', objet=True)} خلال الأسبوع"
+             + (f"، منها {quantite(bil, 'منشور')} باللغتين." if bil else "، ليس بينها أي منشور باللغتين."))
+    s += (f" ولا يملك {quantite(len(SANS_SITE), 'قطاع')} موقعا إلكترونيا مؤسسيا، "
+          f"ويقع {quantite(len(HORS_GOV), 'موقع')} خارج النطاق الحكومي gov.mr")
+    s += (f"، فيما رُصدت مشاكل تتعلق بالوصول إلى {quantite(len(pb), 'موقع', objet=True)}." if pb else ".")
+    p["sites"] = s
+    p["publications_sites"] = ""          # fondu dans la phrase « المواقع الإلكترونية » ci-dessus
+    if r["presse"].get("etat") == NAQ:
+        p["presse"] = "التغطية: لم تُرصد معطيات التغطيات لهذا الأسبوع (ناقصة)."
+    else:
+        cov = sum(v["couvertures"] for v in r["presse"]["structures"].values())
+        p["presse"] = ("التغطية: لم ترصد المواقع الإخبارية الموريتانية الخاصة أي تغطية ذات صلة بنشاط القطاعات على مدى الأسبوع."
+                       if cov == 0 else
+                       f"التغطية: رصدت المواقع الإخبارية الموريتانية الخاصة {_couvertures(cov, 'بنشاط القطاعات')} على مدى الأسبوع.")
     return p
+
+
+def _couvertures(c: int, objet: str) -> str:
+    """« 505 تغطيات ذات صلة بنشاط القطاعات » ; au duel, « تغطيتين تتصلان بنشاط القطاعات »."""
+    return f"تغطيتين تتصلان {objet}" if c == 2 else f"{quantite(c, 'تغطية', objet=True)} ذات صلة {objet}"
+
+
+def legende(r: dict, n: int) -> str:
+    """Paragraphe chiffré de la fiche n (Facebook, site, presse), écrit par le programme, avant la note
+    qualitative de l'agent. Phrases liées et de longueur inégale, dans la manière des fiches du rapport 1 ;
+    le choix entre tournures équivalentes dépend du numéro de la structure (même entrée, même texte)."""
+    fbr = r["facebook"]
+    e = None if fbr.get("etat") == NAQ else (fbr.get("structures") or {}).get(str(n))
+    phrases = [e["phrase"]] if e and e.get("phrase") else []
+
+    def lien(s: str) -> str:           # une phrase qui suit une autre peut s'ouvrir sur « و »
+        return ("و" + s) if phrases else s
+
+    presse_ok = r["presse"].get("etat") != NAQ
+    c = r["presse"]["structures"][n]["couvertures"]
+    if not presse_ok:
+        pr = ""
+    elif c:
+        pr = f"رصدت المواقع الإخبارية الموريتانية الخاصة {_couvertures(c, 'بالقطاع')}"
+    else:
+        pr = ("لم ترصد المواقع الإخبارية الموريتانية الخاصة أي تغطية ذات صلة بالقطاع" if (n // 3) % 2 == 0
+              else "لم تتناول المواقع الإخبارية الموريتانية الخاصة نشاط القطاع في أي تغطية")
+
+    a = r["sites"]["accessibilite"].get(n)
+    pu = r["sites"]["publications"]["structures"].get(str(n)) or {"publications": 0, "dont_bilingues": 0}
+    periode = "خلال الفترة نفسها" if phrases else "خلال الأسبوع"
+    if a is None:                                   # pas de site
+        if pr:
+            phrases.append(lien(pr) + "، علما بأنه لا يملك موقعا إلكترونيا مؤسسيا.")
+        else:
+            phrases.append(lien("لا يملك القطاع موقعا إلكترونيا مؤسسيا") + ".")
+    elif a.get("tests") and a["accessibilite"] == 0:  # site jamais joignable
+        maint = bool(a.get("maintenance"))
+        if pr and n % 2 == 0:
+            phrases.append(lien(pr) + ("، في حين ظل الموقع الإلكتروني للقطاع خاضعا للصيانة" if maint
+                                       else "، في حين تعذر الوصول إلى الموقع الإلكتروني للقطاع") + " طوال فترة القياس.")
+        else:
+            if pr:
+                phrases.append(lien(pr) + ".")
+            if phrases and n % 2 == 0 and not pr:
+                phrases.append(("وظل الموقع الإلكتروني للقطاع خاضعا للصيانة" if maint
+                                else "وتعذر الوصول إلى الموقع الإلكتروني للقطاع") + " طوال فترة القياس.")
+            elif phrases:
+                phrases.append("أما الموقع الإلكتروني للقطاع " + ("فظل خاضعا للصيانة" if maint else "فتعذر الوصول إليه")
+                               + " طوال فترة القياس.")
+            else:
+                phrases.append(("ظل الموقع الإلكتروني للقطاع خاضعا للصيانة" if maint
+                                else "تعذر الوصول إلى الموقع الإلكتروني للقطاع") + " طوال فترة القياس.")
+    elif a.get("tests"):                            # site joignable : ses publications, puis la presse
+        k, b = pu["publications"], pu["dont_bilingues"]
+        if not k:
+            s = lien("لم يُرصد على الموقع الإلكتروني للقطاع أي منشور جديد" if (n // 2) % 2 == 0
+                     else "لم يضف الموقع الإلكتروني للقطاع أي منشور جديد")
+        elif n % 3 == 0 and phrases:
+            s = f"وعلى الموقع الإلكتروني للقطاع، نُشر {quantite(k, 'منشور')} {periode}"
+        else:
+            s = lien(f"نشر الموقع الإلكتروني للقطاع {quantite(k, 'منشور', objet=True)} {periode}")
+        if k and b:
+            s += f"، منها {quantite(b, 'منشور')} باللغتين"
+        phrases.append(s + (f"، فيما {pr}." if pr else "."))
+    elif pr:                                        # site sans mesure cette semaine
+        phrases.append(lien(pr) + ".")
+    return " ".join(phrases)
 
 
 def main() -> int:
@@ -175,6 +255,7 @@ def main() -> int:
     }
     r["facebook"] = facebook(dossier, debut, r["sites"]["publications"])
     r["phrases"] = phrases_resume(r)
+    r["legendes"] = {str(n): legende(r, n) for n in range(1, 33)}
     texte = json.dumps(r, ensure_ascii=False, indent=1)
     interdits = controle_chiffres(texte)
     if interdits:

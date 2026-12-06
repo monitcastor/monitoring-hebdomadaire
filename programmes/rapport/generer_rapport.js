@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -240,12 +240,9 @@ function carte(n) {
     { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "التغطيات على المواقع الإخبارية الموريتانية الخاصة", String(pr.couvertures)) },
     { cellules: ligne(axe("الموقع الإلكتروني للقطاع", K.canard), "نسبة إتاحة الموقع (كل الساعات / أوقات الذروة)", accTxt) },
   ];
-  // Légende : phrases chiffrées écrites par le programme + note qualitative de l'agent (sans chiffre)
+  // Légende : paragraphe chiffré écrit par calcul_rapport (C.legendes) + note qualitative de l'agent (sans chiffre)
   const morceaux = [];
-  if (f && f.phrase) morceaux.push(f.phrase);
-  morceaux.push(pr.couvertures ? `رصدت المواقع الإخبارية الموريتانية الخاصة ${nombreNom(pr.couvertures, "تغطية")} ذات صلة بالقطاع.` : "لم ترصد المواقع الإخبارية الموريتانية الخاصة أي تغطية ذات صلة بالقطاع.");
-  if (!a) morceaux.push("لا يملك القطاع موقعا إلكترونيا مؤسسيا.");
-  else if (a.tests && a.accessibilite === 0) morceaux.push(a.maintenance ? "ظل الموقع الإلكتروني للقطاع خاضعا للصيانة طوال فترة القياس." : "تعذر الوصول إلى الموقع الإلكتروني للقطاع طوال فترة القياس.");
+  if (C.legendes && C.legendes[n]) morceaux.push(C.legendes[n]);
   if (T.notes && T.notes[n]) morceaux.push(T.notes[n]);
   return [
     new Paragraph({ bidirectional: true, alignment: AlignmentType.RIGHT, spacing: { before: 240, after: 0 }, keepNext: true,
@@ -283,7 +280,7 @@ function accessibiliteSites() {
     para("الموقع «متاح» إذا عرض صفحته الرئيسية في أقل من 25 ثانية. وفي هذا السياق، يعتبر خضوع الموقع للصيانة عدم إتاحة.", { align: AlignmentType.JUSTIFIED }),
     para("تعد الملاحظات التالية معلومات عامة يمكن لأي زائر التحقق منها، ولا تتضمن أي اختبار أمني.", { align: AlignmentType.JUSTIFIED }),
     para(retard
-      ? `بدأ الرصد الآلي للمواقع الإلكترونية يوم ${dateLongue(pm.slice(0, 10))} عند الساعة ${pm.slice(11, 16)}؛ لذا تغطي نسب الإتاحة في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة، ولا تشمل منشورات الفترة السابقة إلا ما حدد الموقع تاريخ نشره.`
+      ? `بدأ رصد إتاحة المواقع الإلكترونية يوم ${dateLongue(pm.slice(0, 10))} عند الساعة ${pm.slice(11, 16)}؛ لذا تغطي نسب الإتاحة في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة، ولا تشمل منشورات الفترة السابقة إلا ما حدد الموقع تاريخ نشره.`
       : `شمل القياس في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة في الأسبوع.`, { align: AlignmentType.JUSTIFIED }),
     tableau(L, lignes),
   ];

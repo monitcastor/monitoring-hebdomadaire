@@ -65,6 +65,29 @@ def nombre_nom(n: int, nom: str) -> str:
     return f"{milliers(n)} {f}"
 
 
+# Un et deux s'écrivent en lettres dans les phrases (« منشورا واحدا », « منشورين ») : un chiffre
+# seul devant le nom (« 1 منشور », « 2 منشوران ») n'est pas idiomatique. Forme : (sujet, complément)
+UN = {
+    "منشور": ("منشور واحد", "منشورا واحدا"), "متابع": ("متابع واحد", "متابعا واحدا"),
+    "تفاعل": ("تفاعل واحد", "تفاعلا واحدا"), "تغطية": ("تغطية واحدة", "تغطية واحدة"),
+    "صفحة": ("صفحة واحدة", "صفحة واحدة"), "موقع": ("موقع واحد", "موقعا واحدا"),
+    "قطاع": ("قطاع واحد", "قطاعا واحدا"), "يوم": ("يوم واحد", "يوما واحدا"),
+    "ساعة": ("ساعة واحدة", "ساعة واحدة"), "اختبار": ("اختبار واحد", "اختبارا واحدا"),
+}
+DEUX_OBJET = {"منشور": "منشورين", "متابع": "متابعَين", "تفاعل": "تفاعلين", "تغطية": "تغطيتين", "صفحة": "صفحتين",
+              "موقع": "موقعين", "قطاع": "قطاعين", "يوم": "يومين", "ساعة": "ساعتين", "اختبار": "اختبارين"}
+
+
+def quantite(n: int, nom: str, objet: bool = False) -> str:
+    """Nombre et nom comptés, accordés ; objet=True pour un complément (cas direct ou indirect)."""
+    n = int(n)
+    if n == 1:
+        return UN[nom][1 if objet else 0]
+    if n == 2:
+        return DEUX_OBJET[nom] if objet else NOMS[nom][1]
+    return f"{milliers(n)} {forme(n, nom)}"
+
+
 def controle_chiffres(texte: str) -> list[str]:
     """Signale tout chiffre interdit (٠-٩ arabes, ۰-۹ persans)."""
     return [c for c in texte if "٠" <= c <= "٩" or "۰" <= c <= "۹"]
