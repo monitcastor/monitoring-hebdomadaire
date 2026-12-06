@@ -102,28 +102,43 @@ def nombre_brut(s) -> int | None:
 
 
 class Publications:
-    """Regroupe les lignes d'une même publication, même si Facebook l'a affichée sous deux adresses."""
+    """Regroupe les lignes d'une même publication, même si Facebook l'a affichée sous deux adresses.
+
+    Même publication : même adresse ; sinon même identifiant numérique ; sinon même page et même minute,
+    à condition qu'un seul candidat convienne et qu'il ne s'y oppose ni par un autre identifiant numérique
+    ni par un autre format (deux photos, ou un texte et un partage, publiés la même minute restent distincts).
+    """
 
     def __init__(self):
         self.pubs: list[dict] = []
         self.par_url: dict[str, dict] = {}
         self.par_num: dict[tuple, dict] = {}
-        self.par_minute: dict[tuple, dict] = {}
+        self.par_minute: dict[tuple, list] = {}
 
-    def trouver(self, page: int, url: str | None, date_post: datetime | None, precision: str | None) -> dict | None:
+    @staticmethod
+    def compatible(p: dict, num: str | None, fmt: str | None) -> bool:
+        if num and p["nums"] and num not in p["nums"]:
+            return False
+        if fmt and p["format"] and fmt != p["format"]:
+            return False
+        return True
+
+    def trouver(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None) -> dict | None:
         if url and url in self.par_url:
             return self.par_url[url]
         num = ident_num(url)
         if num and (page, num) in self.par_num:
             return self.par_num[(page, num)]
-        if date_post and precision == "minute" and (page, date_post) in self.par_minute:
-            return self.par_minute[(page, date_post)]
+        if date_post and precision == "minute":
+            cands = [p for p in self.par_minute.get((page, date_post), []) if self.compatible(p, num, fmt)]
+            if len(cands) == 1:
+                return cands[0]
         return None
 
-    def ajouter(self, page: int, url: str | None, date_post: datetime | None, precision: str | None) -> dict:
-        p = self.trouver(page, url, date_post, precision)
+    def ajouter(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None) -> dict:
+        p = self.trouver(page, url, date_post, precision, fmt)
         if p is None:
-            p = {"page": page, "urls": set(), "date_post": None, "precision": None, "lectures": [],
+            p = {"page": page, "urls": set(), "nums": set(), "date_post": None, "precision": None, "lectures": [],
                  "format": None, "langue": None, "disparu": False, "a_verifier": False, "source": set()}
             self.pubs.append(p)
         if url:
@@ -131,11 +146,16 @@ class Publications:
             self.par_url[url] = p
             num = ident_num(url)
             if num:
+                p["nums"].add(num)
                 self.par_num[(page, num)] = p
+        if fmt and not p["format"]:
+            p["format"] = fmt
         if date_post and (p["date_post"] is None or (precision == "minute" and p["precision"] != "minute")):
             p["date_post"], p["precision"] = date_post, precision
         if p["date_post"] and p["precision"] == "minute":
-            self.par_minute[(page, p["date_post"])] = p
+            lst = self.par_minute.setdefault((page, p["date_post"]), [])
+            if p not in lst:
+                lst.append(p)
         return p
 
 
@@ -195,7 +215,8 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
     controles = {"libelles_corrigeant_l_agent": 0, "lignes_sans_compteur": 0}
     for l in collecte:
         page = int(l.get("page") or l.get("dept") or 0)
-        p = P.ajouter(page, l.get("post_url"), iso(l.get("date_post")), l.get("precision"))
+        p = P.ajouter(page, l.get("post_url"), iso(l.get("date_post")), l.get("precision"),
+                      l.get("format") if l.get("role") == "enregistrement" else None)
         p["source"].add("captures")
         p["a_verifier"] |= bool(l.get("a_verifier"))
         role = l.get("role")
@@ -216,7 +237,7 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
     if legs_s1:
         for l in jsonl(dossier / "Donnees" / f"Semaine_{SEMAINE_1}" / "collecte_fb.jsonl"):
             if l.get("role") == "enregistrement" and l.get("semaine") == SEMAINE_1 and l.get("post_url"):
-                p = P.ajouter(int(l["dept"]), l["post_url"], iso(l.get("date_post")), l.get("precision"))
+                p = P.ajouter(int(l["dept"]), l["post_url"], iso(l.get("date_post")), l.get("precision"), l.get("format"))
                 p["source"].add("semaine_1")
                 if not p["format"]:
                     p["format"], p["langue"] = l.get("format"), l.get("langue")
