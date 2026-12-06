@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.6.0";
+const VERSION = "1.7.0";
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -211,7 +211,7 @@ function resume() {
   const items = [];
   if (fbManque) items.push("الجمهور والنشاط والتفاعل: لم تُرصد معطيات فيسبوك لهذا الأسبوع (ناقصة).");
   [P.facebook_audience, P.facebook_production, P.facebook_interaction, P.facebook_reserve,
-    P.publications_sites, P.sites, P.presse].forEach((s) => s && items.push(s));
+    P.publications_sites, P.sites, P.presse, P.activites_communes].forEach((s) => s && items.push(s));
   items.forEach((s) => out.push(new Paragraph({ bidirectional: true, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80, line: 300 },
     numbering: { reference: "puces", level: 0 }, children: runs(s) })));
   if (T.resume) out.push(para(T.resume, { align: AlignmentType.JUSTIFIED, before: 120 }));   // texte de l'agent, après les phrases chiffrées
@@ -220,9 +220,10 @@ function resume() {
 
 // ----------------------------------------------------------------- II. tableau comparatif
 function comparatif() {
-  const L = [500, 2600, 1100, 1000, 900, 900, 1000, 1000, 1000, 1100];
+  const L = [450, 2250, 1050, 950, 850, 850, 950, 950, 950, 900, 950];
   const ent = ["م", "القطاع", "المتابعون على فيسبوك", "التغير الأسبوعي للمتابعين", "منشورات فيسبوك", "منشورات الموقع",
-    "إجمالي التفاعلات (مؤقت)", "وسيط نسبة التفاعل (مؤقت)", "وسيط نسبة التفاعل للأسبوع السابق (نهائي)", "التغطيات على المواقع الإخبارية الموريتانية الخاصة"];
+    "إجمالي التفاعلات (مؤقت)", "وسيط نسبة التفاعل (مؤقت)", "وسيط نسبة التفاعل للأسبوع السابق (نهائي)",
+    "التغطيات: أنشطة القطاع المنفردة", "التغطيات: أنشطة مشتركة"];
   const lignes = [{ entete: true, cellules: ent.map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 15 })) }];
   for (let n = 1; n <= 32; n++) {
     const f = fb(n);
@@ -230,10 +231,25 @@ function comparatif() {
       f ? vMil(f.abonnes) : NAQ, f ? f.variation : NAQ, f ? vTxt(f.publications) : NAQ,
       sansSite(n) ? GM : String(pub(n).publications),
       f ? vMil(f.interactions) : NAQ, f ? f.taux_median : NAQ, f ? f.taux_median_precedent : NAQ,
-      String(presse(n).couvertures)];
+      String(presse(n).couvertures), String(presse(n).communes || 0)];
     lignes.push({ cellules: v.map((x, i) => cellule(x, L[i], { size: 16, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
   }
-  return [bandeau("ثانيا: الجدول المقارن للقطاعات"), tableau(L, lignes)];
+  return [bandeau("ثانيا: الجدول المقارن للقطاعات"), tableau(L, lignes),
+    para("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة.",
+      { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: 80, after: 160 }),
+    ...activitesCommunes()];
+}
+
+// ----------------------------------------------------------------- II bis. registre des activités communes (scénario D)
+function activitesCommunes() {
+  const A = (C.presse && C.presse.activites) || [];
+  const titre = para("الأنشطة المشتركة بين القطاعات", { size: 26, bold: true, color: K.marine, before: 160, after: 120, keepNext: true });
+  if (!A.length) return [titre, para("لم يُرصد خلال الأسبوع أي نشاط مشترك بين القطاعات.", { align: AlignmentType.JUSTIFIED })];
+  const L = [500, 1500, 2200, 4800, 1100];
+  const lignes = [{ entete: true, cellules: ["م", "التاريخ", "طبيعة النشاط", "القطاعات المعنية", "التغطيات"].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 16 })) }];
+  A.forEach((a, i) => lignes.push({ cellules: [String(i + 1), dateLongue(a.date), a.nature, a.depts.map((d) => NOMS[d]).join("، "), String(a.couvertures)]
+    .map((x, j) => cellule(x, L[j], { size: 16, align: j === 3 ? AlignmentType.RIGHT : AlignmentType.CENTER })) }));
+  return [titre, tableau(L, lignes)];
 }
 
 // ----------------------------------------------------------------- III. cartes
@@ -260,7 +276,8 @@ function carte(n) {
     { cellules: ligne(axe("التفاعل (الأسبوع السابق، نهائي)", K.violet), "إجمالي التفاعلات", f ? vMil(f.interactions_precedent) : NAQ) },
     { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median_precedent : NAQ) },
     { cellules: ligne(axe("التجاوب", K.orange), "أسئلة المواطنين في التعليقات والرد عليها", NAQ) },
-    { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "التغطيات على المواقع الإخبارية الموريتانية الخاصة", String(pr.couvertures)) },
+    { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "تغطيات أنشطة القطاع المنفردة", String(pr.couvertures)) },
+    { cellules: ligne(vide(), "تغطيات الأنشطة المشتركة (تُعرض منفصلة ولا تُجمع)", String(pr.communes || 0)) },
     { cellules: ligne(axe("الموقع الإلكتروني للقطاع", K.canard), "نسبة إتاحة الموقع (كل الساعات / أوقات الذروة)", accTxt) },
   ];
   // Légende : paragraphe chiffré écrit par calcul_rapport (C.legendes) + note qualitative de l'agent (sans chiffre)
@@ -321,6 +338,7 @@ function annexe() {
     "الإنتاج: يعد المنشور الصادر باللغتين منشورا واحدا، ويُذكر ازدواج اللغة بوصفه مؤشرا نوعيا. وتحتسب أيام عدم النشر على كل القنوات مجتمعة (فيسبوك + الموقع).",
     "يُعتمد في تأريخ منشورات المواقع الإلكترونية التاريخُ الذي يحدده الموقع نفسه، وعند غيابه يُعتمد وقت أول رصد للمنشور، إذ تُرصد المواقع مرة كل ساعة.",
     "التغطيات: الأخبار المنشورة على المواقع الإخبارية الموريتانية الخاصة عن نشاط القطاع خلال الأسبوع؛ ويُعد الخبر الواحد تغطية واحدة لكل موقع.",
+    "الأنشطة المشتركة: النشاط الذي ينفذه قطاعان أو أكثر معا (إعلان مشترك، اجتماع، زيارة ميدانية، تظاهرة، توقيع). تُحتسب تغطياته مرة واحدة في جدول الأنشطة المشتركة، وتُعرض في بطاقة كل قطاع معني منفصلة عن تغطيات أنشطته المنفردة، دون أن تُجمع معها. ويُعد إجمالي التغطيات في الملخص كل تغطية مرة واحدة، ولو تعلقت بأكثر من قطاع.",
     "لا يستخدم التقرير معطيات ناجمة عن «القيمة الإعلانية المعادلة»، انسجاما مع مبادئ برشلونة 4.0 الصادرة عن الرابطة الدولية لقياس الاتصال وتقييمه.",
     "يتم جمع البيانات من مصادر متاحة للعموم.",
     "«ناقصة»: تعني عدم رصد المعطى لهذا الأسبوع.",

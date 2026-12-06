@@ -34,12 +34,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
 HORS_GOV = {7, 30}
 NAQ = "ناقصة"
+NOMS_STRUCTURES = json.loads((Path(__file__).parent / "structures.json").read_text(encoding="utf-8"))["structures"]
 
 
 def utc(t: str) -> datetime:
@@ -49,11 +50,27 @@ def utc(t: str) -> datetime:
 
 # ---------------------------------------------------------------- presse
 def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
+    """Couvertures de la presse privée, selon le scénario D (activités communes) :
+    - une couverture d'une activité menée par un seul département compte pour ce département (« منفردة ») ;
+    - une couverture d'une activité commune (ligne portant "activite_commune") compte une seule fois, au
+      registre des activités communes ; chaque département de l'activité la voit dans un chiffre séparé
+      (« مشتركة »), jamais additionné au premier ;
+    - le total de la semaine compte chaque article une seule fois, même s'il concerne plusieurs départements."""
     f = dossier / "Donnees" / "Presse" / "collecte_rimnow.jsonl"
-    res = {n: {"couvertures": 0, "ar": 0, "fr": 0} for n in range(1, 33)}
+    res = {n: {"couvertures": 0, "communes": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
     if not f.exists():
-        return {"etat": "ناقصة", "structures": res}
-    vus = set()
+        return {"etat": NAQ, "structures": res, "articles": 0, "articles_communs": 0, "activites": []}
+    registre = {}
+    fr_ = dossier / "Donnees" / "Presse" / "activites_communes.jsonl"
+    if fr_.exists():
+        for l in fr_.read_text(encoding="utf-8").splitlines():
+            try:
+                a = json.loads(l)
+                registre[a["id"]] = a
+            except (json.JSONDecodeError, KeyError):
+                continue
+    vus, articles = set(), set()
+    arts_ac, depts_ac, dates_ac = {}, {}, {}
     for l in f.read_text(encoding="utf-8").splitlines():
         try:
             d = json.loads(l)
@@ -65,10 +82,33 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
         if cle in vus:            # sécurité : une reprise = un journal, jamais deux fois
             continue
         vus.add(cle)
+        art = (d["titre"].strip(), d["source"].strip())
+        articles.add(art)
+        ac = d.get("activite_commune")
+        if ac:
+            arts_ac.setdefault(ac, set()).add(art)
+            depts_ac.setdefault(ac, set()).add(int(d["dept"]))
+            dates_ac.setdefault(ac, set()).add(d["date_publication"][:10])
+            continue
         r = res[int(d["dept"])]
         r["couvertures"] += 1
         r["ar" if d.get("langue") == "ar" else "fr"] += 1
-    return {"etat": "ok", "structures": res}
+    activites, hors_registre = [], []
+    for ac, arts in arts_ac.items():
+        info = registre.get(ac)
+        if info is None:
+            hors_registre.append(ac)
+            info = {}
+        depts = sorted(set(int(x) for x in info.get("depts", [])) | depts_ac[ac])
+        activites.append({"id": ac, "date": info.get("date") or min(dates_ac[ac]), "nature": info.get("nature") or "نشاط مشترك",
+                          "depts": depts, "couvertures": len(arts)})
+        for n in depts:
+            res[n]["communes"] += len(arts)
+            res[n]["activites"].append(ac)
+    activites.sort(key=lambda a: (a["date"], a["id"]))
+    communs = set().union(*arts_ac.values()) if arts_ac else set()
+    return {"etat": "ok", "structures": res, "articles": len(articles), "articles_communs": len(communs),
+            "activites": activites, "activites_hors_registre": sorted(hors_registre)}
 
 
 # ------------------------------------------------------- sites : mesures
@@ -148,13 +188,26 @@ def phrases_resume(r: dict) -> dict:
     s += (f"، فيما رُصدت مشاكل تتعلق بالوصول إلى {quantite(len(pb), 'موقع', objet=True)}." if pb else ".")
     p["sites"] = s
     p["publications_sites"] = ""          # fondu dans la phrase « المواقع الإلكترونية » ci-dessus
-    if r["presse"].get("etat") == NAQ:
+    pr = r["presse"]
+    if pr.get("etat") == NAQ:
         p["presse"] = "التغطية: لم تُرصد معطيات التغطيات لهذا الأسبوع (ناقصة)."
     else:
-        cov = sum(v["couvertures"] for v in r["presse"]["structures"].values())
-        p["presse"] = ("التغطية: لم ترصد المواقع الإخبارية الموريتانية الخاصة أي تغطية ذات صلة بنشاط القطاعات على مدى الأسبوع."
-                       if cov == 0 else
-                       f"التغطية: رصدت المواقع الإخبارية الموريتانية الخاصة {_couvertures(cov, 'بنشاط القطاعات')} على مدى الأسبوع.")
+        cov, k, acts = pr["articles"], pr["articles_communs"], pr["activites"]
+        if cov == 0:
+            p["presse"] = "التغطية: لم ترصد المواقع الإخبارية الموريتانية الخاصة أي تغطية ذات صلة بنشاط القطاعات على مدى الأسبوع."
+        else:
+            s = f"التغطية: رصدت المواقع الإخبارية الموريتانية الخاصة {_couvertures(cov, 'بنشاط القطاعات')} على مدى الأسبوع"
+            if k:
+                s += f"، منها {quantite(k, 'تغطية')} " + ("لنشاط مشترك بين القطاعات" if len(acts) == 1 else "لأنشطة مشتركة بين القطاعات")
+            p["presse"] = s + "."
+        if acts:
+            if len(acts) == 1:
+                p["activites_communes"] = (f"الأنشطة المشتركة: رُصد هذا الأسبوع نشاط مشترك واحد بين {quantite(len(acts[0]['depts']), 'قطاع', objet=True)}، "
+                                           "وتُعرض تغطياته مرة واحدة في جدول الأنشطة المشتركة.")
+            else:
+                pron = "تغطياتهما" if len(acts) == 2 else "تغطياتها"
+                p["activites_communes"] = (f"الأنشطة المشتركة: رُصد هذا الأسبوع {quantite(len(acts), 'نشاط مشترك')} بين القطاعات، "
+                                           f"وتُعرض {pron} مرة واحدة في جدول الأنشطة المشتركة.")
     return p
 
 
@@ -175,9 +228,25 @@ def legende(r: dict, n: int) -> str:
         return ("و" + s) if phrases else s
 
     presse_ok = r["presse"].get("etat") != NAQ
-    c = r["presse"]["structures"][n]["couvertures"]
+    ps = r["presse"]["structures"][n]
+    c, k = ps["couvertures"], ps.get("communes", 0)
+    acts = [x for x in r["presse"].get("activites", []) if n in x["depts"]]
+    if k:
+        part = sorted({d for x in acts for d in x["depts"]} - {n})
+        if len(acts) == 1:
+            noms = NOMS_STRUCTURES
+            avec = (" و".join(noms[str(d)] for d in part) if len(part) <= 2 else f"{quantite(len(part), 'قطاع', objet=True)} أخرى")
+            lien_ac = f"لنشاط القطاع المشترك مع {avec}"
+        else:
+            lien_ac = "لأنشطة القطاع المشتركة مع قطاعات أخرى"
     if not presse_ok:
         pr = ""
+    elif c and k:
+        pr = (f"رصدت المواقع الإخبارية الموريتانية الخاصة {_couvertures(c, 'بأنشطة القطاع المنفردة')}، "
+              f"و{quantite(k, 'تغطية', objet=True)} {lien_ac}")
+    elif k:
+        pr = (f"لم ترصد المواقع الإخبارية الموريتانية الخاصة أي تغطية لأنشطة القطاع المنفردة، "
+              f"غير أنها رصدت {quantite(k, 'تغطية', objet=True)} {lien_ac}")
     elif c:
         pr = f"رصدت المواقع الإخبارية الموريتانية الخاصة {_couvertures(c, 'بالقطاع')}"
     else:
