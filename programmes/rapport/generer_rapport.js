@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.3.0";
+const VERSION = "1.4.0";
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -121,6 +121,9 @@ function nombreNom(n, nom) {
 // ----------------------------------------------------------------- valeurs
 const NAQ = "ناقصة", GM = "غ.م";
 const mil = (n) => String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+// valeurs Facebook : une valeur absente (null) s'affiche « ناقصة », jamais 0
+const vMil = (x) => (x == null ? NAQ : mil(x));
+const vTxt = (x) => (x == null ? NAQ : String(x));
 const pct = (x) => `%${x.toFixed(x % 1 === 0 ? 0 : 1).replace(".", ",")}`;
 const fb = (n) => (C.facebook.structures || {})[n];
 const presse = (n) => C.presse.structures[n];
@@ -184,7 +187,8 @@ function resume() {
   const fbManque = C.facebook.etat === NAQ;
   const items = [];
   if (fbManque) items.push("الجمهور والنشاط والتفاعل: لم تُرصد معطيات فيسبوك لهذا الأسبوع (ناقصة).");
-  [P.publications_sites, P.sites, P.presse].forEach((s) => s && items.push(s));
+  [P.facebook_audience, P.facebook_production, P.facebook_interaction, P.facebook_reserve,
+    P.publications_sites, P.sites, P.presse].forEach((s) => s && items.push(s));
   items.forEach((s) => out.push(new Paragraph({ bidirectional: true, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80, line: 300 },
     numbering: { reference: "puces", level: 0 }, children: runs(s) })));
   if (T.resume) out.push(para(T.resume, { align: AlignmentType.JUSTIFIED, before: 120 }));   // texte de l'agent, après les phrases chiffrées
@@ -200,9 +204,9 @@ function comparatif() {
   for (let n = 1; n <= 32; n++) {
     const f = fb(n);
     const v = [String(n), NOMS[n],
-      f ? mil(f.abonnes) : NAQ, f ? f.variation : NAQ, f ? String(f.publications) : NAQ,
+      f ? vMil(f.abonnes) : NAQ, f ? f.variation : NAQ, f ? vTxt(f.publications) : NAQ,
       sansSite(n) ? GM : String(pub(n).publications),
-      f ? mil(f.interactions) : NAQ, f ? f.taux_median : NAQ, f ? f.taux_median_precedent : NAQ,
+      f ? vMil(f.interactions) : NAQ, f ? f.taux_median : NAQ, f ? f.taux_median_precedent : NAQ,
       String(presse(n).couvertures)];
     lignes.push({ cellules: v.map((x, i) => cellule(x, L[i], { size: 16, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
   }
@@ -220,17 +224,17 @@ function carte(n) {
   const accTxt = !a ? GM : a.tests ? `${pct(a.accessibilite)} / ${a.accessibilite_pointe == null ? GM : pct(a.accessibilite_pointe)}` : NAQ;
   const rows = [
     ent,
-    { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? mil(f.abonnes) : NAQ) },
-    { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? String(f.publications) : NAQ) },
+    { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? f.variation : GM, f ? (f.variation_cumul || GM) : GM) },
+    { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? vTxt(f.publications) : NAQ) },
     { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", a ? String(pu.publications) : GM) },
     { cellules: ligne(vide(), "منها منشورات باللغتين", a ? String(pu.dont_bilingues) : GM) },
-    { cellules: ligne(vide(), "عدد الأيام دون نشر (كل القنوات)", f ? String(f.jours_sans_publication) : NAQ) },
-    { cellules: ligne(axe("التفاعل (الأسبوع الحالي، مؤقت)", K.violet), "إجمالي ردود الفعل", f ? mil(f.reactions) : NAQ) },
-    { cellules: ligne(vide(), "إجمالي التعليقات", f ? mil(f.commentaires) : NAQ) },
-    { cellules: ligne(vide(), "إجمالي المشاركات", f ? mil(f.partages) : NAQ) },
-    { cellules: ligne(vide(), "إجمالي التفاعلات", f ? mil(f.interactions) : NAQ) },
+    { cellules: ligne(vide(), "عدد الأيام دون نشر (كل القنوات)", f ? vTxt(f.jours_sans_publication) : NAQ) },
+    { cellules: ligne(axe("التفاعل (الأسبوع الحالي، مؤقت)", K.violet), "إجمالي ردود الفعل", f ? vMil(f.reactions) : NAQ) },
+    { cellules: ligne(vide(), "إجمالي التعليقات", f ? vMil(f.commentaires) : NAQ) },
+    { cellules: ligne(vide(), "إجمالي المشاركات", f ? vMil(f.partages) : NAQ) },
+    { cellules: ligne(vide(), "إجمالي التفاعلات", f ? vMil(f.interactions) : NAQ) },
     { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median : NAQ) },
-    { cellules: ligne(axe("التفاعل (الأسبوع السابق، نهائي)", K.violet), "إجمالي التفاعلات", f ? mil(f.interactions_precedent) : NAQ) },
+    { cellules: ligne(axe("التفاعل (الأسبوع السابق، نهائي)", K.violet), "إجمالي التفاعلات", f ? vMil(f.interactions_precedent) : NAQ) },
     { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median_precedent : NAQ) },
     { cellules: ligne(axe("التجاوب", K.orange), "أسئلة المواطنين في التعليقات والرد عليها", NAQ) },
     { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "التغطيات على المواقع الإخبارية الموريتانية الخاصة", String(pr.couvertures)) },

@@ -28,8 +28,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent  # noqa: E402
+import calcul_facebook  # noqa: E402
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -117,18 +118,16 @@ def publications_sites(depot: Path, debut: datetime, dossier: Path, figer: bool 
 
 
 # ---------------------------------------------------------------- facebook
-def facebook(dossier: Path, debut: datetime) -> dict:
-    """Branché après la mise en place des captures (compte dédié). En attendant : « ناقصة »."""
-    f = dossier / "Donnees" / f"Semaine_{debut:%Y-%m-%d}" / "facebook_semaine.json"
-    if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
-    return {"etat": "ناقصة", "structures": {}}
+def facebook(dossier: Path, debut: datetime, publications: dict) -> dict:
+    """Indicateurs Facebook calculés par le programme figé calcul_facebook.py à partir des relevés des captures."""
+    jours_sites = {int(n): v.get("jours_publication", []) for n, v in publications.get("structures", {}).items()}
+    return calcul_facebook.calculer(dossier, debut, jours_sites=jours_sites)
 
 
 # ---------------------------------------------------------------- phrases
 def phrases_resume(r: dict) -> dict:
     """Phrases chiffrées du résumé, écrites par le programme (l'agent n'écrit aucun chiffre)."""
-    p = {}
+    p = dict(calcul_facebook.phrases_resume(r["facebook"]))
     acc = r["sites"]["accessibilite"]
     pb = [n for n, a in acc.items() if a.get("tests") and a["accessibilite"] < 100]
     p["sites"] = (f"المواقع الإلكترونية: لا يملك {nombre_nom(len(SANS_SITE), 'قطاع')} موقعا إلكترونيا مؤسسيا، "
@@ -140,7 +139,7 @@ def phrases_resume(r: dict) -> dict:
     if tot == 0:
         p["publications_sites"] = "لم تُرصد أي منشورات جديدة على المواقع الإلكترونية للقطاعات خلال الأسبوع."
     else:
-        p["publications_sites"] = (f"نشرت المواقع الإلكترونية للقطاعات {nombre_nom(tot, 'منشور')} خلال الأسبوع، "
+        p["publications_sites"] = (f"نشرت المواقع الإلكترونية للقطاعات {calcul_facebook.nombre_objet(tot, 'منشور')} خلال الأسبوع، "
                                    + (f"منها {nombre_nom(bil, 'منشور')} باللغتين." if bil else "دون منشورات باللغتين."))
     cov = sum(v["couvertures"] for v in r["presse"]["structures"].values())
     p["presse"] = f"التغطية: رصدت المواقع الإخبارية الموريتانية الخاصة {nombre_nom(cov, 'تغطية')} ذات صلة بنشاط القطاعات خلال الأسبوع."
@@ -172,9 +171,9 @@ def main() -> int:
         "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut, dossier, a.figer),
                   "heures_mesurees": len({m["vu_a"][:13] for m in mesures}),
                   "premiere_mesure": min((m["vu_a"] for m in mesures), default=None)},
-        "facebook": facebook(dossier, debut),
         "reference": json.loads(ref_f.read_text(encoding="utf-8")) if ref_f.exists() else None,
     }
+    r["facebook"] = facebook(dossier, debut, r["sites"]["publications"])
     r["phrases"] = phrases_resume(r)
     texte = json.dumps(r, ensure_ascii=False, indent=1)
     interdits = controle_chiffres(texte)
@@ -182,7 +181,8 @@ def main() -> int:
         raise SystemExit(f"Chiffres interdits détectés : {len(interdits)}")
     Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
     Path(a.sortie).write_text(texte, encoding="utf-8")
-    print(json.dumps({"sortie": a.sortie, "phrases": r["phrases"], "heures_mesurees": r["sites"]["heures_mesurees"]}, ensure_ascii=False, indent=1))
+    print(json.dumps({"sortie": a.sortie, "phrases": r["phrases"], "heures_mesurees": r["sites"]["heures_mesurees"],
+                      "facebook": r["facebook"].get("etat")}, ensure_ascii=False, indent=1))
     return 0
 
 
