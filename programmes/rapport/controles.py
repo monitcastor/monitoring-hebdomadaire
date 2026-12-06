@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -40,7 +40,12 @@ def main() -> int:
     interdits = [c for c in texte + entete if "٠" <= c <= "٩" or "۰" <= c <= "۹"]
     ctl("aucun chiffre ٠-٩ / ۰-۹", not interdits, f"{len(interdits)} trouvé(s)")
     ctl("aucun paragraphe commençant par « و »", not [p for p in paragraphes if re.match(r"\s*و\s", p)])
-    ctl("aucun caractère de contrôle de direction", not re.search(r"[‪-‮⁦-⁩]", texte + redige))
+    ctl("aucun caractère de contrôle de direction", not re.search(r"[‪-‮⁦-⁩]", texte + redige)
+        and not re.search(r"[\u200e\u200f\u061c]", redige))
+    # Règle arabe des signes : « + » / « - » devant le nombre (à sa droite), « % » après (à sa gauche).
+    # Le générateur écrit chaque nombre signé ou en pourcentage sous la forme RLM, signe, nombre, RLM.
+    mal = re.findall(r"(?<![\u200f+\-])%[0-9][0-9.,]*|[0-9][+\-](?![0-9])|(?<!\u200f)[+\-]%[0-9]", "\n".join(paragraphes))
+    ctl("signes + / - devant le nombre et % après, selon la règle arabe", not mal, "، ".join(sorted(set(mal))[:5]))
     ctl("aucun —, · ou | dans le texte", not re.search(r"[—·|]", texte))
     ctl("aucun « بلغ / يبلغ / ما عدده / مقابل » dans le document",
         not re.search(r"(?<![\u0600-\u06FF])(?:بلغ|يبلغ|بلغت|تبلغ|ما عدده|مقابل)(?![\u0600-\u06FF])", texte))

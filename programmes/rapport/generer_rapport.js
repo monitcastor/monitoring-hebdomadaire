@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.5.0";
+const VERSION = "1.6.0";
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -27,7 +27,7 @@ const T = fs.existsSync(fTextes) ? JSON.parse(fs.readFileSync(fTextes, "utf8")) 
 {
   const tous = [T.resume || "", ...Object.values(T.notes || {})].join(" ");
   if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(tous)) { console.error("REFUS : chiffre présent dans textes.json"); process.exit(2); }
-  if (/[\u202A-\u202E\u2066-\u2069]/.test(tous)) { console.error("REFUS : caractère de contrôle de direction dans textes.json"); process.exit(2); }
+  if (/[\u202A-\u202E\u2066-\u2069\u200E\u200F\u061C]/.test(tous)) { console.error("REFUS : caractère de contrôle de direction dans textes.json"); process.exit(2); }
 }
 const NOMS = JSON.parse(fs.readFileSync(path.join(__dirname, "structures.json"), "utf8")).structures;
 
@@ -55,7 +55,30 @@ const PERIODE = `${dateLongue(debut)} إلى ${dateLongue(fin)}`;
 // La virgule latine « , » et la puce « • » sont toujours en LouguiyaFR (absentes de Louguiya).
 const RE_AR = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿«»]/;
 const RE_LAT = /[A-Za-zÀ-ÿ,•@]/;
+// Règle arabe des signes : « + » ou « - » se place devant le nombre (à sa droite), « % » après le nombre
+// (à sa gauche). La notation des programmes, « %0,47+ », donne l'ordre visuel de gauche à droite. Pour que
+// Word comme tout autre lecteur l'affiche ainsi, quel que soit le contexte (phrase arabe ou cellule), le
+// nombre est écrit dans une portion de gauche à droite, encadrée de deux marques de droite à gauche
+// (U+200F, invisibles), le signe étant placé avant le nombre dans une portion de droite à gauche.
+const RE_NOMBRE_SIGNE = /%\d[\d.,]*[+\-]?|(?<![\d.,])\d[\d.,]*[+\-](?!\d)/g;
+const RLM = "\u200F";
 function runs(texte, o = {}) {
+  const out = [];
+  const s = String(texte);
+  let i = 0;
+  for (const m of s.matchAll(RE_NOMBRE_SIGNE)) {
+    out.push(...runsSimples(s.slice(i, m.index), o));
+    const signe = /[+\-]$/.test(m[0]) ? m[0].slice(-1) : "";
+    const corps = signe ? m[0].slice(0, -1) : m[0];
+    const portion = (txt, rtl) => new TextRun({ text: txt, bold: o.bold, size: o.size || 22, color: o.color || K.encre, rightToLeft: rtl,
+      font: { ascii: FR, hAnsi: FR, cs: FR, eastAsia: FR }, sizeComplexScript: o.size || 22, boldComplexScript: o.bold });
+    out.push(portion(RLM + signe, true), portion(corps, false), portion(RLM, true));
+    i = m.index + m[0].length;
+  }
+  out.push(...runsSimples(s.slice(i), o));
+  return out;
+}
+function runsSimples(texte, o = {}) {
   const out = [];
   let buf = "", mode = null;
   const pousser = () => {

@@ -35,7 +35,9 @@ def decimal(x: float, chiffres: int = 2) -> str:
 
 
 def pourcent(x: float, chiffres: int = 2, signe: bool = False) -> str:
-    """Pourcentage à la manière du rapport 1 : « %0,47+ » (signe après, symbole avant)."""
+    """Pourcentage à la manière du rapport 1 : « %0,47+ ». Cette notation donne l'ordre visuel de gauche à
+    droite : en arabe, le signe se place devant le nombre (à sa droite) et « % » après (à sa gauche). Le
+    générateur Word (generer_rapport.js) assure cet affichage quel que soit le lecteur."""
     s = "%" + decimal(abs(x), chiffres)
     if signe:
         s += "+" if x > 0 else ("-" if x < 0 else "")
