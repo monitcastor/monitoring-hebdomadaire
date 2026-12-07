@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-07 11:54:07",
+ "calcule_le": "2026-12-07 12:54:08",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -58,16 +58,17 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 2,
+   "publications": 3,
    "dont_bilingues": 0,
-   "arabe_seul": 2,
+   "arabe_seul": 3,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-07"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -309,15 +310,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 1,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 2,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-07"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 2
    },
    "douteux": 0
   },
@@ -567,6 +569,26 @@
    "url": "https://affairesislamiques.mr/?q=node/2031",
    "titre": "كلمة معالي الوزير سيدي الحاج الداه ابّ عين خلال إشرافه على افتتاح الملتقي التكويني لصالح شيوخ المحاظر بكيفة",
    "date": "2026-12-05 20:41:57",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/07/معالي-المفوض-يستعرض-بجنيف-جهود-موريتا",
+   "titre": "معالي المفوض يستعرض بجنيف جهود موريتانيا في مجال حماية اللاجئين وإدماجهم.",
+   "date": "2026-12-07 12:28:13",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2033",
+   "titre": "معالي الوزير يشرف على انطلاق النسخة السابعة من مسابقة رئيس الجمهورية لحفظ وفهم المتون المحظرية",
+   "date": "2026-12-07 12:34:03",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
