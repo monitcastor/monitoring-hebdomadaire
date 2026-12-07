@@ -1,10 +1,10 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-07 09:53:09",
- "fin": "2026-12-07 09:54:08",
+ "debut": "2026-12-07 10:53:09",
+ "fin": "2026-12-07 10:55:27",
  "bilan": {
-  "accessibles": 22,
+  "accessibles": 13,
   "sites": 30,
   "nouvelles_publications": 0,
   "fiches_ouvertes": 0,
@@ -12,11 +12,20 @@
    "primature.gov.mr",
    "majessc.gov.mr",
    "justice.gov.mr",
+   "diplomatie.gov.mr",
    "defense.gov.mr",
+   "economie.gov.mr",
+   "education.gov.mr",
    "sante.gov.mr",
+   "hydraulique.gov.mr",
    "energies-petrole.gov.mr",
+   "fonctionpublique.gov.mr",
+   "agriculture.gov.mr",
    "transports.gov.mr",
-   "culture.gov.mr"
+   "culture.gov.mr",
+   "masef.gov.mr",
+   "taazour.mr",
+   "csa.gov.mr"
   ]
  }
 }
