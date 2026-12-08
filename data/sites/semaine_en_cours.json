@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-08 19:28:03",
+ "calcule_le": "2026-12-08 19:54:57",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -158,14 +158,16 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 9,
+   "publications": 10,
    "dont_bilingues": 3,
-   "arabe_seul": 6,
+   "arabe_seul": 7,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-08"
    ],
    "precision": {
+    "date du site (code de la page)": 1,
     "première détection (à 1 heure près)": 9
    },
    "douteux": 0
@@ -590,6 +592,16 @@
    "titre": "معالي الوزير يشرف على انطلاق النسخة السابعة من مسابقة رئيس الجمهورية لحفظ وفهم المتون المحظرية",
    "date": "2026-12-07 12:34:03",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 16,
+   "url": "https://fonctionpublique.gov.mr/ar/node/1494",
+   "titre": "موريتانيا تشارك في أعمال الجمعية العامة الثانية لمركز العمل التابع لمنظمة التعاون الإسلامي",
+   "date": "2026-12-08 00:00:00",
+   "precision": "date du site (code de la page)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null

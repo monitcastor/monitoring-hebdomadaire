@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 04/12/2026 au 10/12/2026
 
-*Calcul du 08/12/2026 à 19:28 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 08/12/2026 à 19:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 13 | sante.gov.mr | 0 | 0 | 0 | 0 |
 | 14 | hydraulique.gov.mr | 0 | 0 | 0 | 0 |
 | 15 | energies-petrole.gov.mr | 0 | 0 | 0 | 0 |
-| 16 | fonctionpublique.gov.mr | 9 | 3 | 1 | 0 |
+| 16 | fonctionpublique.gov.mr | 10 | 3 | 2 | 0 |
 | 17 | mtnima.gov.mr | 1 | 0 | 1 | 0 |
 | 18 | agriculture.gov.mr | 0 | 0 | 0 | 0 |
 | 19 | mmi.gov.mr | 0 | 0 | 0 | 0 |
