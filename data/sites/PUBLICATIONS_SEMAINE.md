@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 04/12/2026 au 10/12/2026
 
-*Calcul du 09/12/2026 à 00:21 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 09/12/2026 à 00:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
