@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 17:54:23",
+ "calcule_le": "2026-12-09 18:54:35",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -167,16 +167,17 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 10,
+   "publications": 11,
    "dont_bilingues": 3,
-   "arabe_seul": 7,
+   "arabe_seul": 8,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-05",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ],
    "precision": {
-    "date du site (code de la page)": 1,
+    "date du site (code de la page)": 2,
     "première détection (à 1 heure près)": 9
    },
    "douteux": 0
@@ -709,6 +710,16 @@
    "langue": "ar",
    "paire": "https://primature.gov.mr/index.php/fr",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 16,
+   "url": "https://fonctionpublique.gov.mr/ar/node/1495",
+   "titre": "وزيرة الوظيفة العمومية والعمل تشرف على افتتاح ورشة تكوينية لتعزيز قدرات أعضاء المجلس الوطني للحوار الاجتماعي",
+   "date": "2026-12-09 00:00:00",
+   "precision": "date du site (code de la page)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   },
   {
    "n": 17,
