@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 12:54:24",
+ "calcule_le": "2026-12-09 13:54:25",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -182,15 +182,16 @@
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 1,
-   "dont_bilingues": 0,
+   "publications": 2,
+   "dont_bilingues": 1,
    "arabe_seul": 1,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-09"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 2
    },
    "douteux": 0
   },
@@ -702,6 +703,16 @@
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 17,
+   "url": "https://mtnima.gov.mr/وزارة-التحول-الرقمي-تدشن-فضاءً-رقمياً",
+   "titre": "وزارة التحول الرقمي تدشن فضاءً رقمياً ببلدية كيفة لتعزيز ولوج المواطنين إلى الخدمات الإلكترونية",
+   "date": "2026-12-09 13:07:35",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://mtnima.gov.mr/fr/le-ministere-de-la-transformation-numerique-inaugure-un-espace-numerique-a-la-commune-de-kiffa-pour-faciliter-lacces-des-citoyens-aux-services-en-ligne",
    "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
