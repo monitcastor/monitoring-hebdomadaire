@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 07:54:30",
+ "calcule_le": "2026-12-09 08:20:22",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -108,15 +108,15 @@
   },
   "11": {
    "domaine": "education.gov.mr",
-   "publications": 12,
+   "publications": 6,
    "dont_bilingues": 0,
-   "arabe_seul": 11,
+   "arabe_seul": 5,
    "francais_seul": 1,
    "jours_publication": [
     "2026-12-09"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 12
+    "première détection (à 1 heure près)": 6
    },
    "douteux": 1
   },
@@ -356,7 +356,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 1,
-  "hors semaine": 239
+  "hors semaine": 245
  },
  "detail": [
   {
@@ -673,66 +673,6 @@
    "n": 11,
    "url": "https://education.gov.mr/index.php/ar/node/959",
    "titre": "PAA 2024 المخطط السنوي للنفقات",
-   "date": "2026-12-09 07:53:09",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 11,
-   "url": "https://education.gov.mr/index.php/ar/node/825",
-   "titre": "مقرر يقضي بجدولة العطل المدرسية للسنة الدراسية 2023-2024",
-   "date": "2026-12-09 07:53:09",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 11,
-   "url": "https://education.gov.mr/index.php/ar/node/824",
-   "titre": "مقرر يقضي بجدولة الامتحانات الوطنية للسنة الدراسية 2023-204",
-   "date": "2026-12-09 07:53:09",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 11,
-   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/4",
-   "titre": "إحصائيات",
-   "date": "2026-12-09 07:53:09",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 11,
-   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/5",
-   "titre": "نتائج المسابقات",
-   "date": "2026-12-09 07:53:09",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 11,
-   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/6",
-   "titre": "مدارس",
-   "date": "2026-12-09 07:53:09",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 11,
-   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/7",
-   "titre": "خدمات أونلاين",
    "date": "2026-12-09 07:53:09",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
