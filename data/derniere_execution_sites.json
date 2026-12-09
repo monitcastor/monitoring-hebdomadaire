@@ -1,17 +1,18 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-09 14:53:08",
- "fin": "2026-12-09 14:54:07",
+ "debut": "2026-12-09 15:53:07",
+ "fin": "2026-12-09 15:54:16",
  "bilan": {
-  "accessibles": 23,
+  "accessibles": 22,
   "sites": 30,
-  "nouvelles_publications": 2,
-  "fiches_ouvertes": 2,
+  "nouvelles_publications": 0,
+  "fiches_ouvertes": 0,
   "inaccessibles": [
    "majessc.gov.mr",
    "justice.gov.mr",
    "defense.gov.mr",
+   "finances.gov.mr",
    "sante.gov.mr",
    "energies-petrole.gov.mr",
    "transports.gov.mr",
