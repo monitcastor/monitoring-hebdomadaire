@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 08:54:21",
+ "calcule_le": "2026-12-09 09:54:21",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -8,12 +8,19 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 0,
-   "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "publications": 8,
+   "dont_bilingues": 4,
+   "arabe_seul": 4,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 8
+   },
    "douteux": 0
   },
   "2": {
@@ -343,9 +350,29 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 1,
-  "hors semaine": 251
+  "hors semaine": 253
  },
  "detail": [
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2405",
+   "titre": "رئيس الجمهورية يصل ولاية نواكشوط الشمالية لتدشين وإطلاق عدد من المشاريع التنموية",
+   "date": "2026-12-04 12:44:48",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2406",
+   "titre": "رئيس الجمهورية يشرف على تدشين وإطلاق عدد من المشاريع التنموية بولاية نواكشوط الشمالية",
+   "date": "2026-12-04 12:45:40",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
   {
    "n": 7,
    "url": "https://affairesislamiques.mr/?q=node/2030",
@@ -355,6 +382,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2407",
+   "titre": "رئيس الجمهورية يعقد لقاء مباشرا مع أطر ووجهاء وفاعلي ولاية نواكشوط الشمالية",
+   "date": "2026-12-05 00:46:31",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 24,
@@ -455,6 +492,26 @@
    "langue": "ar",
    "paire": "https://finances.gov.mr/fr/DAAF",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2408",
+   "titre": "رئيس الجمهورية: المشاريع المنجزة تهدف لبناء عاصمة عصرية تتوفر فيها الخدمات الأساسية",
+   "date": "2026-12-05 07:47:18",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2409",
+   "titre": "رئيس الجمهورية يهنئ الأسرة التربوية بمناسبة اليوم الوطني للمدرسة الجمهورية",
+   "date": "2026-12-05 07:48:03",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   },
   {
    "n": 16,
@@ -571,6 +628,36 @@
    "url": "https://affairesislamiques.mr/?q=node/2031",
    "titre": "كلمة معالي الوزير سيدي الحاج الداه ابّ عين خلال إشرافه على افتتاح الملتقي التكويني لصالح شيوخ المحاظر بكيفة",
    "date": "2026-12-05 20:41:57",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2410",
+   "titre": "رئيس الجمهورية يتوجه إلى المملكة الأردنية",
+   "date": "2026-12-06 07:48:53",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2411",
+   "titre": "رئيس الجمهورية يصل العاصمة الأردنية عمان",
+   "date": "2026-12-06 14:33:39",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2412",
+   "titre": "رئيس الجمهورية يستقبل الحاكمة العامة لكندا",
+   "date": "2026-12-07 00:36:18",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,

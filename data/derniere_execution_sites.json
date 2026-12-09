@@ -1,12 +1,12 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-09 08:53:07",
- "fin": "2026-12-09 08:54:21",
+ "debut": "2026-12-09 09:53:08",
+ "fin": "2026-12-09 09:54:21",
  "bilan": {
   "accessibles": 23,
   "sites": 30,
-  "nouvelles_publications": 0,
+  "nouvelles_publications": 10,
   "fiches_ouvertes": 6,
   "inaccessibles": [
    "majessc.gov.mr",
