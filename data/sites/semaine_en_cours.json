@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 14:09:49",
+ "calcule_le": "2026-12-09 14:54:07",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -92,15 +92,16 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 9,
-   "dont_bilingues": 9,
+   "publications": 11,
+   "dont_bilingues": 11,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-09"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 9
+    "première détection (à 1 heure près)": 11
    },
    "douteux": 0
   },
@@ -713,6 +714,26 @@
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": "https://mtnima.gov.mr/fr/le-ministere-de-la-transformation-numerique-inaugure-un-espace-numerique-a-la-commune-de-kiffa-pour-faciliter-lacces-des-citoyens-aux-services-en-ligne",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/902",
+   "titre": "الامين العام لوزارة المالية يعقد اجتماعاً مع وفد من البنك الدولي",
+   "date": "2026-12-09 14:53:08",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/902",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/index.php/ar/visions_priorites",
+   "titre": "تهدف وزارة المالية إلى تقريب خدمات مصالحها من المواطن بجودة عالية وذلك من خلال تسريع وتيرة العمل الذي تعهد بها فخامة رئيس الجمهورية السيد محمد ولد الشيخ الغزواني في برنامجه الإنتخابي. عن طريق توفير المصادر اللازمة مع مرعاة الشفافية والكفاءة في تنفيذ المصاريف. ويتطلب هذا وضع خطة ذات جدوائية لتسيير نا",
+   "date": "2026-12-09 14:53:08",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/index.php/fr/visions_priorites",
    "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
