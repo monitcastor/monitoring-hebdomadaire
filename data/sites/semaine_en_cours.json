@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 16:00:57",
+ "calcule_le": "2026-12-09 16:54:57",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -218,12 +218,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-09"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 1
+   },
    "douteux": 0
   },
   "21": {
@@ -735,6 +739,16 @@
    "langue": "ar",
    "paire": "https://finances.gov.mr/index.php/fr/visions_priorites",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-في-مكتبها-السفير-الألماني-في-موريتانيا=",
+   "titre": "معالي الوزيرة تستقبل في مكتبها السفير الألماني في موريتانيا",
+   "date": "2026-12-09 16:53:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }
