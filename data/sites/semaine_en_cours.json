@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 09:54:21",
+ "calcule_le": "2026-12-09 10:14:07",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -8,18 +8,19 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 8,
-   "dont_bilingues": 4,
-   "arabe_seul": 4,
+   "publications": 9,
+   "dont_bilingues": 9,
+   "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
    ],
    "precision": {
-    "date du site (flux RSS)": 8
+    "date du site (flux RSS)": 9
    },
    "douteux": 0
   },
@@ -350,7 +351,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 1,
-  "hors semaine": 253
+  "hors semaine": 254
  },
  "detail": [
   {
@@ -510,8 +511,8 @@
    "date": "2026-12-05 07:48:03",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 16,
@@ -640,8 +641,8 @@
    "date": "2026-12-06 07:48:53",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 1,
@@ -650,8 +651,8 @@
    "date": "2026-12-06 14:33:39",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 1,
@@ -660,8 +661,8 @@
    "date": "2026-12-07 00:36:18",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 31,
@@ -692,6 +693,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2416",
+   "titre": "الوزير الأول يترأس اجتماعا للجنة الوطنية لقيادة الاستراتيجية الوطنية لمكافحة الفساد",
+   "date": "2026-12-08 19:56:01",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
