@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-09 06:54:01",
+ "calcule_le": "2026-12-09 07:54:30",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -108,13 +108,17 @@
   },
   "11": {
    "domaine": "education.gov.mr",
-   "publications": 0,
+   "publications": 12,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
-   "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
-   "douteux": 0
+   "arabe_seul": 11,
+   "francais_seul": 1,
+   "jours_publication": [
+    "2026-12-09"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 12
+   },
+   "douteux": 1
   },
   "12": {
    "domaine": "mesrs.gov.mr",
@@ -336,14 +340,23 @@
    "douteux": 0
   }
  },
- "douteux": [],
+ "douteux": [
+  {
+   "n": 11,
+   "ar": "https://education.gov.mr/index.php/ar/node/1169",
+   "titre_ar": "معالي الوزيرة تشارك في أعمال النسخة الثانية من مؤتمر «Next Gen AI 2026» بإيطاليا",
+   "fr": "https://education.gov.mr/index.php/ar/node/1140",
+   "titre_fr": "Avis d'Appel d'Offres National N° 03/F/MERSE/CPMP-MERSE/2026",
+   "indice": "même jour, nombres communs : 2026"
+  }
+ ],
  "ecartees": {
   "déjà comptée dans un autre rapport": 0,
-  "menu ou page permanente": 49,
+  "menu ou page permanente": 61,
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 1,
-  "hors semaine": 233
+  "hors semaine": 239
  },
  "detail": [
   {
@@ -602,6 +615,126 @@
    "titre": "موريتانيا تشارك في أعمال الجمعية العامة الثانية لمركز العمل التابع لمنظمة التعاون الإسلامي",
    "date": "2026-12-08 00:00:00",
    "precision": "date du site (code de la page)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/1169",
+   "titre": "معالي الوزيرة تشارك في أعمال النسخة الثانية من مؤتمر «Next Gen AI 2026» بإيطاليا",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/1168",
+   "titre": "معالي الوزيرة تجتمع بالطواقم التربوية وممثلي آباء التلاميذ والنقابات التعليمية بألاك",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/1167",
+   "titre": "معالي الوزيرة تشرف على تدشين السكن الداخلي بمدينة ألاك",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/1166",
+   "titre": "معالي الوزيرة تلتقي الممثلة المقيمة لمنظمة الأمم المتحدة في موريتانيا",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/1140",
+   "titre": "Avis d'Appel d'Offres National N° 03/F/MERSE/CPMP-MERSE/2026",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/959",
+   "titre": "PAA 2024 المخطط السنوي للنفقات",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/825",
+   "titre": "مقرر يقضي بجدولة العطل المدرسية للسنة الدراسية 2023-2024",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/node/824",
+   "titre": "مقرر يقضي بجدولة الامتحانات الوطنية للسنة الدراسية 2023-204",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/4",
+   "titre": "إحصائيات",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/5",
+   "titre": "نتائج المسابقات",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/6",
+   "titre": "مدارس",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 11,
+   "url": "https://education.gov.mr/index.php/ar/taxonomy/term/7",
+   "titre": "خدمات أونلاين",
+   "date": "2026-12-09 07:53:09",
+   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
