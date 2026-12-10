@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-10 14:54:22",
+ "calcule_le": "2026-12-10 15:11:50",
  "semaine": {
   "debut": "2026-12-04 00:00:00",
   "fin": "2026-12-11 00:00:00"
@@ -184,16 +184,17 @@
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 2,
-   "dont_bilingues": 1,
+   "publications": 3,
+   "dont_bilingues": 2,
    "arabe_seul": 1,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-05",
-    "2026-12-09"
+    "2026-12-09",
+    "2026-12-10"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -771,6 +772,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 17,
+   "url": "https://mtnima.gov.mr/لعيون-الأمين-العام-لوزارة-التحول-الرق",
+   "titre": "لعيون: الأمين العام لوزارة التحول الرقمي وعصرنة الإدارة يفتتح ورشة تكوينية حول الأدوات المبتكرة والذكية لجمع البيانات",
+   "date": "2026-12-10 14:55:05",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://mtnima.gov.mr/fr/aioun-le-secretaire-general-du-ministere-de-la-transformation-numerique-et-de-la-modernisation-de-ladministration-ouvre-un-atelier-de-formation-aux-outils-innovants-et-intelligents-de-collecte-de",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
