@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
 SIX_JOURS = timedelta(hours=144)
@@ -123,8 +123,13 @@ class Publications:
 
     Même publication : même adresse ; sinon même identifiant numérique ; sinon même page et même minute,
     à condition qu'un seul candidat convienne et qu'il ne s'y oppose ni par un autre identifiant numérique
-    ni par un autre format (deux photos, ou un texte et un partage, publiés la même minute restent distincts).
+    ni par un autre format (deux photos, ou un texte et un partage, publiés la même minute restent distincts),
+    ni par une autre adresse relevée lors de la même lecture de la page. Depuis 1.1.2 : deux adresses relevées
+    par la même capture à moins de LECTURE d'intervalle sont deux publications distinctes (les adresses pfbid
+    changent d'une capture à l'autre, jamais au cours d'une même lecture).
     """
+
+    LECTURE = timedelta(minutes=30)
 
     def __init__(self):
         self.pubs: list[dict] = []
@@ -132,32 +137,41 @@ class Publications:
         self.par_num: dict[tuple, dict] = {}
         self.par_minute: dict[tuple, list] = {}
 
-    @staticmethod
-    def compatible(p: dict, num: str | None, fmt: str | None) -> bool:
+    @classmethod
+    def compatible(cls, p: dict, num: str | None, fmt: str | None, url: str | None = None,
+                   capture: str | None = None, lu: datetime | None = None) -> bool:
         if num and p["nums"] and num not in p["nums"]:
             return False
         if fmt and p["format"] and fmt != p["format"]:
             return False
+        if url and capture and lu:
+            for c, t, u in p["lus"]:
+                if c == capture and u != url and abs(t - lu) < cls.LECTURE:
+                    return False
         return True
 
-    def trouver(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None) -> dict | None:
+    def trouver(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None,
+                capture: str | None = None, lu: datetime | None = None) -> dict | None:
         if url and url in self.par_url:
             return self.par_url[url]
         num = ident_num(url)
         if num and (page, num) in self.par_num:
             return self.par_num[(page, num)]
         if date_post and precision == "minute":
-            cands = [p for p in self.par_minute.get((page, date_post), []) if self.compatible(p, num, fmt)]
+            cands = [p for p in self.par_minute.get((page, date_post), []) if self.compatible(p, num, fmt, url, capture, lu)]
             if len(cands) == 1:
                 return cands[0]
         return None
 
-    def ajouter(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None) -> dict:
-        p = self.trouver(page, url, date_post, precision, fmt)
+    def ajouter(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None,
+                capture: str | None = None, lu: datetime | None = None) -> dict:
+        p = self.trouver(page, url, date_post, precision, fmt, capture, lu)
         if p is None:
             p = {"page": page, "urls": set(), "nums": set(), "date_post": None, "precision": None, "lectures": [],
-                 "format": None, "langue": None, "disparu": False, "a_verifier": False, "source": set()}
+                 "format": None, "langue": None, "disparu": False, "a_verifier": False, "source": set(), "lus": []}
             self.pubs.append(p)
+        if url and capture and lu:
+            p["lus"].append((capture, lu, url))
         if url:
             p["urls"].add(url)
             self.par_url[url] = p
@@ -223,7 +237,8 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
     for l in collecte:
         page = int(l.get("page") or l.get("dept") or 0)
         p = P.ajouter(page, l.get("post_url"), iso(l.get("date_post")), l.get("precision"),
-                      l.get("format") if l.get("role") == "enregistrement" else None)
+                      l.get("format") if l.get("role") == "enregistrement" else None,
+                      l.get("capture"), iso(l.get("date_iso")))
         p["source"].add("captures")
         p["a_verifier"] |= bool(l.get("a_verifier"))
         role = l.get("role")
