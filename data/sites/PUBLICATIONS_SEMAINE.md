@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 11/12/2026 au 17/12/2026
 
-*Calcul du 11/12/2026 à 21:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 11/12/2026 à 22:30 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@
 | 28 | environnement.gov.mr | 0 | 0 | 0 | 0 |
 | 29 | msgg.gov.mr | 0 | 0 | 0 | 0 |
 | 30 | taazour.mr | 0 | 0 | 0 | 0 |
-| 31 | cdhahrsc.gov.mr | 2 | 0 | 1 | 0 |
+| 31 | cdhahrsc.gov.mr | 3 | 0 | 1 | 0 |
 | 32 | csa.gov.mr | 33 | 0 | 1 | 0 |
 
 **Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 61 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 1 ; hors semaine : 301

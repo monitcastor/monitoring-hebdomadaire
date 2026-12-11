@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-11 21:54:07",
+ "calcule_le": "2026-12-11 22:30:24",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -292,15 +292,15 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 2,
+   "publications": 3,
    "dont_bilingues": 0,
-   "arabe_seul": 2,
+   "arabe_seul": 3,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-11"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -685,6 +685,16 @@
    "titre": "حصيلة ثلاث سنوات من عمل مفوضية الأمن الغذائي تنفيذا لتعهدات فخامة رئيس الجمهورية السيد محمد الشيخ الغزواني.",
    "date": "2026-12-11 20:42:10",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/11/معالي-مفوض-حقوق-الإنسان،-يلتقي-المنتد",
+   "titre": "معالي مفوض حقوق الإنسان، يلتقي المنتدي الجهوي لمنظمات المجتمع المدني بولاية الحوض الشرقي.",
+   "date": "2026-12-11 21:57:09",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
