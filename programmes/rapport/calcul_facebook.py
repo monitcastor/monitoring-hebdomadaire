@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
 SIX_JOURS = timedelta(hours=144)
@@ -101,6 +101,23 @@ def nombre_brut(s) -> int | None:
     return int(re.sub(r"\D", "", chiffres) or 0)
 
 
+RE_TYPE_REACTION = re.compile(r"(\d+(?:[ .,]\d+)*\s*(?:[KkMm](?![A-Za-z]))?)\s*personnes?\b")
+
+
+def reactions_brut(s) -> int | None:
+    """Libellé des réactions -> nombre. Quand Facebook n'affiche pas le total, la capture relève les libellés
+    par type (« J’aime : 7 personnes ; J’adore : 2 personnes ») : le nombre est alors la somme des types (9),
+    « 2,7 K personnes » comptant pour 2700. Un libellé à un seul nombre suit la règle de nombre_brut."""
+    if isinstance(s, str):
+        t = s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+        for c in ESPACES:
+            t = t.replace(c, " ")
+        types = RE_TYPE_REACTION.findall(t)
+        if len(types) > 1:
+            return sum(nombre_brut(x) or 0 for x in types)
+    return nombre_brut(s)
+
+
 class Publications:
     """Regroupe les lignes d'une même publication, même si Facebook l'a affichée sous deux adresses.
 
@@ -164,7 +181,7 @@ def compteurs(l: dict) -> tuple[int, int, int] | None:
     brut = l.get("brut") or {}
     vals = []
     for cle in ("reactions", "comments", "partages"):
-        v = nombre_brut(brut.get(cle))
+        v = (reactions_brut if cle == "reactions" else nombre_brut)(brut.get(cle))
         if v is None and l.get(cle) is not None:
             v = nombre_brut(l.get(cle))
         vals.append(v)
