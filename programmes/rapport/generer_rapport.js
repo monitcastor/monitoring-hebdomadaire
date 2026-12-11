@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.8.0";   // 1.8.0 : éléments du rapport 1 repris (puces « المحتوى » et « التوثيق والتسمية », abonnés gagnés en nombre, notes sous les tableaux, HTTPS)
+const VERSION = "1.9.0";   // 1.9.0 : variations hebdomadaire et cumulée des fiches (production, presse, accès au site) ; ligne du Conseil des ministres avant la ligne 1
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -229,6 +229,10 @@ function comparatif() {
     "إجمالي التفاعلات (مؤقت)", "وسيط نسبة التفاعل (مؤقت)", "وسيط نسبة التفاعل للأسبوع السابق (نهائي)",
     "التغطيات: أنشطة القطاع المنفردة", "التغطيات: أنشطة مشتركة"];
   const lignes = [{ entete: true, cellules: ent.map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 15 })) }];
+  // Conseil des ministres (département 0) : avant la ligne 1, sans numéro ni fiche ; ses couvertures entrent dans le total du résumé
+  const cm = C.presse && C.presse.conseil;
+  const v0 = ["", "الاجتماع الأسبوعي لمجلس الوزراء", GM, GM, GM, GM, GM, GM, GM, cm ? String(cm.couvertures) : NAQ, GM];
+  lignes.push({ cellules: v0.map((x, i) => cellule(x, L[i], { size: 16, fond: K.fond2, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
   for (let n = 1; n <= 32; n++) {
     const f = fb(n);
     const v = [String(n), NOMS[n],
@@ -245,6 +249,7 @@ function comparatif() {
     note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00)."),
     note("القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
     note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة."),
+    note("يضم سطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بلاغ المجلس وقراراته، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى أي قطاع."),
     note("في غياب أهداف اتصالية محددة، فإن هذا الجدول يقارن دون أن يرتب.", { after: 160 }),
     ...activitesCommunes()];
 }
@@ -269,13 +274,16 @@ function carte(n) {
   const vide = () => cellule("", L[0], { fond: K.fond2 });
   const ligne = (premiere, ind, val, sem = GM, cum = GM) => ({ cellules: [premiere, cellule(ind, L[1], { align: AlignmentType.RIGHT }), cellule(val, L[2]), cellule(sem, L[3]), cellule(cum, L[4])] }).cellules.filter(Boolean);
   const ent = { entete: true, cellules: ["المحور", "المؤشر", "القيمة", "التغير الأسبوعي", "التغير التراكمي منذ 11/27"].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 17 })) };
+  // Variations calculées par calcul_rapport (C.variations) ; « غ.م » quand la valeur manque d'un côté
+  const V = ((C.variations || {}).structures || {})[n] || {};
+  const sem = (k) => (V[k] && V[k].sem) || GM, cum = (k) => (V[k] && V[k].cum) || GM;
   const accTxt = !a ? GM : a.tests ? `${pct(a.accessibilite)} / ${a.accessibilite_pointe == null ? GM : pct(a.accessibilite_pointe)}` : NAQ;
   const rows = [
     ent,
     { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? varSemaine(f) : GM, f ? (f.variation_cumul || GM) : GM) },
-    { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? vTxt(f.publications) : NAQ) },
-    { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", a ? String(pu.publications) : GM) },
-    { cellules: ligne(vide(), "منها منشورات باللغتين", a ? String(pu.dont_bilingues) : GM) },
+    { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? vTxt(f.publications) : NAQ, sem("publications_fb"), cum("publications_fb")) },
+    { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", a ? String(pu.publications) : GM, sem("publications_site"), cum("publications_site")) },
+    { cellules: ligne(vide(), "منها منشورات باللغتين", a ? String(pu.dont_bilingues) : GM, sem("bilingues_site"), cum("bilingues_site")) },
     { cellules: ligne(vide(), "عدد الأيام دون نشر (كل القنوات)", f ? vTxt(f.jours_sans_publication) : NAQ) },
     { cellules: ligne(axe("التفاعل (الأسبوع الحالي، مؤقت)", K.violet), "إجمالي ردود الفعل", f ? vMil(f.reactions) : NAQ) },
     { cellules: ligne(vide(), "إجمالي التعليقات", f ? vMil(f.commentaires) : NAQ) },
@@ -285,9 +293,9 @@ function carte(n) {
     { cellules: ligne(axe("التفاعل (الأسبوع السابق، نهائي)", K.violet), "إجمالي التفاعلات", f ? vMil(f.interactions_precedent) : NAQ) },
     { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median_precedent : NAQ) },
     { cellules: ligne(axe("التجاوب", K.orange), "أسئلة المواطنين في التعليقات والرد عليها", NAQ) },
-    { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "تغطيات أنشطة القطاع المنفردة", String(pr.couvertures)) },
-    { cellules: ligne(vide(), "تغطيات الأنشطة المشتركة (تُعرض منفصلة ولا تُجمع)", String(pr.communes || 0)) },
-    { cellules: ligne(axe("الموقع الإلكتروني للقطاع", K.canard), "نسبة إتاحة الموقع (كل الساعات / أوقات الذروة)", accTxt) },
+    { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "تغطيات أنشطة القطاع المنفردة", String(pr.couvertures), sem("couvertures"), cum("couvertures")) },
+    { cellules: ligne(vide(), "تغطيات الأنشطة المشتركة (تُعرض منفصلة ولا تُجمع)", String(pr.communes || 0), sem("communes"), cum("communes")) },
+    { cellules: ligne(axe("الموقع الإلكتروني للقطاع", K.canard), "نسبة إتاحة الموقع (كل الساعات / أوقات الذروة)", accTxt, sem("acces"), cum("acces")) },
   ];
   // Légende : paragraphe chiffré écrit par calcul_rapport (C.legendes) + note qualitative de l'agent (sans chiffre)
   const morceaux = [];
@@ -357,6 +365,7 @@ function annexe() {
     "يتم جمع البيانات من مصادر متاحة للعموم.",
     "«ناقصة»: تعني عدم رصد المعطى لهذا الأسبوع.",
     "«غ.م»: يعني أن المعطى غير متاح أو أن القناة غير موجودة.",
+    "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة الأسبوع الأول (27 نوفمبر إلى 03 دجمبر 2026) حين تتوفر. ويُعبَّر عن تغير نسبة إتاحة الموقع بالنقاط المئوية. ولا يُحسب تغير للتفاعلات المؤقتة.",
     "«لا منشورات»: يعني أن البحث لم يرصد أي منشور.",
   ];
   const L = [1600, 6800, 2400];

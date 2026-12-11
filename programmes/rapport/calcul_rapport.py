@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.8.0"   # 1.8.0 : état HTTPS de chaque site (certificat valide, invalide, ou site servi sans HTTPS)
+VERSION = "1.9.0"   # 1.9.0 : variations hebdomadaire et cumulée des fiches ; Conseil des ministres (département 0) compté au total, hors fiches
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -55,11 +55,14 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
     - une couverture d'une activité commune (ligne portant "activite_commune") compte une seule fois, au
       registre des activités communes ; chaque département de l'activité la voit dans un chiffre séparé
       (« مشتركة »), jamais additionné au premier ;
+    - une couverture du Conseil des ministres (département 0, « الاجتماع الأسبوعي لمجلس الوزراء », règles du
+      16/12/2026) compte dans le total de la semaine et dans la ligne du Conseil, jamais dans une fiche ni dans
+      une activité commune, même si la ligne porte "activite_commune" ;
     - le total de la semaine compte chaque article une seule fois, même s'il concerne plusieurs départements."""
     f = dossier / "Donnees" / "Presse" / "collecte_rimnow.jsonl"
     res = {n: {"couvertures": 0, "communes": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
     if not f.exists():
-        return {"etat": NAQ, "structures": res, "articles": 0, "articles_communs": 0, "activites": []}
+        return {"etat": NAQ, "structures": res, "articles": 0, "articles_communs": 0, "activites": [], "conseil": None}
     registre = {}
     fr_ = dossier / "Donnees" / "Presse" / "activites_communes.jsonl"
     if fr_.exists():
@@ -69,7 +72,7 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
                 registre[a["id"]] = a
             except (json.JSONDecodeError, KeyError):
                 continue
-    vus, articles = set(), set()
+    vus, articles, conseil = set(), set(), set()
     arts_ac, depts_ac, dates_ac = {}, {}, {}
     for l in f.read_text(encoding="utf-8").splitlines():
         try:
@@ -84,6 +87,9 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
         vus.add(cle)
         art = (d["titre"].strip(), d["source"].strip())
         articles.add(art)
+        if int(d["dept"]) == 0:   # Conseil des ministres : total de la semaine seulement
+            conseil.add(art)
+            continue
         ac = d.get("activite_commune")
         if ac:
             arts_ac.setdefault(ac, set()).add(art)
@@ -108,7 +114,8 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
     activites.sort(key=lambda a: (a["date"], a["id"]))
     communs = set().union(*arts_ac.values()) if arts_ac else set()
     return {"etat": "ok", "structures": res, "articles": len(articles), "articles_communs": len(communs),
-            "activites": activites, "activites_hors_registre": sorted(hors_registre)}
+            "activites": activites, "activites_hors_registre": sorted(hors_registre),
+            "conseil": {"couvertures": len(conseil)}}
 
 
 # ------------------------------------------------------- sites : mesures
@@ -298,6 +305,86 @@ def legende(r: dict, n: int) -> str:
     return " ".join(phrases)
 
 
+# ---------------------------------------------------------------- variations des fiches
+GM = "غ.م"
+
+
+def _ecart(actuel, avant) -> str:
+    """Écart en nombre, signe après le nombre (« 5+ », « 3- », « 0 ») : le générateur l'affiche selon la règle arabe."""
+    if not isinstance(actuel, int) or not isinstance(avant, int) or isinstance(actuel, bool) or isinstance(avant, bool):
+        return GM
+    d = actuel - avant
+    return milliers(abs(d)) + ("+" if d > 0 else "-" if d < 0 else "")
+
+
+def _ecart_points(actuel, avant) -> str:
+    """Écart d'un taux d'accès, en points de pourcentage, une décimale (« 2,5+ »)."""
+    if not isinstance(actuel, (int, float)) or not isinstance(avant, (int, float)):
+        return GM
+    d = round(actuel - avant, 1)
+    return decimal(abs(d), 1) + ("+" if d > 0 else "-" if d < 0 else "")
+
+
+def _valeurs(c: dict, n: int) -> dict:
+    """Valeurs d'une fiche telles que publiées dans un rapport produit par ce programme (calculs.json)."""
+    fbs = c.get("facebook") or {}
+    f = None if fbs.get("etat") == NAQ else (fbs.get("structures") or {}).get(str(n))
+    a = (c.get("sites") or {}).get("accessibilite", {}).get(str(n)) or (c.get("sites") or {}).get("accessibilite", {}).get(n)
+    pu = ((c.get("sites") or {}).get("publications") or {}).get("structures", {}).get(str(n))
+    pr = c.get("presse") or {}
+    ps = None if pr.get("etat") == NAQ else (pr.get("structures") or {}).get(str(n)) or (pr.get("structures") or {}).get(n)
+    mesure = bool(a and a.get("tests"))
+    return {
+        "publications_fb": f.get("publications") if f else None,
+        "publications_site": pu.get("publications") if (pu and mesure) else None,
+        "bilingues_site": pu.get("dont_bilingues") if (pu and mesure) else None,
+        "couvertures": ps.get("couvertures") if ps else None,
+        "communes": ps.get("communes", 0) if ps else None,
+        "acces": a.get("accessibilite") if mesure else None,
+        "acces_pointe": a.get("accessibilite_pointe") if mesure else None,
+    }
+
+
+def _valeurs_reference_0001(ref: dict | None, n: int) -> dict:
+    """Valeurs de la semaine 1 (rapport 0001, chaîne précédente) : seules les publications Facebook sont reprises.
+    Les couvertures du rapport 0001 ont été comptées par une autre chaîne de collecte, sans séparation des
+    activités communes : elles ne servent pas de base de comparaison ; le site n'était pas encore suivi."""
+    v = (ref or {}).get("structures", {}).get(str(n)) or {}
+    p = v.get("publications_fb")
+    return {"publications_fb": p if isinstance(p, int) else None}
+
+
+def variations(r: dict, dossier: Path, numero: int) -> dict:
+    """Pour chaque fiche, écart avec la semaine précédente (« التغير الأسبوعي ») et avec la semaine 1, semaine
+    du 27/11 (« التغير التراكمي منذ 11/27 »), pour les publications Facebook, les publications du site et celles
+    en deux langues, les couvertures (activités propres et communes) et l'accès au site.
+    Base : les valeurs publiées dans le rapport précédent (Donnees/Rapport_NNNN/calculs.json, figé au moment du
+    rapport), et, pour la semaine 1, le rapport 0001 (reference_rapport_0001.json). Une valeur absente de part ou
+    d'autre donne « غ.م ». Les interactions n'ont pas de variation : la valeur de la semaine est provisoire."""
+    def charger(k: int) -> dict | None:
+        f = dossier / "Donnees" / f"Rapport_{k:04d}" / "calculs.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+    ref = r.get("reference")
+    prec = charger(numero - 1) if numero > 2 else None
+    out = {}
+    for n in range(1, 33):
+        v = _valeurs(r, n)
+        p = _valeurs(prec, n) if prec else _valeurs_reference_0001(ref, n) if numero == 2 else {}
+        b = _valeurs_reference_0001(ref, n)
+        e = {}
+        for k in ("publications_fb", "publications_site", "bilingues_site", "couvertures", "communes"):
+            e[k] = {"sem": _ecart(v.get(k), p.get(k)), "cum": _ecart(v.get(k), b.get(k))}
+        e["acces"] = {"sem": (GM if _ecart_points(v["acces"], p.get("acces")) == GM else
+                              _ecart_points(v["acces"], p.get("acces")) + " / " + _ecart_points(v["acces_pointe"], p.get("acces_pointe"))),
+                      "cum": GM}
+        out[str(n)] = e
+    return {"base_semaine": (f"Rapport_{numero - 1:04d}/calculs.json" if prec else
+                             "reference_rapport_0001.json" if numero == 2 else None),
+            "base_cumul": "reference_rapport_0001.json (publications Facebook seulement)",
+            "structures": out}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dossier", required=True)
@@ -328,6 +415,7 @@ def main() -> int:
     r["facebook"] = facebook(dossier, debut, r["sites"]["publications"])
     r["phrases"] = phrases_resume(r)
     r["legendes"] = {str(n): legende(r, n) for n in range(1, 33)}
+    r["variations"] = variations(r, dossier, a.numero)
     texte = json.dumps(r, ensure_ascii=False, indent=1)
     interdits = controle_chiffres(texte)
     if interdits:
