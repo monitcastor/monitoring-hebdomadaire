@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-11 19:54:19",
+ "calcule_le": "2026-12-11 20:43:35",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -292,26 +292,30 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 1,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 2,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-11"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 2
    },
    "douteux": 0
   },
   "32": {
    "domaine": "csa.gov.mr",
-   "publications": 0,
+   "publications": 33,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 33,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-11"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 33
+   },
    "douteux": 0
   }
  },
@@ -321,7 +325,7 @@
   "menu ou page permanente": 61,
   "amorce sans date du site": 203,
   "autre domaine": 10,
-  "doublon (même titre, même jour)": 0,
+  "doublon (même titre, même jour)": 1,
   "hors semaine": 301
  },
  "detail": [
@@ -341,6 +345,346 @@
    "titre": "مفوض حقوق الانسان يطلق أقطاب تنموية بولاية الحوض الشرقي.",
    "date": "2026-12-11 11:39:08",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/11/مفوض-حقوق-الإنسان-يؤدي-زيارة-تفقد-للمن",
+   "titre": "مفوض حقوق الإنسان يؤدي زيارة تفقد للمندوبية الجهوية للمنطقة الشرقية.",
+   "date": "2026-12-11 20:23:13",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1979",
+   "titre": "بلادنا تتسلم شحنة من الأرز هدية من اليابان",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1978",
+   "titre": "الجمعية الوطنية تدرس ميزانية المفوضية 2027",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1977",
+   "titre": "مفوضة الأمن الغذائي تستقبل القائم بالأعمال في السفارة الأوكرانية",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1976",
+   "titre": "المفوضية تقدم مساعدات للمتضررين من الأمطار في تيرس الزمور",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1975",
+   "titre": "مفوضة الأمن الغذائي تستقبل بعثة من صندوق النقد الدولي",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1974",
+   "titre": "مفوضة الأمن الغذائي تستقبل الممثل المقيم لبرنامج الغذاء العالمي",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1973",
+   "titre": "مفوضة الأمن الغذائي تعود إلى نواكشوط",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1972",
+   "titre": "خطاب مفوضة الأمن الغذائي أمام الدورة الـ54 للجنة الأمن الغذائي",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1958",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى جميع الولايات",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1957",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية الحوض الشرقي",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1956",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية الحوض الغربي",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1955",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية لعصابه",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1954",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية گورگول",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1953",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية لبراكنة",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1952",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية اترارزة",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1951",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية آدرار",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1950",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية داخلت نواذيبو",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1948",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية تگانت",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1947",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية گيدي ماغه",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1946",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية تيرس الزمور",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1945",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية إينشيري",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1944",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية نواكشوط الشمالية",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1943",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية نواكشوط الجنوبية",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1942",
+   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية نواكشوط الغربية",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1860",
+   "titre": "حصيلة البرامج والأنشطة المنفذة من طرف المفوضية خلال ستة أعوام",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1801",
+   "titre": "حصيلة عمل المفوضية 2024",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1742",
+   "titre": "حصيلة عمل المفوضية خلال المأمورية الأولى لرئيس الجمهورية",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1657",
+   "titre": "برنامج اللقاء المفتوح مع معالي مفوضة الأمن الغذائي",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1651",
+   "titre": "التوزيعات الغذائية المجانية المنفذة من طرف المفوضية والممولة من البنك الإسلامي للتنمية",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1650",
+   "titre": "فيلم وثائقي يرصد حصيلة عمل المفوضية على مدى أربع سنوات",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1510",
+   "titre": "أبرز إنجازات وتدخلات مفوضية الأمن الغذائي على مدى ثلاثة أعوام، تطبيقا لتعهدات فخامة رئيس الجمهورية السيد محمد ولد الشيخ الغزواني.",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1509",
+   "titre": "وثائقي عن حصيلة عمل مفوضية الأمن الغذائي على مدى ثلاث سنوات.",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 32,
+   "url": "https://csa.gov.mr/index.php/node/1508",
+   "titre": "حصيلة ثلاث سنوات من عمل مفوضية الأمن الغذائي تنفيذا لتعهدات فخامة رئيس الجمهورية السيد محمد الشيخ الغزواني.",
+   "date": "2026-12-11 20:42:10",
+   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
