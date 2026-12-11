@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-11 00:28:24",
+ "calcule_le": "2026-12-11 00:54:26",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -78,12 +78,16 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 0,
-   "dont_bilingues": 0,
+   "publications": 1,
+   "dont_bilingues": 1,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-11"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 1
+   },
    "douteux": 0
   },
   "10": {
@@ -316,5 +320,16 @@
   "doublon (même titre, même jour)": 0,
   "hors semaine": 300
  },
- "detail": []
+ "detail": [
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/index.php/ar/node/895",
+   "titre": "ميزانية البرامج تبادل الخبرات بين أطر وزارتي المالية والتربية في موريتانيا ونظرائهم في المملكة المغربية",
+   "date": "2026-12-11 00:53:08",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/index.php/fr/node/895",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  }
+ ]
 }
