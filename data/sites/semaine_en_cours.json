@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-11 11:00:34",
+ "calcule_le": "2026-12-11 11:54:07",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -292,12 +292,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-11"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "32": {
@@ -330,6 +334,16 @@
    "langue": "ar",
    "paire": "https://finances.gov.mr/index.php/fr/node/895",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/11/مفوض-حقوق-الانسان-يطلق-أقطاب-تنموية-بو",
+   "titre": "مفوض حقوق الانسان يطلق أقطاب تنموية بولاية الحوض الشرقي.",
+   "date": "2026-12-11 11:39:08",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }
