@@ -23,7 +23,7 @@ que Facebook affiche. Ce programme, seul, en tire les indicateurs :
     seule publication, pages sans badge bleu et pages dont le nom arabe affiché
     sur Facebook diffère du nom arabe de la structure dans le rapport 0001
     (noms_rapport_0001.json ; caractères latins, ponctuation, signes
-    diacritiques et espaces ne comptent pas).
+    diacritiques, espaces et mention du pays ne comptent pas).
 
 Il lit les fichiers du Mac (rien ne sort du dossier du projet) et ne modifie rien.
 Utilisé par calcul_rapport.py ; lançable seul pour contrôle :
@@ -79,6 +79,18 @@ def nom_arabe(s: str | None) -> str | None:
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"(?:(?<=^)|(?<= ))و (?=\S)", "و", s)
     return s or None
+
+
+PAYS = {"موريتانيا", "الموريتانية", "الموريتاني"}
+
+
+def nom_comparable(s: str | None) -> str | None:
+    """Nom arabe sans la mention du pays (« موريتانيا », « الموريتانية ») : l'ajout du pays au nom de la page
+    n'est pas un écart de dénomination (décision du 11/12/2026)."""
+    s = nom_arabe(s)
+    if not s:
+        return None
+    return " ".join(m for m in s.split(" ") if m not in PAYS) or None
 
 
 def moyenne(x: float, chiffres: int = 1) -> str:
@@ -417,7 +429,8 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             tmp = mediane([v / a_prec for v in defin]) if a_prec else NAQ
 
         nom = ident.get(n, {}).get("nom_affiche")
-        nom_ar, nom_ref = nom_arabe(nom), nom_arabe(NOMS_0001.get(str(n)))
+        nom_ar = nom_arabe(nom)
+        nom_cmp, nom_ref = nom_comparable(nom), nom_comparable(NOMS_0001.get(str(n)))
         e = {
             "abonnes": a, "abonnes_arrondi": ab.get(n, {}).get("arrondi"),
             "variation": evolution(a, a_prec), "variation_cumul": evolution(a, ab_depart.get(n)),
@@ -434,7 +447,7 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             "badge": ident.get(n, {}).get("badge"), "nom_affiche": nom,
             "nom_change": bool(ident.get(n) and ident_prec.get(n) and ident[n]["nom_affiche"] != ident_prec[n]["nom_affiche"]),
             "nom_arabe": nom_ar, "nom_rapport_0001": NOMS_0001.get(str(n)),
-            "nom_conforme": (nom_ar == nom_ref) if nom_ar else None,
+            "nom_conforme": (nom_cmp == nom_ref) if nom_cmp else None,
             "couverture_cloture": (cov_jeudi.get(n) or {}).get("statut"),
         }
         e["phrase"] = phrase_structure(e, n)
