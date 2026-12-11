@@ -13,6 +13,9 @@ que Facebook affiche. Ce programme, seul, en tire les indicateurs :
     (mesure de la capture de clôture du jeudi) ;
   - mesure définitive des publications de la semaine précédente : première
     mesure prise au moins six jours (144 heures) après la publication ;
+  - une lecture qui porte "remplace": "<date_iso>" écarte, pour la même
+    adresse, la lecture prise à cette heure (lecture exacte d'un total que
+    Facebook n'affichait qu'arrondi ; règle décidée le 11/12/2026) ;
   - taux d'interaction d'une publication = interactions / abonnés de la page à
     la clôture de sa semaine ; le rapport en donne la valeur médiane.
 
@@ -33,7 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
 SIX_JOURS = timedelta(hours=144)
@@ -233,7 +236,9 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
 
     # --- publications et lectures
     P = Publications()
-    controles = {"libelles_corrigeant_l_agent": 0, "lignes_sans_compteur": 0}
+    controles = {"libelles_corrigeant_l_agent": 0, "lignes_sans_compteur": 0, "lectures_remplacees": 0}
+    # lectures écartées par une lecture plus exacte de la même publication ("remplace" : heure de la lecture écartée)
+    remplacees = {(l.get("post_url"), l.get("remplace")) for l in collecte if l.get("remplace")}
     for l in collecte:
         page = int(l.get("page") or l.get("dept") or 0)
         p = P.ajouter(page, l.get("post_url"), iso(l.get("date_post")), l.get("precision"),
@@ -253,6 +258,9 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             continue
         if any(l.get(k) is not None and int(l.get(k) or 0) != v for k, v in zip(("reactions", "comments", "partages"), c)):
             controles["libelles_corrigeant_l_agent"] += 1
+        if (l.get("post_url"), l.get("date_iso")) in remplacees:
+            controles["lectures_remplacees"] += 1
+            continue
         p["lectures"].append({"lu": lu, "inter": sum(c), "c": c, "capture": l.get("capture"), "semaine_capture": l.get("semaine_capture")})
 
     # Semaine 1 : la liste des publications vient du relevé transmis par l'utilisateur (ses mesures ne sont pas reprises)
