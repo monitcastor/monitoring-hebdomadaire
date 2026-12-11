@@ -1,27 +1,19 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-10 23:54:30",
+ "calcule_le": "2026-12-11 00:28:24",
  "semaine": {
-  "debut": "2026-12-04 00:00:00",
-  "fin": "2026-12-11 00:00:00"
+  "debut": "2026-12-11 00:00:00",
+  "fin": "2026-12-18 00:00:00"
  },
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 9,
-   "dont_bilingues": 9,
+   "publications": 0,
+   "dont_bilingues": 0,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-07",
-    "2026-12-08"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 9
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "2": {
@@ -66,18 +58,12 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 3,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 3,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-07"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 3
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "8": {
@@ -92,17 +78,12 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 11,
-   "dont_bilingues": 11,
+   "publications": 0,
+   "dont_bilingues": 0,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-05",
-    "2026-12-09"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 11
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "10": {
@@ -167,36 +148,22 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 13,
-   "dont_bilingues": 3,
-   "arabe_seul": 10,
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-05",
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10"
-   ],
-   "precision": {
-    "date du site (code de la page)": 4,
-    "première détection (à 1 heure près)": 9
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 3,
-   "dont_bilingues": 2,
-   "arabe_seul": 1,
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-05",
-    "2026-12-09",
-    "2026-12-10"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 3
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "18": {
@@ -221,16 +188,12 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 1,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-09"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 1
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "21": {
@@ -255,16 +218,12 @@
   },
   "24": {
    "domaine": "habitat.gov.mr",
-   "publications": 1,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-05"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 1
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "25": {
@@ -329,18 +288,12 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 3,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 3,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-05",
-    "2026-12-07",
-    "2026-12-10"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 3
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "32": {
@@ -360,449 +313,8 @@
   "menu ou page permanente": 61,
   "amorce sans date du site": 203,
   "autre domaine": 10,
-  "doublon (même titre, même jour)": 1,
-  "hors semaine": 255
+  "doublon (même titre, même jour)": 0,
+  "hors semaine": 300
  },
- "detail": [
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2405",
-   "titre": "رئيس الجمهورية يصل ولاية نواكشوط الشمالية لتدشين وإطلاق عدد من المشاريع التنموية",
-   "date": "2026-12-04 12:44:48",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2406",
-   "titre": "رئيس الجمهورية يشرف على تدشين وإطلاق عدد من المشاريع التنموية بولاية نواكشوط الشمالية",
-   "date": "2026-12-04 12:45:40",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 7,
-   "url": "https://affairesislamiques.mr/?q=node/2030",
-   "titre": "كرو: معالي الوزير يؤدي زيارة لمحظرة ابن القاسم النموذجية",
-   "date": "2026-12-04 15:39:39",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2407",
-   "titre": "رئيس الجمهورية يعقد لقاء مباشرا مع أطر ووجهاء وفاعلي ولاية نواكشوط الشمالية",
-   "date": "2026-12-05 00:46:31",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 24,
-   "url": "https://habitat.gov.mr/ar/node/2608",
-   "titre": "معالي الوزير يستعرض أمام لجنة المالية بالجمعية الوطنية بنود ميزانية القطاع لسنة 2027",
-   "date": "2026-12-05 01:01:29",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/900",
-   "titre": "وزارة العمل الاجتماعي - إطار النفقات على المدى المتوسط 2026-2028",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/900",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/894",
-   "titre": "بلاغ حول المعاشات التقاعدية",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/894",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/881",
-   "titre": "المشروع السنوي للأداء",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/881",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/876",
-   "titre": "التقرير الاقتصادي والمالي (ملحق بمشروع قانون المالية الأصلي لعام 2027 )",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/876",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/875",
-   "titre": "تقرير النفقات الجبائية لسنة 2025 ( ملحق بمشروع قانون المالية الأصلي لعام 2027)",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/875",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/893",
-   "titre": "وزارة المالية تستكمل برنامجاً تكوينيا حول استعاب مقاربة ميزانية البرامج",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/893",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/892",
-   "titre": "المفتشية العامة للمالية تعزز قدرات المكلفين بمتابعة وتقييم أداء البرامج الميزانوية",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/892",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/886",
-   "titre": "لجنة المالية بالجمعية الوطنية تعقد اجتماعاً لدراسة مشروع قانون المالية الأصلي لسنة 2027",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/886",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/DAAF",
-   "titre": "مديرية الشؤون الإدارية والمالية",
-   "date": "2026-12-05 07:38:49",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/DAAF",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2408",
-   "titre": "رئيس الجمهورية: المشاريع المنجزة تهدف لبناء عاصمة عصرية تتوفر فيها الخدمات الأساسية",
-   "date": "2026-12-05 07:47:18",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2409",
-   "titre": "رئيس الجمهورية يهنئ الأسرة التربوية بمناسبة اليوم الوطني للمدرسة الجمهورية",
-   "date": "2026-12-05 07:48:03",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1467",
-   "titre": "خدمة 01 منصة إيداع طلب معادلة الشهادات",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1040",
-   "titre": "خدمة 02 هيكلة الوزارة",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1037",
-   "titre": "خدمة 03 النظام الأساسي للموظفين والوكلاء العقدويين للدولة",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://fonctionpublique.gov.mr/fr/node/1037",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1035",
-   "titre": "خدمة 05 الاتفاقية الجماعية العامة للشغل",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1022",
-   "titre": "خدمة 06 طلب معادلة الشهادة",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1429",
-   "titre": "قانون رقم 2024 -047 يعدل ويستبدل بعض أحكام القانون رقم 93 - 09 الصادر بتاريخ 18 يناير1993، المعدل، المتضمن النظام الأساسي للموظفين والوكلاء العقدويين للدولة",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://fonctionpublique.gov.mr/fr/node/1429",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1426",
-   "titre": "مرسوم رقم 44/2026، صادر بتاريخ 26 فبراير 2026، يتضمن النظام الأساسي الخاص المطبق على سلك القانونيين لإدارات الدولة",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://fonctionpublique.gov.mr/fr/node/1426",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1412",
-   "titre": "الخطة السنوية لمشتريات القطاع 2026، بتاريخ 27 فبراير 2026",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1410",
-   "titre": "الخطة السنوية لمشتريات القطاع 2026؛ بتاريخ 28 يناير 2026",
-   "date": "2026-12-05 10:16:51",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/05/مفوض-حقوق-الإنسان-يتوجه-إلى-جنيف-6",
-   "titre": "مفوض حقوق الإنسان يتوجه إلى جنيف",
-   "date": "2026-12-05 11:27:30",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 17,
-   "url": "https://mtnima.gov.mr/اختتام-الورشة-الوطنية-حولالسياسات-ال",
-   "titre": "اختتام الورشة الوطنية حولالسياسات العمومية في مجال الذكاء الاصطناعي في موريتانيا",
-   "date": "2026-12-05 15:30:50",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 7,
-   "url": "https://affairesislamiques.mr/?q=node/2031",
-   "titre": "كلمة معالي الوزير سيدي الحاج الداه ابّ عين خلال إشرافه على افتتاح الملتقي التكويني لصالح شيوخ المحاظر بكيفة",
-   "date": "2026-12-05 20:41:57",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2410",
-   "titre": "رئيس الجمهورية يتوجه إلى المملكة الأردنية",
-   "date": "2026-12-06 07:48:53",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2411",
-   "titre": "رئيس الجمهورية يصل العاصمة الأردنية عمان",
-   "date": "2026-12-06 14:33:39",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2412",
-   "titre": "رئيس الجمهورية يستقبل الحاكمة العامة لكندا",
-   "date": "2026-12-07 00:36:18",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/07/معالي-المفوض-يستعرض-بجنيف-جهود-موريتا",
-   "titre": "معالي المفوض يستعرض بجنيف جهود موريتانيا في مجال حماية اللاجئين وإدماجهم.",
-   "date": "2026-12-07 12:28:13",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 7,
-   "url": "https://affairesislamiques.mr/?q=node/2033",
-   "titre": "معالي الوزير يشرف على انطلاق النسخة السابعة من مسابقة رئيس الجمهورية لحفظ وفهم المتون المحظرية",
-   "date": "2026-12-07 12:34:03",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1494",
-   "titre": "موريتانيا تشارك في أعمال الجمعية العامة الثانية لمركز العمل التابع لمنظمة التعاون الإسلامي",
-   "date": "2026-12-08 00:00:00",
-   "precision": "date du site (code de la page)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2416",
-   "titre": "الوزير الأول يترأس اجتماعا للجنة الوطنية لقيادة الاستراتيجية الوطنية لمكافحة الفساد",
-   "date": "2026-12-08 19:56:01",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1495",
-   "titre": "وزيرة الوظيفة العمومية والعمل تشرف على افتتاح ورشة تكوينية لتعزيز قدرات أعضاء المجلس الوطني للحوار الاجتماعي",
-   "date": "2026-12-09 00:00:00",
-   "precision": "date du site (code de la page)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 17,
-   "url": "https://mtnima.gov.mr/وزارة-التحول-الرقمي-تدشن-فضاءً-رقمياً",
-   "titre": "وزارة التحول الرقمي تدشن فضاءً رقمياً ببلدية كيفة لتعزيز ولوج المواطنين إلى الخدمات الإلكترونية",
-   "date": "2026-12-09 13:07:35",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://mtnima.gov.mr/fr/le-ministere-de-la-transformation-numerique-inaugure-un-espace-numerique-a-la-commune-de-kiffa-pour-faciliter-lacces-des-citoyens-aux-services-en-ligne",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/902",
-   "titre": "الامين العام لوزارة المالية يعقد اجتماعاً مع وفد من البنك الدولي",
-   "date": "2026-12-09 14:53:08",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/902",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/index.php/ar/visions_priorites",
-   "titre": "تهدف وزارة المالية إلى تقريب خدمات مصالحها من المواطن بجودة عالية وذلك من خلال تسريع وتيرة العمل الذي تعهد بها فخامة رئيس الجمهورية السيد محمد ولد الشيخ الغزواني في برنامجه الإنتخابي. عن طريق توفير المصادر اللازمة مع مرعاة الشفافية والكفاءة في تنفيذ المصاريف. ويتطلب هذا وضع خطة ذات جدوائية لتسيير نا",
-   "date": "2026-12-09 14:53:08",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/index.php/fr/visions_priorites",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-في-مكتبها-السفير-الألماني-في-موريتانيا=",
-   "titre": "معالي الوزيرة تستقبل في مكتبها السفير الألماني في موريتانيا",
-   "date": "2026-12-09 16:53:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1497",
-   "titre": "اختتام الورشة التكوينية لتعزيز قدرات المجلس الوطني للحوار الاجتماعي",
-   "date": "2026-12-10 00:00:00",
-   "precision": "date du site (code de la page)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1496",
-   "titre": "مجلس الوزراء يصادق على مشاريع النصوص تتعلق بالمعاشات وزيادات رواتب وأجور الموظفين",
-   "date": "2026-12-10 00:00:00",
-   "precision": "date du site (code de la page)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/10/معالي-مفوض-حقوق-الإنسان-يشرف-على-إطلاق-3",
-   "titre": "معالي مفوض حقوق الإنسان يشرف على إطلاق الأنشطة المخلدة لليوم العالمي لحقوق الإنسان.",
-   "date": "2026-12-10 11:36:50",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 17,
-   "url": "https://mtnima.gov.mr/لعيون-الأمين-العام-لوزارة-التحول-الرق",
-   "titre": "لعيون: الأمين العام لوزارة التحول الرقمي وعصرنة الإدارة يفتتح ورشة تكوينية حول الأدوات المبتكرة والذكية لجمع البيانات",
-   "date": "2026-12-10 14:55:05",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://mtnima.gov.mr/fr/aioun-le-secretaire-general-du-ministere-de-la-transformation-numerique-et-de-la-modernisation-de-ladministration-ouvre-un-atelier-de-formation-aux-outils-innovants-et-intelligents-de-collecte-de",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  }
- ]
+ "detail": []
 }
