@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.7.0";
+const VERSION = "1.8.0";   // 1.8.0 : éléments du rapport 1 repris (puces « المحتوى » et « التوثيق والتسمية », abonnés gagnés en nombre, notes sous les tableaux, HTTPS)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -153,6 +153,9 @@ const presse = (n) => C.presse.structures[n];
 const acc = (n) => C.sites.accessibilite[n];
 const pub = (n) => C.sites.publications.structures[n];
 const sansSite = (n) => !acc(n);
+// Évolution hebdomadaire des abonnés dans la fiche, comme dans le rapport 1 : nombre et pourcentage, « 426+ (%0,47+) »
+const varSemaine = (f) => (f.variation_abs != null && /^%/.test(f.variation || "")
+  ? `${mil(f.variation_abs)}${f.variation_abs > 0 ? "+" : f.variation_abs < 0 ? "-" : ""} (${f.variation})` : f.variation);
 
 // ----------------------------------------------------------------- page de garde
 function pageGarde() {
@@ -210,11 +213,12 @@ function resume() {
   const fbManque = C.facebook.etat === NAQ;
   const items = [];
   if (fbManque) items.push("الجمهور والنشاط والتفاعل: لم تُرصد معطيات فيسبوك لهذا الأسبوع (ناقصة).");
-  [P.facebook_audience, P.facebook_production, P.facebook_interaction, P.facebook_reserve,
+  // Ordre du rapport 1 : الجمهور، النشاط والتفاعل، المحتوى (texte de l'agent, sans chiffre)، التوثيق والتسمية، المواقع، التغطية
+  const contenu = T.resume ? `المحتوى: ${T.resume}` : "";
+  [P.facebook_audience, P.facebook_production, P.facebook_interaction, P.facebook_reserve, contenu, P.facebook_identite,
     P.publications_sites, P.sites, P.presse, P.activites_communes].forEach((s) => s && items.push(s));
   items.forEach((s) => out.push(new Paragraph({ bidirectional: true, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80, line: 300 },
     numbering: { reference: "puces", level: 0 }, children: runs(s) })));
-  if (T.resume) out.push(para(T.resume, { align: AlignmentType.JUSTIFIED, before: 120 }));   // texte de l'agent, après les phrases chiffrées
   return out;
 }
 
@@ -234,9 +238,14 @@ function comparatif() {
       String(presse(n).couvertures), String(presse(n).communes || 0)];
     lignes.push({ cellules: v.map((x, i) => cellule(x, L[i], { size: 16, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
   }
+  // Notes sous le tableau : celles du rapport 1, puis la note des activités communes
+  const note = (s, o = {}) => para(s, { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: o.before ?? 0, after: o.after ?? 40 });
   return [bandeau("ثانيا: الجدول المقارن للقطاعات"), tableau(L, lignes),
-    para("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة.",
-      { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: 80, after: 160 }),
+    note("المصدر: الصفحات الرسمية للقطاعات على فيسبوك، ومواقعها الإلكترونية، والمواقع الإخبارية الموريتانية الخاصة.", { before: 80 }),
+    note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00)."),
+    note("القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
+    note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة."),
+    note("في غياب أهداف اتصالية محددة، فإن هذا الجدول يقارن دون أن يرتب.", { after: 160 }),
     ...activitesCommunes()];
 }
 
@@ -263,7 +272,7 @@ function carte(n) {
   const accTxt = !a ? GM : a.tests ? `${pct(a.accessibilite)} / ${a.accessibilite_pointe == null ? GM : pct(a.accessibilite_pointe)}` : NAQ;
   const rows = [
     ent,
-    { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? f.variation : GM, f ? (f.variation_cumul || GM) : GM) },
+    { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? varSemaine(f) : GM, f ? (f.variation_cumul || GM) : GM) },
     { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? vTxt(f.publications) : NAQ) },
     { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", a ? String(pu.publications) : GM) },
     { cellules: ligne(vide(), "منها منشورات باللغتين", a ? String(pu.dont_bilingues) : GM) },
@@ -302,8 +311,10 @@ function accessibiliteSites() {
     const a = acc(n);
     let v;
     if (!a) v = [String(n), NOMS[n], "لا موقع", "-", "-", "-", "-", "-", "-"];
+    else if (!a.tests) v = [String(n), NOMS[n], a.domaine, "0", "غير مقيس", "غير مقيس", "-", "-", "-"];
     else {
-      const ex = a.certificat_expire ? a.certificat_expire.split("-").reverse().join("-") : "-";
+      const ex = a.certificat_expire ? a.certificat_expire.split("-").reverse().join("-")
+        : a.https === "absent" ? "لا HTTPS" : a.https === "invalide" ? "شهادة غير صالحة" : "-";
       const obs = a.redirection ? `يحيل إلى ${a.redirection.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}` : a.maintenance ? "صيانة" : a.accessibilite < 100 ? "أعطال" : "-";
       v = [String(n), NOMS[n], a.domaine, String(a.tests), pct(a.accessibilite), a.accessibilite_pointe == null ? "-" : pct(a.accessibilite_pointe),
         a.temps_moyen_s == null ? "-" : `${String(a.temps_moyen_s).replace(".", ",")} ث`, ex, obs];
@@ -323,6 +334,9 @@ function accessibiliteSites() {
       ? `بدأ رصد إتاحة المواقع الإلكترونية يوم ${dateLongue(pm.slice(0, 10))} عند الساعة ${pm.slice(11, 16)}؛ لذا تغطي نسب الإتاحة في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة، ولا تشمل منشورات الفترة السابقة إلا ما حدد الموقع تاريخ نشره.`
       : `شمل القياس في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة في الأسبوع.`, { align: AlignmentType.JUSTIFIED }),
     tableau(L, lignes),
+    // Notes sous le tableau, comme dans le rapport 1
+    ...["المصدر: قياسات ساعية لصفحات المواقع الرئيسية.", "«لا موقع»: القطاع لا يملك موقعا.", "«غير مقيس»: لم يتم قياسه خلال الفترة."]
+      .map((s, i) => para(s, { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: i ? 0 : 80, after: 40 })),
   ];
 }
 

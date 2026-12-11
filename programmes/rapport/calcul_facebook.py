@@ -17,7 +17,13 @@ que Facebook affiche. Ce programme, seul, en tire les indicateurs :
     adresse, la lecture prise à cette heure (lecture exacte d'un total que
     Facebook n'affichait qu'arrondi ; règle décidée le 11/12/2026) ;
   - taux d'interaction d'une publication = interactions / abonnés de la page à
-    la clôture de sa semaine ; le rapport en donne la valeur médiane.
+    la clôture de sa semaine ; le rapport en donne la valeur médiane ;
+  - comme dans le rapport 1 (version 1.2.0, décisions du 11/12/2026) : abonnés
+    gagnés ou perdus en nombre, moyenne de publications par page, pages à une
+    seule publication, pages sans badge bleu et pages dont le nom arabe affiché
+    sur Facebook diffère du nom arabe de la structure dans le rapport 0001
+    (noms_rapport_0001.json ; caractères latins, ponctuation, signes
+    diacritiques et espaces ne comptent pas).
 
 Il lit les fichiers du Mac (rien ne sort du dossier du projet) et ne modifie rien.
 Utilisé par calcul_rapport.py ; lançable seul pour contrôle :
@@ -30,13 +36,16 @@ import json
 import re
 import statistics
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from accords import milliers, nombre_nom, pourcent, quantite  # noqa: E402
+from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.1.3"
+VERSION = "1.2.0"
+NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
 SIX_JOURS = timedelta(hours=144)
@@ -55,6 +64,33 @@ def iso(t: str | None) -> datetime | None:
     except ValueError:
         return None
     return d.replace(tzinfo=timezone.utc)
+
+
+def nom_arabe(s: str | None) -> str | None:
+    """Partie arabe d'un nom de page, pour la comparer au nom du rapport 0001 : les mots latins, la ponctuation
+    et les séparateurs (« - », « / », « | », « . », parenthèses), les signes diacritiques et le tatweel sont
+    retirés ; les espaces sont réduites et la conjonction « و » détachée est rattachée au mot qui suit."""
+    if not s:
+        return None
+    s = unicodedata.normalize("NFC", str(s))
+    s = re.sub(r"[ً-ْٰـ]", "", s)
+    s = re.sub(r"[A-Za-zÀ-ÿ'’]+", " ", s)
+    s = re.sub(r"[-–—/|.,:;()\[\]«»\"_&]+", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"(?:(?<=^)|(?<= ))و (?=\S)", "و", s)
+    return s or None
+
+
+def moyenne(x: float, chiffres: int = 1) -> str:
+    """Moyenne arrondie au plus proche (7,25 -> 7,3), virgule décimale."""
+    q = Decimal(str(x)).quantize(Decimal(1).scaleb(-chiffres), rounding=ROUND_HALF_UP)
+    return str(q).replace(".", ",")
+
+
+def signe_nombre(d: int) -> str:
+    """Nombre signé à la manière du rapport : « 4.082+ » (ordre visuel de gauche à droite ; le générateur
+    place le signe devant le nombre, à sa droite, selon la règle arabe)."""
+    return milliers(abs(d)) + ("+" if d > 0 else "-" if d < 0 else "")
 
 
 def jsonl(f: Path) -> list[dict]:
@@ -319,7 +355,8 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
 
     struct = {}
     T = {"abonnes": 0, "pages_avec_abonnes": 0, "abonnes_paires": 0, "abonnes_prec_paires": 0, "pages_avec_donnees": 0,
-         "publications": 0, "interactions": 0, "pages_sans_publication": 0,
+         "publications": 0, "interactions": 0, "pages_sans_publication": 0, "pages_une_publication": 0,
+         "pages_identite": 0, "pages_sans_badge": 0, "pages_nom_lu": 0, "pages_nom_different": 0,
          "sans_mesure_definitive": 0, "mesures_provisoires_de_repli": 0}
     for n in numeros:
         pubs_S = [p for p in P.pubs if p["page"] == n and dans(p, debut, fin)]
@@ -379,9 +416,13 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             ip = sum(defin)
             tmp = mediane([v / a_prec for v in defin]) if a_prec else NAQ
 
+        nom = ident.get(n, {}).get("nom_affiche")
+        nom_ar, nom_ref = nom_arabe(nom), nom_arabe(NOMS_0001.get(str(n)))
         e = {
             "abonnes": a, "abonnes_arrondi": ab.get(n, {}).get("arrondi"),
             "variation": evolution(a, a_prec), "variation_cumul": evolution(a, ab_depart.get(n)),
+            "variation_abs": (a - a_prec) if (a is not None and a_prec) else None,
+            "abonnes_precedent": a_prec,
             "publications": pub, "jours_sans_publication": jsp,
             "reactions": rr, "commentaires": cc, "partages": ss, "interactions": ii,
             "publications_mesurees": len(prov), "taux_median": tm,
@@ -390,8 +431,10 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             "formats": formats, "langues": langues, "bilingues": langues.get("ar+fr", 0),
             "disparues": sum(1 for p in pubs_S + pubs_S1 if p["disparu"]),
             "a_verifier": sum(1 for p in pubs_S if p["a_verifier"]),
-            "badge": ident.get(n, {}).get("badge"), "nom_affiche": ident.get(n, {}).get("nom_affiche"),
+            "badge": ident.get(n, {}).get("badge"), "nom_affiche": nom,
             "nom_change": bool(ident.get(n) and ident_prec.get(n) and ident[n]["nom_affiche"] != ident_prec[n]["nom_affiche"]),
+            "nom_arabe": nom_ar, "nom_rapport_0001": NOMS_0001.get(str(n)),
+            "nom_conforme": (nom_ar == nom_ref) if nom_ar else None,
             "couverture_cloture": (cov_jeudi.get(n) or {}).get("statut"),
         }
         e["phrase"] = phrase_structure(e, n)
@@ -402,6 +445,13 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             T["publications"] += len(pubs_S)
             T["interactions"] += ii or 0
             T["pages_sans_publication"] += (len(pubs_S) == 0)
+            T["pages_une_publication"] += (len(pubs_S) == 1)
+        if e["badge"] is not None:
+            T["pages_identite"] += 1
+            T["pages_sans_badge"] += (e["badge"] is False)
+        if e["nom_conforme"] is not None:
+            T["pages_nom_lu"] += 1
+            T["pages_nom_different"] += (not e["nom_conforme"])
         if a is not None:
             T["abonnes"] += a
             T["pages_avec_abonnes"] += 1
@@ -469,6 +519,30 @@ def phrase_structure(e: dict, n: int) -> str:
     return s + taux + _abonnes(e, n) + "."
 
 
+def phrase_identite(T: dict, total: int) -> str | None:
+    """Puce « التوثيق والتسمية », dans les termes du rapport 1 : pages sans badge bleu, pages dont le nom
+    arabe affiché diffère du nom arabe de la structure dans le rapport 0001."""
+    n, sb, nl, nd = T["pages_identite"], T["pages_sans_badge"], T["pages_nom_lu"], T["pages_nom_different"]
+    if n < 3:
+        return None
+    base = (f"من بين {quantite(n, 'صفحة')} قطاعية على فيسبوك" if n == total
+            else f"من بين {quantite(n, 'صفحة')} قطاعية أمكن رصد هويتها على فيسبوك")
+    if sb == 0:
+        badge = "تحمل جميعها الشارة الزرقاء للتوثيق"
+    else:
+        badge = f"لا تحمل {quantite(sb, 'صفحة')} منها الشارة الزرقاء للتوثيق"
+    if not nl:
+        nom = "ولم يتسنّ رصد أسمائها"
+    elif nd == 0:
+        nom = "وتطابق أسماؤها التسمية الرسمية للقطاعات"
+    else:
+        sujet = {1: "واحدة", 2: "اثنتان"}.get(nd, milliers(nd))
+        nom = f"فيما تحمل {sujet} منها اسما مغايرا للتسمية الرسمية للقطاعات"
+        if nl < n:
+            nom += f"، من بين {quantite(nl, 'صفحة')} أمكن قراءة أسمائها"
+    return f"التوثيق والتسمية: {base}، {badge}، {nom}."
+
+
 def phrases_resume(fb: dict) -> dict:
     """Phrases chiffrées Facebook du résumé exécutif."""
     if fb.get("etat") == NAQ:
@@ -477,16 +551,35 @@ def phrases_resume(fb: dict) -> dict:
     p = {}
     if T["pages_avec_abonnes"]:
         t = f"الجمهور: يتابع الصفحات الرسمية للقطاعات على فيسبوك {quantite(T['abonnes'], 'متابع')} عند إغلاق الأسبوع"
-        if T["abonnes_prec_paires"]:
-            t += f"، بتغير أسبوعي قدره {pourcent(100 * (T['abonnes_paires'] - T['abonnes_prec_paires']) / T['abonnes_prec_paires'], 2, signe=True)}"
+        prec = T["abonnes_prec_paires"]
+        if prec:
+            taux = pourcent(100 * (T["abonnes_paires"] - prec) / prec, 2, signe=True)
+            if T["abonnes_paires"] == T["abonnes"]:          # toutes les pages lues ont une valeur la semaine précédente
+                d = T["abonnes"] - prec
+                t += f"، وكان عددهم {quantite(prec, 'متابع')} قبل أسبوع"
+                if d == 0:
+                    t += "، دون أي تغير"
+                else:
+                    nom = f" {forme(abs(d), 'متابع')}" if abs(d) > 2 else ""
+                    t += f"؛ أي بتغير قدره {signe_nombre(d)}{nom}، وبنسبة {taux}"
+            else:
+                t += f"، بتغير أسبوعي قدره {taux}"
         if T["pages_avec_abonnes"] < total:
             t += f"، استنادا إلى معطيات {quantite(T['pages_avec_abonnes'], 'صفحة', objet=True)} من أصل {total}"
         p["facebook_audience"] = t + "."
     if T["pages_avec_donnees"]:
         if T["publications"]:
-            t = f"الإنتاج: نشرت الصفحات الرسمية للقطاعات {quantite(T['publications'], 'منشور', objet=True)} على فيسبوك خلال الأسبوع"
-            if T["pages_sans_publication"]:
-                t += f"، في حين خلت {quantite(T['pages_sans_publication'], 'صفحة')} من أي منشور"
+            t = (f"الإنتاج: نشرت الصفحات الرسمية للقطاعات {quantite(T['publications'], 'منشور', objet=True)} على فيسبوك خلال الأسبوع، "
+                 f"أي بمتوسط {moyenne(T['publications'] / T['pages_avec_donnees'])} منشور للصفحة")
+            sans, une = T["pages_sans_publication"], T["pages_une_publication"]
+            chacune = {1: "", 2: " لكل منهما"}.get(une, " لكل منها")
+            if sans and une:
+                t += (f". وخلت {quantite(sans, 'صفحة')} من أي منشور، في حين اقتصرت {quantite(une, 'صفحة')} "
+                      f"على منشور واحد{chacune}")
+            elif sans:
+                t += f"، في حين خلت {quantite(sans, 'صفحة')} من أي منشور"
+            elif une:
+                t += f"، في حين اقتصرت {quantite(une, 'صفحة')} على منشور واحد{chacune}"
         else:
             t = "الإنتاج: لم تنشر الصفحات الرسمية للقطاعات أي منشور على فيسبوك خلال الأسبوع"
         t += "."
@@ -497,6 +590,9 @@ def phrases_resume(fb: dict) -> dict:
             p["facebook_interaction"] = (f"التفاعل: وصل الإجمالي المؤقت لتفاعلات منشورات الأسبوع إلى {milliers(T['interactions'])}، "
                                          "على أن يُرصد الإجمالي النهائي بعد ستة أيام من النشر." if T["interactions"]
                                          else "التفاعل: لم تسجل منشورات الأسبوع أي تفاعل عند الإغلاق.")
+    ident = phrase_identite(T, total)
+    if ident:
+        p["facebook_identite"] = ident
     if fb.get("etat") == "partielle":
         p["facebook_reserve"] = "لم يكتمل الرصد الختامي لصفحات فيسبوك هذا الأسبوع؛ لذا تقتصر الأرقام الواردة أعلاه على ما أمكن رصده."
     return p

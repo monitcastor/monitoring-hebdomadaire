@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.7.0"
+VERSION = "1.8.0"   # 1.8.0 : état HTTPS de chaque site (certificat valide, invalide, ou site servi sans HTTPS)
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -146,6 +146,9 @@ def accessibilite(mesures: list[dict], domaines: dict) -> dict:
             "certificat_expire": certs[-1] if certs else None,
             "maintenance": sum(1 for m in ms if m.get("maintenance")),
             "redirection": next((m.get("url_finale") for m in ms if m.get("redirection_externe")), None),
+            # « valide » : certificat lu ; « invalide » : certificat refusé ; « absent » : le site ne répond qu'en http://
+            "https": ("valide" if certs else "invalide" if any(m.get("cert_valide") is False for m in ms)
+                      else "absent" if ok and all(str(m.get("url_testee") or "").startswith("http://") for m in ok) else None),
         }
     return res
 
