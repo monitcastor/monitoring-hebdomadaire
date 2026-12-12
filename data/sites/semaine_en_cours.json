@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-12 21:54:21",
+ "calcule_le": "2026-12-12 22:54:11",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -326,7 +326,7 @@
  "douteux": [],
  "ecartees": {
   "déjà comptée dans un autre rapport": 0,
-  "menu ou page permanente": 61,
+  "menu ou page permanente": 62,
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 1,
