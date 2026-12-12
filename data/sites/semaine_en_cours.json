@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-12 11:29:04",
+ "calcule_le": "2026-12-12 11:54:24",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -8,12 +8,16 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 0,
-   "dont_bilingues": 0,
+   "publications": 1,
+   "dont_bilingues": 1,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-11"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "2": {
@@ -348,6 +352,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2431",
+   "titre": "رئيس الجمهورية يشرف على حفل توزيع جوائز شنقيط لعام 2026",
+   "date": "2026-12-11 12:44:03",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 31,
