@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-13 12:54:16",
+ "calcule_le": "2026-12-13 13:53:12",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -156,12 +156,16 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 0,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 2,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-13"
+   ],
+   "precision": {
+    "date du site (code de la page)": 2
+   },
    "douteux": 0
   },
   "17": {
@@ -709,6 +713,26 @@
    "titre": "معالي مفوض حقوق الإنسان، يلتقي المنتدي الجهوي لمنظمات المجتمع المدني بولاية الحوض الشرقي.",
    "date": "2026-12-11 21:57:09",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 16,
+   "url": "https://fonctionpublique.gov.mr/ar/node/1499",
+   "titre": "رئيس المجلس الوطني للحوار الاجتماعي يعقد اجتماعا مع مستشار الحوار الاجتماعي",
+   "date": "2026-12-13 00:00:00",
+   "precision": "date du site (code de la page)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 16,
+   "url": "https://fonctionpublique.gov.mr/ar/node/1498",
+   "titre": "مجلس الوزراء يصادق على مشاريع نصوص تتعلق بزيادة أجور الموظفين وأصحاب المعاشات",
+   "date": "2026-12-13 00:00:00",
+   "precision": "date du site (code de la page)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
