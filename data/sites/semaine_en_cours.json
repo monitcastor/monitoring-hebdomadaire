@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-14 09:54:24",
+ "calcule_le": "2026-12-14 10:54:21",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -8,8 +8,8 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 2,
-   "dont_bilingues": 2,
+   "publications": 3,
+   "dont_bilingues": 3,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
@@ -17,7 +17,7 @@
     "2026-12-13"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -743,6 +743,16 @@
    "url": "https://primature.gov.mr/ar/node/2432",
    "titre": "رئيس الجمهورية يتوجه إلى جمهورية التشيك في زيارة رسمية",
    "date": "2026-12-13 11:04:32",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2433",
+   "titre": "رئيس الجمهورية يصل العاصمة التشيكية ابراغ",
+   "date": "2026-12-13 19:29:36",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": "https://primature.gov.mr/index.php/fr",
