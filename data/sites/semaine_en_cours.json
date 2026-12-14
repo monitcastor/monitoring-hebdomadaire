@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-14 18:54:11",
+ "calcule_le": "2026-12-14 19:54:20",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -63,12 +63,16 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-14"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "8": {
@@ -764,6 +768,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/14/معالي-مفوض-حقوق-الإنسان-يشارك-في-افتتا",
    "titre": "معالي مفوض حقوق الإنسان يشارك في افتتاح ورشة حول الحماية الدولية للاجئين.",
    "date": "2026-12-14 14:26:15",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2034",
+   "titre": "اللجنة المالية بالبرلمان تعقد جلسة لدراسة ونقاش ميزانية الوزارة",
+   "date": "2026-12-14 19:19:58",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
