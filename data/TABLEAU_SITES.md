@@ -1,4 +1,4 @@
-# Sites institutionnels — dernier passage : 14/12/2026 à 06:53 (heure de Nouakchott)
+# Sites institutionnels — dernier passage : 14/12/2026 à 07:53 (heure de Nouakchott)
 
 **1 sites accessibles sur 30.** Mise à jour automatique toutes les heures (minute 23).
 
@@ -9,7 +9,7 @@
 | 3 | justice.gov.mr | ❌ inaccessible | — | pas de HTTPS | — | 0 |
 | 4 | diplomatie.gov.mr | ❌ inaccessible | — | pas de HTTPS | — | 0 |
 | 5 | defense.gov.mr | ❌ inaccessible | — | pas de HTTPS | — | 0 |
-| 7 | affairesislamiques.mr | ✅ accessible | 0,4 s | valide (38 jours restants) | flux RSS | 0 |
+| 7 | affairesislamiques.mr | ✅ accessible | 0,5 s | valide (38 jours restants) | flux RSS | 0 |
 | 8 | economie.gov.mr | ❌ inaccessible | — | pas de HTTPS | — | 0 |
 | 9 | finances.gov.mr | ❌ inaccessible | — | pas de HTTPS | — | 0 |
 | 10 | mfpam.gov.mr | ❌ inaccessible | — | pas de HTTPS | — | 0 |
