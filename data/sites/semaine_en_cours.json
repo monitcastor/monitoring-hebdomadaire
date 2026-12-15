@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-15 13:54:13",
+ "calcule_le": "2026-12-15 14:07:46",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -88,15 +88,16 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 1,
-   "dont_bilingues": 1,
+   "publications": 2,
+   "dont_bilingues": 2,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-15"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 1
+    "première détection (à 1 heure près)": 2
    },
    "douteux": 0
   },
@@ -345,7 +346,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 3,
-  "hors semaine": 327
+  "hors semaine": 328
  },
  "detail": [
   {
@@ -917,6 +918,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/906",
+   "titre": "وزارة المالية تنظم دورة تكوينية الصالح أطر وموظفي الخزينة العامة",
+   "date": "2026-12-15 14:06:26",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/906",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }

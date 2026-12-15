@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 11/12/2026 au 17/12/2026
 
-*Calcul du 15/12/2026 à 13:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 15/12/2026 à 14:07 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | 5 | defense.gov.mr | 0 | 0 | 0 | 0 |
 | 7 | affairesislamiques.mr | 1 | 0 | 1 | 0 |
 | 8 | economie.gov.mr | 0 | 0 | 0 | 0 |
-| 9 | finances.gov.mr | 1 | 1 | 1 | 0 |
+| 9 | finances.gov.mr | 2 | 2 | 2 | 0 |
 | 10 | mfpam.gov.mr | 0 | 0 | 0 | 0 |
 | 11 | education.gov.mr | 0 | 0 | 0 | 0 |
 | 12 | mesrs.gov.mr | 0 | 0 | 0 | 0 |
@@ -35,4 +35,4 @@
 | 31 | cdhahrsc.gov.mr | 4 | 0 | 2 | 0 |
 | 32 | csa.gov.mr | 33 | 0 | 1 | 0 |
 
-**Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 62 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 3 ; hors semaine : 327
+**Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 62 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 3 ; hors semaine : 328
