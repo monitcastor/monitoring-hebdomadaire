@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-14 23:54:18",
+ "calcule_le": "2026-12-15 00:33:40",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -8,16 +8,17 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 3,
-   "dont_bilingues": 3,
-   "arabe_seul": 0,
+   "publications": 13,
+   "dont_bilingues": 9,
+   "arabe_seul": 4,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-11",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14"
    ],
    "precision": {
-    "date du site (flux RSS)": 3
+    "date du site (flux RSS)": 13
    },
    "douteux": 0
   },
@@ -764,6 +765,36 @@
    "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2438",
+   "titre": "رئيس الجمهورية يصل قلعة براغ",
+   "date": "2026-12-14 11:33:34",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2439",
+   "titre": "رئيس الجمهورية يعقد جلسة مباحثات مع نظيره التشيكي",
+   "date": "2026-12-14 11:35:10",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2434",
+   "titre": "الوزير الأول يتوجه إلى السنغال",
+   "date": "2026-12-14 13:48:25",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
    "n": 31,
    "url": "https://cdhahrsc.gov.mr/2026/12/14/معالي-مفوض-حقوق-الإنسان-يشارك-في-افتتا",
    "titre": "معالي مفوض حقوق الإنسان يشارك في افتتاح ورشة حول الحماية الدولية للاجئين.",
@@ -774,10 +805,80 @@
    "preuve_paire": null
   },
   {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2435",
+   "titre": "الوزير الأول يصل إلى السنغال",
+   "date": "2026-12-14 15:16:44",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2440",
+   "titre": "رئيس الجمهورية يعقد مؤتمرا صحفيا مع نظيره التشيكي",
+   "date": "2026-12-14 15:38:54",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2436",
+   "titre": "الوزير الأول يترأس طاولة عمل رفقة نظيره السنغالي",
+   "date": "2026-12-14 17:26:24",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
    "n": 7,
    "url": "https://affairesislamiques.mr/?q=node/2034",
    "titre": "اللجنة المالية بالبرلمان تعقد جلسة لدراسة ونقاش ميزانية الوزارة",
    "date": "2026-12-14 19:19:58",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2441",
+   "titre": "رئيس الجمهورية يلتقي رئيس مجلس النواب التشيكي",
+   "date": "2026-12-14 21:57:42",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2442",
+   "titre": "رئيس الجمهورية يؤدي زيارة لمقر الأركان العامة للقوات المسلحة التشيكية في براغ",
+   "date": "2026-12-14 22:16:22",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2437",
+   "titre": "الوزير الأول السنغالي يقيم حفل عشاء على شرف وفد بلادنا",
+   "date": "2026-12-14 23:00:30",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2443",
+   "titre": "رئيس الجمهورية يحضر حفل عشاء أقامه على شرفه رئيس جمهورية التشيك",
+   "date": "2026-12-14 23:01:30",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
