@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-15 00:33:40",
+ "calcule_le": "2026-12-15 00:54:23",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -9,8 +9,8 @@
   "1": {
    "domaine": "primature.gov.mr",
    "publications": 13,
-   "dont_bilingues": 9,
-   "arabe_seul": 4,
+   "dont_bilingues": 13,
+   "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-11",
@@ -851,8 +851,8 @@
    "date": "2026-12-14 21:57:42",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 1,
@@ -861,8 +861,8 @@
    "date": "2026-12-14 22:16:22",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 1,
@@ -871,8 +871,8 @@
    "date": "2026-12-14 23:00:30",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 1,
@@ -881,8 +881,8 @@
    "date": "2026-12-14 23:01:30",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
