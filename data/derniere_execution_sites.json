@@ -1,13 +1,13 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-15 15:53:09",
- "fin": "2026-12-15 15:54:22",
+ "debut": "2026-12-15 15:55:41",
+ "fin": "2026-12-15 15:56:55",
  "bilan": {
-  "accessibles": 22,
+  "accessibles": 21,
   "sites": 30,
-  "nouvelles_publications": 5,
-  "fiches_ouvertes": 5,
+  "nouvelles_publications": 0,
+  "fiches_ouvertes": 0,
   "inaccessibles": [
    "majessc.gov.mr",
    "justice.gov.mr",
@@ -16,7 +16,8 @@
    "energies-petrole.gov.mr",
    "fonctionpublique.gov.mr",
    "transports.gov.mr",
-   "culture.gov.mr"
+   "culture.gov.mr",
+   "environnement.gov.mr"
   ]
  }
 }
