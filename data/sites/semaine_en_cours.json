@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-15 16:54:21",
+ "calcule_le": "2026-12-15 17:48:24",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -208,15 +208,15 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 3,
+   "publications": 4,
    "dont_bilingues": 0,
-   "arabe_seul": 3,
+   "arabe_seul": 4,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-15"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 3
+    "première détection (à 1 heure près)": 4
    },
    "douteux": 0
   },
@@ -936,6 +936,16 @@
    "titre": "معالي الوزير يتفقد عددا من المصالح التابعة للقطاع ويؤكد ضرورة الانضباط والمواظبة في العمل",
    "date": "2026-12-15 14:58:14",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?الأمين-العام-للوزارة-يشرف-على-افتتاح-النسخة-الثانية-من-معرض-المنتجات-البحرية-الموريتانية-بنواذيبو=",
+   "titre": "الأمين العام للوزارة يشرف على افتتاح النسخة الثانية من معرض المنتجات البحرية الموريتانية بنواذيبو",
+   "date": "2026-12-15 17:47:28",
+   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
