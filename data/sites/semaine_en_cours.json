@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-15 20:54:20",
+ "calcule_le": "2026-12-15 21:34:14",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -89,8 +89,8 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 2,
-   "dont_bilingues": 2,
+   "publications": 3,
+   "dont_bilingues": 3,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
@@ -98,7 +98,7 @@
     "2026-12-15"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 2
+    "première détection (à 1 heure près)": 3
    },
    "douteux": 0
   },
@@ -949,6 +949,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/index.php/ar/node/902",
+   "titre": "الامين العام لوزارة المالية يعقد اجتماعاً مع وفد من البنك الدولي",
+   "date": "2026-12-15 21:32:57",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/index.php/fr/node/902",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
