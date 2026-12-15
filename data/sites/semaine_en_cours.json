@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-15 09:26:38",
+ "calcule_le": "2026-12-15 09:54:18",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -206,12 +206,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 0,
+   "publications": 3,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 3,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-15"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 3
+   },
    "douteux": 0
   },
   "21": {
@@ -341,7 +345,7 @@
   "amorce sans date du site": 203,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 3,
-  "hors semaine": 319
+  "hors semaine": 322
  },
  "detail": [
   {
@@ -883,6 +887,36 @@
    "langue": "ar",
    "paire": "https://primature.gov.mr/index.php/fr",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?تقديم-النسخة-المطوّرة-من-منصة-sigar-وتسليم-123-جهازًا-لوحيًا-لصالح-وكالة-تنمية-الصيد-واستزراع-الأسماك-في-المياه-القارية=",
+   "titre": "تقديم النسخة المطوّرة من منصة «SIGAR» وتسليم 123 جهازًا لوحيًا لصالح وكالة تنمية الصيد واستزراع الأسماك في المياه القارية",
+   "date": "2026-12-15 09:53:07",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?افتتاح-الصيد-بعد-التوقف-البيولوجي-الثاني-لسنة-2026=",
+   "titre": "افتتاح الصيد بعد التوقف البيولوجي الثاني لسنة 2026",
+   "date": "2026-12-15 09:53:07",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?المعهد-الموريتاني-لبحوث-المحيطات-والصيد-ينظم-ورشة-حول-تحسين-استغلال-مصايد-الأسماك-السطحية-الصغيرة=",
+   "titre": "المعهد الموريتاني لبحوث المحيطات والصيد ينظم ورشة حول تحسين استغلال مصايد الأسماك السطحية الصغيرة",
+   "date": "2026-12-15 09:53:07",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }
