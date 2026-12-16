@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-16 07:54:11",
+ "calcule_le": "2026-12-16 08:54:23",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -90,16 +90,17 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 3,
-   "dont_bilingues": 3,
+   "publications": 4,
+   "dont_bilingues": 4,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-11",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 3
+    "première détection (à 1 heure près)": 4
    },
    "douteux": 0
   },
@@ -1059,6 +1060,16 @@
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": "https://finances.gov.mr/index.php/fr/node/902",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/index.php/ar/node/896",
+   "titre": "المفتشية العامة للمالية تنظم دورة تكوينية حول اعداد واستخدام مؤشرات الأداء الذكية",
+   "date": "2026-12-16 08:53:11",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/index.php/fr/node/896",
    "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
