@@ -1,10 +1,10 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-16 22:53:09",
- "fin": "2026-12-16 22:54:20",
+ "debut": "2026-12-16 23:50:01",
+ "fin": "2026-12-16 23:51:08",
  "bilan": {
-  "accessibles": 21,
+  "accessibles": 22,
   "sites": 30,
   "nouvelles_publications": 0,
   "fiches_ouvertes": 0,
@@ -13,7 +13,6 @@
    "justice.gov.mr",
    "defense.gov.mr",
    "sante.gov.mr",
-   "hydraulique.gov.mr",
    "energies-petrole.gov.mr",
    "fonctionpublique.gov.mr",
    "transports.gov.mr",
