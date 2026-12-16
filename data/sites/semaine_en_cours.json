@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-16 19:04:07",
+ "calcule_le": "2026-12-16 19:54:26",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -180,12 +180,16 @@
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 0,
-   "dont_bilingues": 0,
+   "publications": 1,
+   "dont_bilingues": 1,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-16"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "18": {
@@ -1070,6 +1074,16 @@
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": "https://finances.gov.mr/index.php/fr/node/896",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 17,
+   "url": "https://mtnima.gov.mr/وزير-التحول-الرقمي-وعصرنة-الإدارة-يجد",
+   "titre": "وزير التحول الرقمي وعصرنة الإدارة يجدد دعم قطاعه للمؤتمر الدولي حول الذكاء الاصطناعي وتطبيقاته",
+   "date": "2026-12-16 19:39:44",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://mtnima.gov.mr/fr/transformation-numerique-le-ministre-ahmed-salem-bedde-tchfagh-reaffirme-le-soutien-de-son-departement-a-la-conference-internationale-sur-lintelligence-artificielle-et-ses-applications-2",
    "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
