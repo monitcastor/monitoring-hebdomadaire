@@ -1,10 +1,10 @@
 # Publications des sites — semaine du 11/12/2026 au 17/12/2026
 
-*Calcul du 15/12/2026 à 23:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 16/12/2026 à 00:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
-| 1 | primature.gov.mr | 13 | 13 | 3 | 0 |
+| 1 | primature.gov.mr | 23 | 19 | 4 | 0 |
 | 2 | majessc.gov.mr | 0 | 0 | 0 | 0 |
 | 3 | justice.gov.mr | 0 | 0 | 0 | 0 |
 | 4 | diplomatie.gov.mr | 0 | 0 | 0 | 0 |
@@ -35,4 +35,4 @@
 | 31 | cdhahrsc.gov.mr | 4 | 0 | 2 | 0 |
 | 32 | csa.gov.mr | 33 | 0 | 1 | 0 |
 
-**Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 62 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 3 ; hors semaine : 336
+**Adresses écartées** : déjà comptée dans un autre rapport : 0 ; menu ou page permanente : 62 ; amorce sans date du site : 203 ; autre domaine : 10 ; doublon (même titre, même jour) : 3 ; hors semaine : 337
