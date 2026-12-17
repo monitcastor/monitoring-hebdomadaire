@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.11.0";  // 1.11.0 : « غ.م » au lieu de 0 pour les publications d'un site jamais joignable dans la semaine (1.10.0 : Conseil des ministres par séance)
+const VERSION = "1.12.0";  // 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -287,7 +287,7 @@ function carte(n) {
   // Variations calculées par calcul_rapport (C.variations) ; « غ.م » quand la valeur manque d'un côté
   const V = ((C.variations || {}).structures || {})[n] || {};
   const sem = (k) => (V[k] && V[k].sem) || GM, cum = (k) => (V[k] && V[k].cum) || GM;
-  const accTxt = !a ? GM : a.tests ? `${pct(a.accessibilite)} / ${a.accessibilite_pointe == null ? GM : pct(a.accessibilite_pointe)}` : NAQ;
+  const accTxt = !a || a.ecartee ? GM : a.tests ? `${pct(a.accessibilite)} / ${a.accessibilite_pointe == null ? GM : pct(a.accessibilite_pointe)}` : NAQ;
   const rows = [
     ent,
     { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? varSemaine(f) : GM, f ? (f.variation_cumul || GM) : GM) },
@@ -329,6 +329,7 @@ function accessibiliteSites() {
     const a = acc(n);
     let v;
     if (!a) v = [String(n), NOMS[n], "لا موقع", "-", "-", "-", "-", "-", "-"];
+    else if (a.ecartee) v = [String(n), NOMS[n], a.domaine, GM, GM, GM, GM, GM, GM];
     else if (!a.tests) v = [String(n), NOMS[n], a.domaine, "0", "غير مقيس", "غير مقيس", "-", "-", "-"];
     else {
       const ex = a.certificat_expire ? a.certificat_expire.split("-").reverse().join("-")
@@ -353,7 +354,8 @@ function accessibiliteSites() {
       : `شمل القياس في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة في الأسبوع.`, { align: AlignmentType.JUSTIFIED }),
     tableau(L, lignes),
     // Notes sous le tableau, comme dans le rapport 1
-    ...["المصدر: قياسات ساعية لصفحات المواقع الرئيسية.", "«لا موقع»: القطاع لا يملك موقعا.", "«غير مقيس»: لم يتم قياسه خلال الفترة."]
+    ...["المصدر: قياسات ساعية لصفحات المواقع الرئيسية.", "«لا موقع»: القطاع لا يملك موقعا.", "«غير مقيس»: لم يتم قياسه خلال الفترة.",
+      ...(((C.sites || {}).mesures_ecartees || []).length ? ["«غ.م»: استُبعدت قياسات الموقع خلال الفترة بسبب خلل تقني في أداة القياس."] : [])]
       .map((s, i) => para(s, { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: i ? 0 : 80, after: 40 })),
   ];
 }

@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.11.0"  # 1.11.0 : publications d'un site jamais joignable inconnues (pas de variation) ; 1.10.0 : Conseil des ministres par séance
+VERSION = "1.12.0"  # 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -186,11 +186,29 @@ def lire_mesures(dossier_mesures: Path, debut: datetime, fin: datetime) -> list[
     return out
 
 
+def heures_incident(mesures: list[dict]) -> set[str]:
+    """Heures où la panne vient de l'outil de mesure et non des sites : au moins la moitié des sites mesurés dans
+    l'heure ont échoué sur une erreur de résolution de noms (DNS) du serveur de mesure. Ces heures ne comptent
+    ni comme accès ni comme panne, pour aucun site, et ne sont pas comptées parmi les heures mesurées."""
+    par_h: dict[str, dict] = {}
+    for m in sorted(mesures, key=lambda x: x["vu_a"]):
+        par_h.setdefault(m["vu_a"][:13], {}).setdefault(m["n"], m)
+    out = set()
+    for h, sites in par_h.items():
+        dns = sum(1 for m in sites.values() if not m.get("accessible")
+                  and any("name resolution" in str(e) or "Name or service not known" in str(e) for e in (m.get("erreurs") or [])))
+        if sites and dns * 2 >= len(sites):
+            out.add(h)
+    return out
+
+
 def accessibilite(mesures: list[dict], domaines: dict) -> dict:
-    # une seule mesure par site et par heure (la première de l'heure)
+    # une seule mesure par site et par heure (la première de l'heure) ; heures d'incident de l'outil écartées
+    incident = heures_incident(mesures)
     par_heure = {}
     for m in sorted(mesures, key=lambda x: x["vu_a"]):
-        par_heure.setdefault((m["n"], m["vu_a"][:13]), m)
+        if m["vu_a"][:13] not in incident:
+            par_heure.setdefault((m["n"], m["vu_a"][:13]), m)
     res = {}
     for n, dom in domaines.items():
         ms = [m for (k, _), m in par_heure.items() if k == n]
@@ -441,6 +459,26 @@ def variations(r: dict, dossier: Path, numero: int) -> dict:
             "structures": out}
 
 
+def ecarter_mesures(dossier: Path, acc: dict, debut: datetime, fin: datetime) -> list[dict]:
+    """Mesures d'accès écartées : registre Referentiel/mesures_sites_ecartees.json, tenu par l'utilisateur
+    ({"sites": [{"n": 2, "depuis": "AAAA-MM-JJ", "jusqu_au": "AAAA-MM-JJ" ou null, "motif": "…"}]}). Un site inscrit
+    pour une partie au moins de la semaine est traité comme non mesuré : ni taux d'accès, ni phrase sur l'accès, ni
+    publications (« غ.م »), et il n'est pas compté parmi les sites aux problèmes d'accès."""
+    f = dossier / "Referentiel" / "mesures_sites_ecartees.json"
+    if not f.exists():
+        return []
+    ecartes = []
+    for e in json.loads(f.read_text(encoding="utf-8")).get("sites", []):
+        n = int(e["n"])
+        d0 = datetime.strptime(e.get("depuis") or "2000-01-01", "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        d1 = (datetime.strptime(e["jusqu_au"], "%Y-%m-%d").replace(tzinfo=timezone.utc) + timedelta(days=1)
+              if e.get("jusqu_au") else None)
+        if n in acc and d0 < fin and (d1 is None or d1 > debut):
+            acc[n] = {"domaine": acc[n].get("domaine"), "tests": 0, "ecartee": True, "motif": e.get("motif", "")}
+            ecartes.append({"n": n, "domaine": acc[n]["domaine"], "motif": e.get("motif", "")})
+    return ecartes
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dossier", required=True)
@@ -464,10 +502,12 @@ def main() -> int:
         "semaine": {"debut": debut.strftime("%Y-%m-%d"), "fin": (fin - timedelta(days=1)).strftime("%Y-%m-%d")},
         "presse": presse(dossier, debut, fin),
         "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut, dossier, a.figer),
-                  "heures_mesurees": len({m["vu_a"][:13] for m in mesures}),
+                  "heures_mesurees": len({m["vu_a"][:13] for m in mesures} - heures_incident(mesures)),
+                  "heures_ecartees": sorted(heures_incident(mesures)),
                   "premiere_mesure": min((m["vu_a"] for m in mesures), default=None)},
         "reference": json.loads(ref_f.read_text(encoding="utf-8")) if ref_f.exists() else None,
     }
+    r["sites"]["mesures_ecartees"] = ecarter_mesures(dossier, r["sites"]["accessibilite"], debut, fin)
     r["facebook"] = facebook(dossier, debut, r["sites"]["publications"])
     r["phrases"] = phrases_resume(r)
     r["legendes"] = {str(n): legende(r, n) for n in range(1, 33)}
