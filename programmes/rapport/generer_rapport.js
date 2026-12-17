@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.9.0";   // 1.9.0 : variations hebdomadaire et cumulée des fiches (production, presse, accès au site) ; ligne du Conseil des ministres avant la ligne 1
+const VERSION = "1.10.0";  // 1.10.0 : une ligne par séance du Conseil des ministres, avec sa date (1.9.0 : variations des fiches ; ligne du Conseil avant la ligne 1)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -229,10 +229,18 @@ function comparatif() {
     "إجمالي التفاعلات (مؤقت)", "وسيط نسبة التفاعل (مؤقت)", "وسيط نسبة التفاعل للأسبوع السابق (نهائي)",
     "التغطيات: أنشطة القطاع المنفردة", "التغطيات: أنشطة مشتركة"];
   const lignes = [{ entete: true, cellules: ent.map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 15 })) }];
-  // Conseil des ministres (département 0) : avant la ligne 1, sans numéro ni fiche ; ses couvertures entrent dans le total du résumé
+  // Conseil des ministres (département 0) : une ligne par séance, avec sa date, avant la ligne 1, sans numéro ni fiche ;
+  // ses couvertures entrent dans le total du résumé
   const cm = C.presse && C.presse.conseil;
-  const v0 = ["", "الاجتماع الأسبوعي لمجلس الوزراء", GM, GM, GM, GM, GM, GM, GM, cm ? String(cm.couvertures) : NAQ, GM];
-  lignes.push({ cellules: v0.map((x, i) => cellule(x, L[i], { size: 16, fond: K.fond2, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
+  const lig0 = (titre, val) => lignes.push({ cellules: ["", titre, GM, GM, GM, GM, GM, GM, GM, val, GM].map((x, i) =>
+    cellule(x, L[i], { size: 16, fond: K.fond2, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
+  const NOM_CM = "الاجتماع الأسبوعي لمجلس الوزراء";
+  if (!cm) lig0(NOM_CM, NAQ);
+  else if (!(cm.seances || []).length && !cm.sans_seance) lig0(NOM_CM, String(cm.couvertures || 0));
+  else {
+    (cm.seances || []).forEach((s) => lig0(`${NOM_CM} (${dateLongue(s.date)})`, String(s.couvertures)));
+    if (cm.sans_seance) lig0(`${NOM_CM} (تاريخ غير محدد)`, String(cm.sans_seance));
+  }
   for (let n = 1; n <= 32; n++) {
     const f = fb(n);
     const v = [String(n), NOMS[n],
@@ -249,7 +257,7 @@ function comparatif() {
     note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00)."),
     note("القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
     note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة."),
-    note("يضم سطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بلاغ المجلس وقراراته، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى أي قطاع."),
+    note("تضم أسطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بلاغ المجلس وقراراته، كل اجتماع على حدة وبتاريخ انعقاده، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى أي قطاع."),
     note("في غياب أهداف اتصالية محددة، فإن هذا الجدول يقارن دون أن يرتب.", { after: 160 }),
     ...activitesCommunes()];
 }

@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.9.0"   # 1.9.0 : variations hebdomadaire et cumulée des fiches ; Conseil des ministres (département 0) compté au total, hors fiches
+VERSION = "1.10.0"  # 1.10.0 : couvertures du Conseil des ministres réparties par séance (1.9.0 : variations des fiches ; Conseil compté au total, hors fiches)
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -57,7 +57,8 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
       (« مشتركة »), jamais additionné au premier ;
     - une couverture du Conseil des ministres (département 0, « الاجتماع الأسبوعي لمجلس الوزراء », règles du
       16/12/2026) compte dans le total de la semaine et dans la ligne du Conseil, jamais dans une fiche ni dans
-      une activité commune, même si la ligne porte "activite_commune" ;
+      une activité commune, même si la ligne porte "activite_commune" ; ces couvertures sont réparties par
+      séance du Conseil (voir seances_conseil) ;
     - le total de la semaine compte chaque article une seule fois, même s'il concerne plusieurs départements."""
     f = dossier / "Donnees" / "Presse" / "collecte_rimnow.jsonl"
     res = {n: {"couvertures": 0, "communes": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
@@ -72,7 +73,7 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
                 registre[a["id"]] = a
             except (json.JSONDecodeError, KeyError):
                 continue
-    vus, articles, conseil = set(), set(), set()
+    vus, articles, conseil = set(), set(), {}
     arts_ac, depts_ac, dates_ac = {}, {}, {}
     for l in f.read_text(encoding="utf-8").splitlines():
         try:
@@ -88,7 +89,8 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
         art = (d["titre"].strip(), d["source"].strip())
         articles.add(art)
         if int(d["dept"]) == 0:   # Conseil des ministres : total de la semaine seulement
-            conseil.add(art)
+            j = d["date_publication"][:10]
+            conseil[art] = min(conseil.get(art, j), j)
             continue
         ac = d.get("activite_commune")
         if ac:
@@ -115,7 +117,61 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
     communs = set().union(*arts_ac.values()) if arts_ac else set()
     return {"etat": "ok", "structures": res, "articles": len(articles), "articles_communs": len(communs),
             "activites": activites, "activites_hors_registre": sorted(hors_registre),
-            "conseil": {"couvertures": len(conseil)}}
+            "conseil": conseil_par_seance(dossier, conseil)}
+
+
+def seances_conseil(dossier: Path) -> list[dict]:
+    """Séances du Conseil des ministres : celles du registre Referentiel/conseils_des_ministres.json
+    ({"seances": [{"date": "AAAA-MM-JJ"}, …]}), puis celles que le programme déduit de la collecte. Un jour est une
+    séance déduite s'il compte au moins dix couvertures du Conseil (département 0, ou règle « conseil des
+    ministres » sous l'ancienne règle) et plus qu'aucun des trois jours qui le précèdent ou le suivent (à égalité,
+    le premier), sauf si une séance du registre tombe à moins de quatre jours de lui."""
+    reg = []
+    f = dossier / "Referentiel" / "conseils_des_ministres.json"
+    if f.exists():
+        reg = sorted({s["date"] for s in json.loads(f.read_text(encoding="utf-8")).get("seances", []) if s.get("date")})
+    par_jour = {}
+    fc = dossier / "Donnees" / "Presse" / "collecte_rimnow.jsonl"
+    if fc.exists():
+        vus = set()
+        for l in fc.read_text(encoding="utf-8").splitlines():
+            try:
+                d = json.loads(l)
+            except json.JSONDecodeError:
+                continue
+            if str(d.get("dept")) == "0" or d.get("regle") == "conseil des ministres":
+                cle = (d["titre"].strip(), d["source"].strip())
+                if cle not in vus:
+                    vus.add(cle)
+                    par_jour[d["date_publication"][:10]] = par_jour.get(d["date_publication"][:10], 0) + 1
+    jour = lambda j: datetime.strptime(j, "%Y-%m-%d")
+    deduites = []
+    for j, k in sorted(par_jour.items()):
+        if k < 10:
+            continue
+        voisins = [(x, v) for x, v in par_jour.items() if x != j and abs((jour(x) - jour(j)).days) <= 3]
+        if any(v > k or (v == k and x < j) for x, v in voisins):
+            continue
+        if not any(abs((jour(j) - jour(r)).days) < 4 for r in reg):
+            deduites.append(j)
+    return sorted([{"date": r, "source": "registre"} for r in reg] + [{"date": j, "source": "deduite"} for j in deduites],
+                  key=lambda x: x["date"])
+
+
+def conseil_par_seance(dossier: Path, conseil: dict) -> dict:
+    """Couvertures du Conseil de la semaine, chacune rattachée à la dernière séance tenue au plus tard le jour de
+    sa publication (et au plus six jours avant) ; sinon elle est comptée « sans séance »."""
+    seances = seances_conseil(dossier)
+    par, sans = {}, 0
+    for j in conseil.values():
+        dj = datetime.strptime(j, "%Y-%m-%d")
+        cands = [s for s in seances if 0 <= (dj - datetime.strptime(s["date"], "%Y-%m-%d")).days <= 6]
+        if cands:
+            s = max(cands, key=lambda x: x["date"])
+            par.setdefault(s["date"], {"date": s["date"], "source": s["source"], "couvertures": 0})["couvertures"] += 1
+        else:
+            sans += 1
+    return {"couvertures": len(conseil), "seances": [par[k] for k in sorted(par)], "sans_seance": sans}
 
 
 # ------------------------------------------------------- sites : mesures
