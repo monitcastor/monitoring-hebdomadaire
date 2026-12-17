@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-17 13:21:36",
+ "calcule_le": "2026-12-17 13:54:15",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -249,12 +249,16 @@
   },
   "24": {
    "domaine": "habitat.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-15"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "25": {
@@ -1067,6 +1071,16 @@
    "langue": "ar",
    "paire": "https://finances.gov.mr/index.php/fr/node/902",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 24,
+   "url": "https://habitat.gov.mr/ar/node/2609",
+   "titre": "نواذيبو .. مشاريع كبرى ضمن خطة تنمية الولاية",
+   "date": "2026-12-15 21:40:57",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   },
   {
    "n": 9,

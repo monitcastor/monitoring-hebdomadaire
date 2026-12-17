@@ -304,6 +304,7 @@
 "https://fonctionpublique.gov.mr/index.php/ar/تعميمات/تعميم-يتعلق-بإعادة-تنظيم-تسيير-المصادر-البشرية-للدولة": "2026-12-05 06:28:57",
 "https://fonctionpublique.gov.mr/index.php/ar/تعميمات/متابعة-حضور-الموظفين-والوكلاء-في-مقار-عملهم": "2026-12-05 06:28:57",
 "https://habitat.gov.mr/ar/node/2608": "2026-12-05 06:28:57",
+"https://habitat.gov.mr/ar/node/2609": "2026-12-17 13:53:08",
 "https://hydraulique.gov.mr/ar/node/1596": "2026-12-05 06:28:57",
 "https://hydraulique.gov.mr/ar/node/1604": "2026-12-05 06:28:57",
 "https://hydraulique.gov.mr/ar/node/1623": "2026-12-05 06:53:06",
@@ -558,7 +559,7 @@
 "31": "rss",
 "32": "accueil",
 "4": "accueil",
-"7": "accueil",
+"7": "rss",
 "8": "rss",
 "9": "accueil"
 },
@@ -994,7 +995,8 @@
 "https://habitat.gov.mr/ar/node/2604": "2026-12-05 03:27:48",
 "https://habitat.gov.mr/ar/node/2605": "2026-12-05 03:27:48",
 "https://habitat.gov.mr/ar/node/2606": "2026-12-05 03:27:48",
-"https://habitat.gov.mr/ar/node/2608": "2026-12-05 03:27:48"
+"https://habitat.gov.mr/ar/node/2608": "2026-12-05 03:27:48",
+"https://habitat.gov.mr/ar/node/2609": "2026-12-17 13:53:08"
 },
 "25": {},
 "26": {},
