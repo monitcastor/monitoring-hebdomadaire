@@ -34,7 +34,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"  # 1.5.0 : adresses « /index.php » = même publication ; dates de page communes à tout un site écartées ; version « traduite » qui renvoie à l'accueil écartée
 FMT = "%Y-%m-%d %H:%M:%S"
 RE_ARABE = re.compile(r"[؀-ۿ]")
 RE_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
@@ -44,6 +44,19 @@ CHEMINS_STRUCTURE = re.compile(
     r"/(?:contact|contactez|a-propos|about|presentation|organigramme|mission|historique|ministre|ministere|"
     r"الوزارة|الوزير|الهيكل|المديريات|اتصل|politique|conditions|mentions|faq|liens|annuaire)(?:$|[/_-])", re.I)
 SEUIL_DOUTE = timedelta(hours=24)
+SEUIL_DATE_COMMUNE = 5          # une même date de page sur 5 adresses ou plus d'un site : date du gabarit, pas de l'article
+
+
+def canon(u: str) -> str:
+    """Même publication à l'adresse près : « /index.php/ar/node/12 » = « /ar/node/12 » (sites Drupal)."""
+    return re.sub(r"/index\.php(?=/|$)", "", u).rstrip("/") or u
+
+
+def accueil(u: str) -> bool:
+    """Adresse de la page d'accueil (éventuellement dans une langue) : jamais la traduction d'un article."""
+    chemin = re.sub(r"^https?://[^/]+", "", canon(u))
+    chemin = re.sub(r"^/(ar|fr|en)(?=/|$)", "", chemin)
+    return chemin.strip("/") in ("", "home", "accueil", "fr", "ar")
 
 
 def utc(t: str) -> datetime:
@@ -117,12 +130,26 @@ def main() -> int:
     chemin_registre = Path(a.registre) if a.registre else depot / "data" / "sites" / "registre.json"
     registre = json.loads(chemin_registre.read_text(encoding="utf-8")) if chemin_registre.exists() else {}
     cle_semaine = debut.strftime("%Y-%m-%d")
-    ecartees = {"déjà comptée dans un autre rapport": 0, "menu ou page permanente": 0, "amorce sans date du site": 0, "autre domaine": 0,
+    reg_canon = {}
+    for k, v in registre.items():
+        reg_canon.setdefault(canon(k), set()).add(v)
+    premiere = {}                                # (n, adresse sans /index.php) -> première adresse détectée
+    for (n, u), d in sorted(pubs.items(), key=lambda kv: kv[1]["vu_a"]):
+        premiere.setdefault((n, canon(u)), u)
+    dates_site = {}                              # (domaine, date de page) -> adresses
+    for u, f in fiches.items():
+        if f.get("date_cachee"):
+            dates_site.setdefault((re.sub(r"^https?://", "", u).split("/")[0], f["date_cachee"]), set()).add(canon(u))
+    dates_communes = {k for k, v in dates_site.items() if len(v) >= SEUIL_DATE_COMMUNE}
+    ecartees = {"même publication, autre forme d'adresse": 0, "déjà comptée dans un autre rapport": 0, "menu ou page permanente": 0, "amorce sans date du site": 0, "autre domaine": 0,
                 "doublon (même titre, même jour)": 0, "hors semaine": 0}
     retenues = []
     for (n, u), d in pubs.items():
         fiche = fiches.get(u, {})
-        if registre.get(u) not in (None, cle_semaine):
+        if premiere.get((n, canon(u))) != u:
+            ecartees["même publication, autre forme d'adresse"] += 1
+            continue
+        if registre.get(u) not in (None, cle_semaine) or (reg_canon.get(canon(u), set()) - {cle_semaine}):
             ecartees["déjà comptée dans un autre rapport"] += 1
             continue
         hote = re.sub(r"^https?://", "", u).split("/")[0]
@@ -136,7 +163,7 @@ def main() -> int:
         if d.get("publie_a"):
             date, precision = utc(d["publie_a"]), {"date_rss": "date du site (flux RSS)",
                                                   "lastmod_sitemap": "date du site (plan du site)"}.get(d.get("precision"), "date du site")
-        elif fiche.get("date_cachee"):
+        elif fiche.get("date_cachee") and (hote, fiche["date_cachee"]) not in dates_communes:
             date, precision = utc(fiche["date_cachee"]), "date du site (" + {"code_page": "code de la page", "adresse": "adresse"}.get(fiche.get("source_date"), "page") + ")"
         elif not d.get("amorce"):
             date, precision = utc(d["vu_a"]), "première détection (à 1 heure près)"
@@ -147,8 +174,10 @@ def main() -> int:
             ecartees["hors semaine"] += 1
             continue
         retenues.append({"n": n, "url": u, "titre": titre, "date": date, "precision": precision,
-                         "langue": langue(titre, u), "versions": fiche.get("versions", {}),
-                         "version_verifiee": fiche.get("version_verifiee")})
+                         "langue": langue(titre, u),
+                         "versions": {lg: v for lg, v in fiche.get("versions", {}).items() if not accueil(v)},
+                         "version_verifiee": (fiche.get("version_verifiee")
+                                              if fiche.get("version_verifiee") and not accueil(fiche["version_verifiee"]["url"]) else None)})
 
     # Doublons : même structure, même titre, même jour
     vus, uniques = set(), []
@@ -177,9 +206,13 @@ def main() -> int:
         fr = [p for p in groupe if p["langue"] == "fr"]
         if len(ar) == 1 and len(fr) == 1:
             paire[ar[0]["url"]], paire[fr[0]["url"]] = (fr[0]["url"], "même adresse"), (ar[0]["url"], "même adresse")
+    usage_versions = {}                          # une même « traduction » pour plusieurs articles n'en est pas une
+    for p in uniques:
+        if p.get("version_verifiee"):
+            usage_versions.setdefault(canon(p["version_verifiee"]["url"]), set()).add(p["url"])
     for p in uniques:                            # a bis. version déclarée et vérifiée, même si l'autre
         v = p.get("version_verifiee")            #        langue n'a pas été relevée séparément
-        if p["url"] not in paire and v and v["langue"] != p["langue"]:
+        if p["url"] not in paire and v and v["langue"] != p["langue"] and len(usage_versions[canon(v["url"])]) == 1:
             paire[p["url"]] = (v["url"], "déclarée par le site et vérifiée")
     douteux = []                                 # c. indices : même jour, mêmes nombres
     seules = [p for p in uniques if p["url"] not in paire]
