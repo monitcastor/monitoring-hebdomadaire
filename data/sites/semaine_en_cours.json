@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-17 21:55:41",
+ "calcule_le": "2026-12-17 22:51:49",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -214,16 +214,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 5,
+   "publications": 6,
    "dont_bilingues": 0,
-   "arabe_seul": 5,
+   "arabe_seul": 6,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-15",
     "2026-12-17"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 5
+    "première détection (à 1 heure près)": 6
    },
    "douteux": 0
   },
@@ -1118,6 +1118,16 @@
    "titre": "مفوض حقوق الإنسان يجري مباحثات مع ممثل المفوضية السامية للأمم المتحدة لشؤون اللاجئين في موريتانيا",
    "date": "2026-12-17 12:57:11",
    "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?رئيس-الجمهورية-يشرف-على-تدشين-وإطلاق-أربعة-مشاريع-استراتيجية-لتعزيز-البنية-التحتية-البحرية-والمينائية-بمدينة-نواذيبو=",
+   "titre": "رئيس الجمهورية يشرف على تدشين وإطلاق أربعة مشاريع استراتيجية لتعزيز البنية التحتية البحرية والمينائية بمدينة نواذيبو",
+   "date": "2026-12-17 22:50:37",
+   "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
