@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.10.0"  # 1.10.0 : couvertures du Conseil des ministres réparties par séance (1.9.0 : variations des fiches ; Conseil compté au total, hors fiches)
+VERSION = "1.11.0"  # 1.11.0 : publications d'un site jamais joignable inconnues (pas de variation) ; 1.10.0 : Conseil des ministres par séance
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -389,7 +389,7 @@ def _valeurs(c: dict, n: int) -> dict:
     pu = ((c.get("sites") or {}).get("publications") or {}).get("structures", {}).get(str(n))
     pr = c.get("presse") or {}
     ps = None if pr.get("etat") == NAQ else (pr.get("structures") or {}).get(str(n)) or (pr.get("structures") or {}).get(n)
-    mesure = bool(a and a.get("tests"))
+    mesure = bool(a and a.get("tests") and a.get("accessibilite"))   # site lu au moins une fois : sinon ses publications sont inconnues
     return {
         "publications_fb": f.get("publications") if f else None,
         "publications_site": pu.get("publications") if (pu and mesure) else None,

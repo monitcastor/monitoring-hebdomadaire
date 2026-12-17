@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.10.0";  // 1.10.0 : une ligne par séance du Conseil des ministres, avec sa date (1.9.0 : variations des fiches ; ligne du Conseil avant la ligne 1)
+const VERSION = "1.11.0";  // 1.11.0 : « غ.م » au lieu de 0 pour les publications d'un site jamais joignable dans la semaine (1.10.0 : Conseil des ministres par séance)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -153,6 +153,8 @@ const presse = (n) => C.presse.structures[n];
 const acc = (n) => C.sites.accessibilite[n];
 const pub = (n) => C.sites.publications.structures[n];
 const sansSite = (n) => !acc(n);
+// Site lu au moins une fois pendant la semaine : sinon ses publications sont inconnues et s'affichent « غ.م », jamais 0
+const siteLu = (n) => { const a = acc(n); return !!(a && a.tests && a.accessibilite > 0); };
 // Évolution hebdomadaire des abonnés dans la fiche, comme dans le rapport 1 : nombre et pourcentage, « 426+ (%0,47+) »
 const varSemaine = (f) => (f.variation_abs != null && /^%/.test(f.variation || "")
   ? `${mil(f.variation_abs)}${f.variation_abs > 0 ? "+" : f.variation_abs < 0 ? "-" : ""} (${f.variation})` : f.variation);
@@ -245,7 +247,7 @@ function comparatif() {
     const f = fb(n);
     const v = [String(n), NOMS[n],
       f ? vMil(f.abonnes) : NAQ, f ? f.variation : NAQ, f ? vTxt(f.publications) : NAQ,
-      sansSite(n) ? GM : String(pub(n).publications),
+      siteLu(n) ? String(pub(n).publications) : GM,
       f ? vMil(f.interactions) : NAQ, f ? f.taux_median : NAQ, f ? f.taux_median_precedent : NAQ,
       String(presse(n).couvertures), String(presse(n).communes || 0)];
     lignes.push({ cellules: v.map((x, i) => cellule(x, L[i], { size: 16, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
@@ -290,8 +292,8 @@ function carte(n) {
     ent,
     { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? varSemaine(f) : GM, f ? (f.variation_cumul || GM) : GM) },
     { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? vTxt(f.publications) : NAQ, sem("publications_fb"), cum("publications_fb")) },
-    { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", a ? String(pu.publications) : GM, sem("publications_site"), cum("publications_site")) },
-    { cellules: ligne(vide(), "منها منشورات باللغتين", a ? String(pu.dont_bilingues) : GM, sem("bilingues_site"), cum("bilingues_site")) },
+    { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", siteLu(n) ? String(pu.publications) : GM, sem("publications_site"), cum("publications_site")) },
+    { cellules: ligne(vide(), "منها منشورات باللغتين", siteLu(n) ? String(pu.dont_bilingues) : GM, sem("bilingues_site"), cum("bilingues_site")) },
     { cellules: ligne(vide(), "عدد الأيام دون نشر (كل القنوات)", f ? vTxt(f.jours_sans_publication) : NAQ) },
     { cellules: ligne(axe("التفاعل (الأسبوع الحالي، مؤقت)", K.violet), "إجمالي ردود الفعل", f ? vMil(f.reactions) : NAQ) },
     { cellules: ligne(vide(), "إجمالي التعليقات", f ? vMil(f.commentaires) : NAQ) },
