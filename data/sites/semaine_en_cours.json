@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-17 11:00:23",
+ "calcule_le": "2026-12-17 11:54:18",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -214,15 +214,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 4,
+   "publications": 5,
    "dont_bilingues": 0,
-   "arabe_seul": 4,
+   "arabe_seul": 5,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-17"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 4
+    "première détection (à 1 heure près)": 5
    },
    "douteux": 0
   },
@@ -1085,6 +1086,16 @@
    "langue": "ar",
    "paire": "https://mtnima.gov.mr/fr/transformation-numerique-le-ministre-ahmed-salem-bedde-tchfagh-reaffirme-le-soutien-de-son-departement-a-la-conference-internationale-sur-lintelligence-artificielle-et-ses-applications-2",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تقدم-في-مجلس-الوزراء-مشروعي-قانونين-لتعزيز-حماية-البيئة-البحرية=",
+   "titre": "معالي الوزيرة تقدم في مجلس الوزراء مشروعي قانونين لتعزيز حماية البيئة البحرية",
+   "date": "2026-12-17 11:53:08",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }
