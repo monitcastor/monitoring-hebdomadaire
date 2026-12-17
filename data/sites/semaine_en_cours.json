@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-17 12:54:20",
+ "calcule_le": "2026-12-17 13:21:36",
  "semaine": {
   "debut": "2026-12-11 00:00:00",
   "fin": "2026-12-18 00:00:00"
@@ -319,16 +319,17 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 4,
+   "publications": 5,
    "dont_bilingues": 0,
-   "arabe_seul": 4,
+   "arabe_seul": 5,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-11",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-17"
    ],
    "precision": {
-    "date du site (flux RSS)": 4
+    "date du site (flux RSS)": 5
    },
    "douteux": 0
   },
@@ -1093,6 +1094,16 @@
    "titre": "معالي الوزيرة تقدم في مجلس الوزراء مشروعي قانونين لتعزيز حماية البيئة البحرية",
    "date": "2026-12-17 11:53:08",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/17/مفوض-حقوق-الإنسان-يجري-مباحثات-مع-ممث-15",
+   "titre": "مفوض حقوق الإنسان يجري مباحثات مع ممثل المفوضية السامية للأمم المتحدة لشؤون اللاجئين في موريتانيا",
+   "date": "2026-12-17 12:57:11",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
