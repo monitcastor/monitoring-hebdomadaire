@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-18 16:54:23",
+ "calcule_le": "2026-12-18 16:56:15",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -9,8 +9,8 @@
   "1": {
    "domaine": "primature.gov.mr",
    "publications": 1,
-   "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "dont_bilingues": 1,
+   "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18"
@@ -356,8 +356,8 @@
    "date": "2026-12-18 14:37:40",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
