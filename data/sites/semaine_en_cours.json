@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-18 07:28:24",
+ "calcule_le": "2026-12-18 07:54:20",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -292,12 +292,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-18"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 1
+   },
    "douteux": 0
   },
   "32": {
@@ -327,6 +331,16 @@
    "titre": "ميزانية المواطن 2027",
    "date": "2026-12-18 00:53:10",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/18/مفوض-حقوق-الإنسان-يتوجه-إلى-جدة",
+   "titre": "مفوض حقوق الإنسان يتوجه إلى جدة .",
+   "date": "2026-12-18 07:36:29",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
