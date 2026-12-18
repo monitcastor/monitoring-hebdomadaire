@@ -1,26 +1,19 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-17 23:54:31",
+ "calcule_le": "2026-12-18 00:54:28",
  "semaine": {
-  "debut": "2026-12-11 00:00:00",
-  "fin": "2026-12-18 00:00:00"
+  "debut": "2026-12-18 00:00:00",
+  "fin": "2026-12-25 00:00:00"
  },
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 23,
-   "dont_bilingues": 23,
+   "publications": 0,
+   "dont_bilingues": 0,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-11",
-    "2026-12-13",
-    "2026-12-14",
-    "2026-12-15"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 23
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "2": {
@@ -65,17 +58,12 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 2,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 2,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-14",
-    "2026-12-15"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 2
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "8": {
@@ -90,17 +78,15 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 4,
-   "dont_bilingues": 4,
-   "arabe_seul": 0,
+   "publications": 1,
+   "dont_bilingues": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-11",
-    "2026-12-15",
-    "2026-12-16"
+    "2026-12-18"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 4
+    "première détection (à 1 heure près)": 1
    },
    "douteux": 0
   },
@@ -166,30 +152,22 @@
   },
   "16": {
    "domaine": "fonctionpublique.gov.mr",
-   "publications": 2,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 2,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-13"
-   ],
-   "precision": {
-    "date du site (code de la page)": 2
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 1,
-   "dont_bilingues": 1,
+   "publications": 0,
+   "dont_bilingues": 0,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-16"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 1
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "18": {
@@ -214,17 +192,12 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 6,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 6,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-15",
-    "2026-12-17"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 6
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "21": {
@@ -249,16 +222,12 @@
   },
   "24": {
    "domaine": "habitat.gov.mr",
-   "publications": 1,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-15"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 1
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "25": {
@@ -323,32 +292,22 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 5,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 5,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-17"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 5
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "32": {
    "domaine": "csa.gov.mr",
-   "publications": 33,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 33,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-11"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 33
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   }
  },
@@ -358,775 +317,15 @@
   "menu ou page permanente": 62,
   "amorce sans date du site": 203,
   "autre domaine": 10,
-  "doublon (même titre, même jour)": 3,
-  "hors semaine": 342
+  "doublon (même titre, même jour)": 0,
+  "hors semaine": 422
  },
  "detail": [
   {
    "n": 9,
-   "url": "https://finances.gov.mr/index.php/ar/node/895",
-   "titre": "ميزانية البرامج تبادل الخبرات بين أطر وزارتي المالية والتربية في موريتانيا ونظرائهم في المملكة المغربية",
-   "date": "2026-12-11 00:53:08",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/index.php/fr/node/895",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/11/مفوض-حقوق-الانسان-يطلق-أقطاب-تنموية-بو",
-   "titre": "مفوض حقوق الانسان يطلق أقطاب تنموية بولاية الحوض الشرقي.",
-   "date": "2026-12-11 11:39:08",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2431",
-   "titre": "رئيس الجمهورية يشرف على حفل توزيع جوائز شنقيط لعام 2026",
-   "date": "2026-12-11 12:44:03",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/11/مفوض-حقوق-الإنسان-يؤدي-زيارة-تفقد-للمن",
-   "titre": "مفوض حقوق الإنسان يؤدي زيارة تفقد للمندوبية الجهوية للمنطقة الشرقية.",
-   "date": "2026-12-11 20:23:13",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1979",
-   "titre": "بلادنا تتسلم شحنة من الأرز هدية من اليابان",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1978",
-   "titre": "الجمعية الوطنية تدرس ميزانية المفوضية 2027",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1977",
-   "titre": "مفوضة الأمن الغذائي تستقبل القائم بالأعمال في السفارة الأوكرانية",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1976",
-   "titre": "المفوضية تقدم مساعدات للمتضررين من الأمطار في تيرس الزمور",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1975",
-   "titre": "مفوضة الأمن الغذائي تستقبل بعثة من صندوق النقد الدولي",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1974",
-   "titre": "مفوضة الأمن الغذائي تستقبل الممثل المقيم لبرنامج الغذاء العالمي",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1973",
-   "titre": "مفوضة الأمن الغذائي تعود إلى نواكشوط",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1972",
-   "titre": "خطاب مفوضة الأمن الغذائي أمام الدورة الـ54 للجنة الأمن الغذائي",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1958",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى جميع الولايات",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1957",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية الحوض الشرقي",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1956",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية الحوض الغربي",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1955",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية لعصابه",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1954",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية گورگول",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1953",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية لبراكنة",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1952",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية اترارزة",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1951",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية آدرار",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1950",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية داخلت نواذيبو",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1948",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية تگانت",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1947",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية گيدي ماغه",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1946",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية تيرس الزمور",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1945",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية إينشيري",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1944",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية نواكشوط الشمالية",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1943",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية نواكشوط الجنوبية",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1942",
-   "titre": "المكونة الغذائية لبرنامج \"عون\" على مستوى ولاية نواكشوط الغربية",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1860",
-   "titre": "حصيلة البرامج والأنشطة المنفذة من طرف المفوضية خلال ستة أعوام",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1801",
-   "titre": "حصيلة عمل المفوضية 2024",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1742",
-   "titre": "حصيلة عمل المفوضية خلال المأمورية الأولى لرئيس الجمهورية",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1657",
-   "titre": "برنامج اللقاء المفتوح مع معالي مفوضة الأمن الغذائي",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1651",
-   "titre": "التوزيعات الغذائية المجانية المنفذة من طرف المفوضية والممولة من البنك الإسلامي للتنمية",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1650",
-   "titre": "فيلم وثائقي يرصد حصيلة عمل المفوضية على مدى أربع سنوات",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1510",
-   "titre": "أبرز إنجازات وتدخلات مفوضية الأمن الغذائي على مدى ثلاثة أعوام، تطبيقا لتعهدات فخامة رئيس الجمهورية السيد محمد ولد الشيخ الغزواني.",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1509",
-   "titre": "وثائقي عن حصيلة عمل مفوضية الأمن الغذائي على مدى ثلاث سنوات.",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 32,
-   "url": "https://csa.gov.mr/index.php/node/1508",
-   "titre": "حصيلة ثلاث سنوات من عمل مفوضية الأمن الغذائي تنفيذا لتعهدات فخامة رئيس الجمهورية السيد محمد الشيخ الغزواني.",
-   "date": "2026-12-11 20:42:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/11/معالي-مفوض-حقوق-الإنسان،-يلتقي-المنتد",
-   "titre": "معالي مفوض حقوق الإنسان، يلتقي المنتدي الجهوي لمنظمات المجتمع المدني بولاية الحوض الشرقي.",
-   "date": "2026-12-11 21:57:09",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1499",
-   "titre": "رئيس المجلس الوطني للحوار الاجتماعي يعقد اجتماعا مع مستشار الحوار الاجتماعي",
-   "date": "2026-12-13 00:00:00",
-   "precision": "date du site (code de la page)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 16,
-   "url": "https://fonctionpublique.gov.mr/ar/node/1498",
-   "titre": "مجلس الوزراء يصادق على مشاريع نصوص تتعلق بزيادة أجور الموظفين وأصحاب المعاشات",
-   "date": "2026-12-13 00:00:00",
-   "precision": "date du site (code de la page)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2432",
-   "titre": "رئيس الجمهورية يتوجه إلى جمهورية التشيك في زيارة رسمية",
-   "date": "2026-12-13 11:04:32",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2433",
-   "titre": "رئيس الجمهورية يصل العاصمة التشيكية ابراغ",
-   "date": "2026-12-13 19:29:36",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2438",
-   "titre": "رئيس الجمهورية يصل قلعة براغ",
-   "date": "2026-12-14 11:33:34",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2439",
-   "titre": "رئيس الجمهورية يعقد جلسة مباحثات مع نظيره التشيكي",
-   "date": "2026-12-14 11:35:10",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2434",
-   "titre": "الوزير الأول يتوجه إلى السنغال",
-   "date": "2026-12-14 13:48:25",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/14/معالي-مفوض-حقوق-الإنسان-يشارك-في-افتتا",
-   "titre": "معالي مفوض حقوق الإنسان يشارك في افتتاح ورشة حول الحماية الدولية للاجئين.",
-   "date": "2026-12-14 14:26:15",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2435",
-   "titre": "الوزير الأول يصل إلى السنغال",
-   "date": "2026-12-14 15:16:44",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2440",
-   "titre": "رئيس الجمهورية يعقد مؤتمرا صحفيا مع نظيره التشيكي",
-   "date": "2026-12-14 15:38:54",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2436",
-   "titre": "الوزير الأول يترأس طاولة عمل رفقة نظيره السنغالي",
-   "date": "2026-12-14 17:26:24",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 7,
-   "url": "https://affairesislamiques.mr/?q=node/2034",
-   "titre": "اللجنة المالية بالبرلمان تعقد جلسة لدراسة ونقاش ميزانية الوزارة",
-   "date": "2026-12-14 19:19:58",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2441",
-   "titre": "رئيس الجمهورية يلتقي رئيس مجلس النواب التشيكي",
-   "date": "2026-12-14 21:57:42",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2442",
-   "titre": "رئيس الجمهورية يؤدي زيارة لمقر الأركان العامة للقوات المسلحة التشيكية في براغ",
-   "date": "2026-12-14 22:16:22",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2437",
-   "titre": "الوزير الأول السنغالي يقيم حفل عشاء على شرف وفد بلادنا",
-   "date": "2026-12-14 23:00:30",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2443",
-   "titre": "رئيس الجمهورية يحضر حفل عشاء أقامه على شرفه رئيس جمهورية التشيك",
-   "date": "2026-12-14 23:01:30",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?تقديم-النسخة-المطوّرة-من-منصة-sigar-وتسليم-123-جهازًا-لوحيًا-لصالح-وكالة-تنمية-الصيد-واستزراع-الأسماك-في-المياه-القارية=",
-   "titre": "تقديم النسخة المطوّرة من منصة «SIGAR» وتسليم 123 جهازًا لوحيًا لصالح وكالة تنمية الصيد واستزراع الأسماك في المياه القارية",
-   "date": "2026-12-15 09:53:07",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?افتتاح-الصيد-بعد-التوقف-البيولوجي-الثاني-لسنة-2026=",
-   "titre": "افتتاح الصيد بعد التوقف البيولوجي الثاني لسنة 2026",
-   "date": "2026-12-15 09:53:07",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?المعهد-الموريتاني-لبحوث-المحيطات-والصيد-ينظم-ورشة-حول-تحسين-استغلال-مصايد-الأسماك-السطحية-الصغيرة=",
-   "titre": "المعهد الموريتاني لبحوث المحيطات والصيد ينظم ورشة حول تحسين استغلال مصايد الأسماك السطحية الصغيرة",
-   "date": "2026-12-15 09:53:07",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2444",
-   "titre": "الوزير الأول يجري مباحثات مع نظيره السنغالي",
-   "date": "2026-12-15 10:19:38",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2445",
-   "titre": "بدء اجتماعات اللجنة العليا المشتركة الموريتانية السنغالية",
-   "date": "2026-12-15 10:20:26",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2450",
-   "titre": "رئيس الجمهورية يهنئ ملك مملكة البحرين",
-   "date": "2026-12-15 12:03:58",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2451",
-   "titre": "رئيس الجمهورية يهنئ رئيس جمهورية كازاخستان",
-   "date": "2026-12-15 12:05:41",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/906",
-   "titre": "وزارة المالية تنظم دورة تكوينية الصالح أطر وموظفي الخزينة العامة",
-   "date": "2026-12-15 14:06:26",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/906",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2452",
-   "titre": "رئيس الجمهورية يلتقي رئيس وزراء التشيك",
-   "date": "2026-12-15 14:33:24",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2446",
-   "titre": "البيان الختامي للدورة الرابعة عشرة للجنة الكبرى المشتركة للتعاون السنغالي الموريتاني",
-   "date": "2026-12-15 14:34:10",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2453",
-   "titre": "رئيس الجمهورية يترأس مع نظيره التشيكي أعمال منتدى الأعمال الموريتاني التشيكي",
-   "date": "2026-12-15 14:36:02",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 7,
-   "url": "https://affairesislamiques.mr/?q=node/2035",
-   "titre": "معالي الوزير يتفقد عددا من المصالح التابعة للقطاع ويؤكد ضرورة الانضباط والمواظبة في العمل",
-   "date": "2026-12-15 14:58:14",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?الأمين-العام-للوزارة-يشرف-على-افتتاح-النسخة-الثانية-من-معرض-المنتجات-البحرية-الموريتانية-بنواذيبو=",
-   "titre": "الأمين العام للوزارة يشرف على افتتاح النسخة الثانية من معرض المنتجات البحرية الموريتانية بنواذيبو",
-   "date": "2026-12-15 17:47:28",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2447",
-   "titre": "الرئيس السنغالي يستقبل الوزير الأول",
-   "date": "2026-12-15 18:34:10",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2448",
-   "titre": "الوزير الأول يتوجه إلى نواكشوط بعد اختتام زيارته للسنغال",
-   "date": "2026-12-15 18:45:54",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2449",
-   "titre": "الوزير الأول يعود إلى نواكشوط بعد اختتام زيارته للسنغال",
-   "date": "2026-12-15 19:45:33",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/index.php/ar/node/902",
-   "titre": "الامين العام لوزارة المالية يعقد اجتماعاً مع وفد من البنك الدولي",
-   "date": "2026-12-15 21:32:57",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/index.php/fr/node/902",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 24,
-   "url": "https://habitat.gov.mr/ar/node/2609",
-   "titre": "نواذيبو .. مشاريع كبرى ضمن خطة تنمية الولاية",
-   "date": "2026-12-15 21:40:57",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/index.php/ar/node/896",
-   "titre": "المفتشية العامة للمالية تنظم دورة تكوينية حول اعداد واستخدام مؤشرات الأداء الذكية",
-   "date": "2026-12-16 08:53:11",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/index.php/fr/node/896",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 17,
-   "url": "https://mtnima.gov.mr/وزير-التحول-الرقمي-وعصرنة-الإدارة-يجد",
-   "titre": "وزير التحول الرقمي وعصرنة الإدارة يجدد دعم قطاعه للمؤتمر الدولي حول الذكاء الاصطناعي وتطبيقاته",
-   "date": "2026-12-16 19:39:44",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://mtnima.gov.mr/fr/transformation-numerique-le-ministre-ahmed-salem-bedde-tchfagh-reaffirme-le-soutien-de-son-departement-a-la-conference-internationale-sur-lintelligence-artificielle-et-ses-applications-2",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?معالي-الوزيرة-تقدم-في-مجلس-الوزراء-مشروعي-قانونين-لتعزيز-حماية-البيئة-البحرية=",
-   "titre": "معالي الوزيرة تقدم في مجلس الوزراء مشروعي قانونين لتعزيز حماية البيئة البحرية",
-   "date": "2026-12-17 11:53:08",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/17/مفوض-حقوق-الإنسان-يجري-مباحثات-مع-ممث-15",
-   "titre": "مفوض حقوق الإنسان يجري مباحثات مع ممثل المفوضية السامية للأمم المتحدة لشؤون اللاجئين في موريتانيا",
-   "date": "2026-12-17 12:57:11",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?رئيس-الجمهورية-يشرف-على-تدشين-وإطلاق-أربعة-مشاريع-استراتيجية-لتعزيز-البنية-التحتية-البحرية-والمينائية-بمدينة-نواذيبو=",
-   "titre": "رئيس الجمهورية يشرف على تدشين وإطلاق أربعة مشاريع استراتيجية لتعزيز البنية التحتية البحرية والمينائية بمدينة نواذيبو",
-   "date": "2026-12-17 22:50:37",
+   "url": "https://finances.gov.mr/ar/node/907",
+   "titre": "ميزانية المواطن 2027",
+   "date": "2026-12-18 00:53:10",
    "precision": "première détection (à 1 heure près)",
    "langue": "ar",
    "paire": null,
