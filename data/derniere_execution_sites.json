@@ -1,13 +1,13 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-18 15:55:06",
- "fin": "2026-12-18 15:56:22",
+ "debut": "2026-12-18 16:53:12",
+ "fin": "2026-12-18 16:54:23",
  "bilan": {
   "accessibles": 22,
   "sites": 30,
-  "nouvelles_publications": 0,
-  "fiches_ouvertes": 0,
+  "nouvelles_publications": 10,
+  "fiches_ouvertes": 6,
   "inaccessibles": [
    "majessc.gov.mr",
    "justice.gov.mr",
