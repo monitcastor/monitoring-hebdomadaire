@@ -1,10 +1,10 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-18 11:53:10",
- "fin": "2026-12-18 11:54:06",
+ "debut": "2026-12-18 11:56:13",
+ "fin": "2026-12-18 11:57:14",
  "bilan": {
-  "accessibles": 21,
+  "accessibles": 22,
   "sites": 30,
   "nouvelles_publications": 0,
   "fiches_ouvertes": 0,
@@ -12,7 +12,6 @@
    "majessc.gov.mr",
    "justice.gov.mr",
    "defense.gov.mr",
-   "mesrs.gov.mr",
    "sante.gov.mr",
    "energies-petrole.gov.mr",
    "fonctionpublique.gov.mr",
