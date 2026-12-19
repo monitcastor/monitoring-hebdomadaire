@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-19 12:54:12",
+ "calcule_le": "2026-12-19 13:08:08",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -82,15 +82,16 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 1,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 2,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 1
+    "première détection (à 1 heure près)": 2
    },
    "douteux": 0
   },
@@ -358,6 +359,16 @@
    "langue": "ar",
    "paire": "https://primature.gov.mr/index.php/fr",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/index.php/ar/node/907",
+   "titre": "ميزانية المواطن 2027",
+   "date": "2026-12-19 13:06:57",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }
