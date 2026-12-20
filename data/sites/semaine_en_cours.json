@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-20 10:54:13",
+ "calcule_le": "2026-12-20 11:51:01",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -297,16 +297,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 2,
+   "publications": 3,
    "dont_bilingues": 0,
-   "arabe_seul": 2,
+   "arabe_seul": 3,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18",
     "2026-12-20"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -376,6 +376,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يشارك-في-افتتاح-الدو",
    "titre": "مفوض حقوق الإنسان يشارك في افتتاح الدورة الثامنة والعشرين للهيئة الدائمة المستقلة لحقوق الإنسان ويوقع مذكرة تفاهم معها.",
    "date": "2026-12-20 09:46:56",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-الأمين-العام",
+   "titre": "مفوض حقوق الإنسان يبحث مع الأمين العام لمنظمة التعاون الإسلامي سبل تعزيز التعاون في مجالي حقوق الإنسان والعمل الإنساني.",
+   "date": "2026-12-20 11:27:18",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
