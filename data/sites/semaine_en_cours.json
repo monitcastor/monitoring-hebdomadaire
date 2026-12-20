@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-20 17:20:12",
+ "calcule_le": "2026-12-20 17:54:23",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -8,15 +8,16 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 1,
-   "dont_bilingues": 1,
+   "publications": 6,
+   "dont_bilingues": 6,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 6
    },
    "douteux": 0
   },
@@ -327,7 +328,7 @@
   "menu ou page permanente": 62,
   "amorce sans date du site": 203,
   "autre domaine": 10,
-  "doublon (même titre, même jour)": 0,
+  "doublon (même titre, même jour)": 1,
   "hors semaine": 434
  },
  "detail": [
@@ -356,6 +357,56 @@
    "url": "https://primature.gov.mr/ar/node/2472",
    "titre": "رئيس الجمهورية يستقبل رئيس الاتحاد الدولي لكرة القدم (فيفا)",
    "date": "2026-12-18 14:37:40",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2477",
+   "titre": "رئيس الجمهورية يشرف على افتتاح الأيام الثقافية لجمعية \"تابيتال بولاكو موريتاني",
+   "date": "2026-12-18 17:03:28",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2476",
+   "titre": "رئيس الجمهورية: التنوع الثقافي رافد لتعزيز الوحدة الوطنية وترسيخ قيم المواطنة",
+   "date": "2026-12-18 18:39:56",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2474",
+   "titre": "رئيس الجمهورية يشرف على افتتاح النسخة الخامسة من الأيام الوطنية للصناعة التقليدية",
+   "date": "2026-12-18 21:25:14",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2475",
+   "titre": "رئيس الجمهورية يستقبل وزير الصناعة التقليدية والصناعة الفندقية والسياحة بجمهورية مالي",
+   "date": "2026-12-18 21:26:01",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2473",
+   "titre": "رئيس الجمهورية يثمن إنجاز موسوعة الصناعة التقليدية ودورها في توثيق الذاكرة الوطنية وصونها",
+   "date": "2026-12-19 00:19:16",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": "https://primature.gov.mr/index.php/fr",
