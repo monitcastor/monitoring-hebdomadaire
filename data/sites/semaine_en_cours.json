@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-20 08:59:05",
+ "calcule_le": "2026-12-20 09:54:10",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -297,15 +297,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 1,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 2,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-20"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 2
    },
    "douteux": 0
   },
@@ -366,6 +367,16 @@
    "titre": "ميزانية المواطن 2027",
    "date": "2026-12-19 13:06:57",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يشارك-في-افتتاح-الدو",
+   "titre": "مفوض حقوق الإنسان يشارك في افتتاح الدورة الثامنة والعشرين للهيئة الدائمة المستقلة لحقوق الإنسان ويوقع مذكرة تفاهم معها.",
+   "date": "2026-12-20 09:46:56",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
