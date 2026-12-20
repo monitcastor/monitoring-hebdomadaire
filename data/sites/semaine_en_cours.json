@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-20 15:01:11",
+ "calcule_le": "2026-12-20 15:54:19",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -297,16 +297,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 4,
+   "publications": 5,
    "dont_bilingues": 0,
-   "arabe_seul": 4,
+   "arabe_seul": 5,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18",
     "2026-12-20"
    ],
    "precision": {
-    "date du site (flux RSS)": 4
+    "date du site (flux RSS)": 5
    },
    "douteux": 0
   },
@@ -396,6 +396,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-المدير-التنف",
    "titre": "مفوض حقوق الإنسان يبحث مع المدير التنفيذي للهيئة الدائمة المستقلة لحقوق الإنسان سبل تفعيل التعاون المشترك.",
    "date": "2026-12-20 13:56:40",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-الأمينة-العا",
+   "titre": "مفوض حقوق الإنسان يبحث مع الأمينة العامة لمنظمة التعاون الرقمي آفاق التعاون وانضمام بلادنا للمنظمة.",
+   "date": "2026-12-20 15:51:26",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
