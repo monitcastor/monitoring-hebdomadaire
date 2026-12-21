@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-21 11:10:26",
+ "calcule_le": "2026-12-21 11:54:10",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -298,16 +298,17 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 5,
+   "publications": 6,
    "dont_bilingues": 0,
-   "arabe_seul": 5,
+   "arabe_seul": 6,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-21"
    ],
    "precision": {
-    "date du site (flux RSS)": 5
+    "date du site (flux RSS)": 6
    },
    "douteux": 0
   },
@@ -457,6 +458,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-الأمينة-العا",
    "titre": "مفوض حقوق الإنسان يبحث مع الأمينة العامة لمنظمة التعاون الرقمي آفاق التعاون وانضمام بلادنا للمنظمة.",
    "date": "2026-12-20 15:51:26",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/21/مفوض-حقوق-الإنسان-يستعرض-بجدة-التجربة",
+   "titre": "مفوض حقوق الإنسان يستعرض بجدة التجربة الموريتانية في مجال حماية حقوق الإنسان في العصر الرقمي.",
+   "date": "2026-12-21 11:34:26",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
