@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-22 12:54:12",
+ "calcule_le": "2026-12-22 13:25:24",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -8,16 +8,17 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 6,
-   "dont_bilingues": 6,
+   "publications": 12,
+   "dont_bilingues": 12,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-21"
    ],
    "precision": {
-    "date du site (flux RSS)": 6
+    "date du site (flux RSS)": 12
    },
    "douteux": 0
   },
@@ -470,6 +471,16 @@
    "preuve_paire": null
   },
   {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2481",
+   "titre": "رئيس الجمهوربة يتوجه إلى العاصمة الغينية كوناكري",
+   "date": "2026-12-21 10:53:04",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
    "n": 31,
    "url": "https://cdhahrsc.gov.mr/2026/12/21/مفوض-حقوق-الإنسان-يستعرض-بجدة-التجربة",
    "titre": "مفوض حقوق الإنسان يستعرض بجدة التجربة الموريتانية في مجال حماية حقوق الإنسان في العصر الرقمي.",
@@ -480,6 +491,26 @@
    "preuve_paire": null
   },
   {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2482",
+   "titre": "رئيس الجمهورية يصل إلى العاصمة الغينية كوناكري",
+   "date": "2026-12-21 11:34:48",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2480",
+   "titre": "الوزير الأول يستقبل وزير المعادن المصري",
+   "date": "2026-12-21 13:13:17",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
    "n": 20,
    "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-وزير-الصناعة-المصري=",
    "titre": "معالي الوزيرة تستقبل وزير الصناعة المصري",
@@ -488,6 +519,36 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2483",
+   "titre": "رئيس الجمهورية يترأس القمة العشرين لمنظمة استثمار نهر السينغال",
+   "date": "2026-12-21 16:25:24",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2479",
+   "titre": "الوزير الأول يترأس اجتماعا للجنة الوزارية المكلفة بتطوير الشراكة بين القطاعين العام والخاص",
+   "date": "2026-12-21 19:12:25",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2484",
+   "titre": "رئيس الجمهورية يعود إلى نواكشوط",
+   "date": "2026-12-21 21:50:04",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/index.php/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   },
   {
    "n": 31,
