@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-22 10:07:23",
+ "calcule_le": "2026-12-22 10:54:25",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -83,16 +83,17 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 2,
-   "dont_bilingues": 0,
+   "publications": 4,
+   "dont_bilingues": 2,
    "arabe_seul": 2,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-22"
    ],
    "precision": {
-    "première détection (à 1 heure près)": 2
+    "première détection (à 1 heure près)": 4
    },
    "douteux": 0
   },
@@ -497,6 +498,26 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/908",
+   "titre": "انطلاق أعمال ملتقى حول مراجعة التبويب الميزانوي والمحاسبي للدولة ( الملحق الثاني)",
+   "date": "2026-12-22 10:53:13",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/fr/node/908",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/index.php/ar/node/906",
+   "titre": "وزارة المالية تنظم دورة تكوينية الصالح أطر وموظفي الخزينة العامة",
+   "date": "2026-12-22 10:53:13",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": "https://finances.gov.mr/index.php/fr/node/906",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
