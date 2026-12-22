@@ -1,10 +1,10 @@
 {
  "collecte": "sites",
  "version": "1.4.0",
- "debut": "2026-12-22 07:53:30",
- "fin": "2026-12-22 07:54:39",
+ "debut": "2026-12-22 08:53:14",
+ "fin": "2026-12-22 08:54:33",
  "bilan": {
-  "accessibles": 19,
+  "accessibles": 21,
   "sites": 30,
   "nouvelles_publications": 0,
   "fiches_ouvertes": 0,
@@ -16,8 +16,6 @@
    "sante.gov.mr",
    "energies-petrole.gov.mr",
    "fonctionpublique.gov.mr",
-   "mtnima.gov.mr",
-   "elevage.gov.mr",
    "transports.gov.mr",
    "culture.gov.mr"
   ]
