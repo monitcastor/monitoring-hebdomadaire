@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-22 09:08:44",
+ "calcule_le": "2026-12-22 09:54:24",
  "semaine": {
   "debut": "2026-12-18 00:00:00",
   "fin": "2026-12-25 00:00:00"
@@ -302,17 +302,18 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 6,
+   "publications": 7,
    "dont_bilingues": 0,
-   "arabe_seul": 6,
+   "arabe_seul": 7,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-18",
     "2026-12-20",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
    "precision": {
-    "date du site (flux RSS)": 6
+    "date du site (flux RSS)": 7
    },
    "douteux": 0
   },
@@ -483,6 +484,16 @@
    "titre": "معالي الوزيرة تستقبل وزير الصناعة المصري",
    "date": "2026-12-21 15:53:11",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/22/مفوض-حقوق-الإنسان-يبرز-في-تصريح-لقناة",
+   "titre": "مفوض حقوق الإنسان يبرز في تصريح لقناة «الإخبارية» السعودية إسهام موريتانيا في أعمال الدورة الثامنة والعشرين للهيئة الدائمة المستقلة لحقوق الإنسان",
+   "date": "2026-12-22 09:10:53",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
