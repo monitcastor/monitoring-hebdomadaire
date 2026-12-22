@@ -1,15 +1,15 @@
 {
  "collecte": "rimnow",
  "version": "1.2.0",
- "debut": "2026-12-22 05:50:24",
- "fin": "2026-12-22 05:50:26",
- "lot": "data/lots/2026-12-22/055024.jsonl",
+ "debut": "2026-12-22 05:52:13",
+ "fin": "2026-12-22 05:52:14",
+ "lot": null,
  "bilan": {
   "ar": {
    "lues": 100,
    "exclues": 0,
    "debordement": false,
-   "nouvelles": 3
+   "nouvelles": 0
   },
   "fr": {
    "lues": 100,
