@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import html
+import http.cookiejar
 import json
 import re
 import socket
@@ -36,7 +37,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"  # 1.5.0 : cookies conservés pendant les redirections (majessc.gov.mr, boucle 301) ; adresses « /index.php/… » ramenées à la forme sans « /index.php » (23/12/2026)
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -86,7 +87,10 @@ def ouvrir(url: str, delai: float, verifier: bool = True):
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,fr;q=0.8"})
-    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
+    # un pot à cookies propre à chaque ouverture : certains sites posent un cookie puis redirigent vers eux-mêmes
+    # (majessc.gov.mr) ; sans lui, la redirection boucle et finit en « HTTP 301 »
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
+                                         urllib.request.HTTPSHandler(context=ctx))
     debut = time.monotonic()
     with opener.open(req, timeout=delai) as r:
         corps = r.read(3_000_000)
@@ -255,13 +259,15 @@ def zones_menu(corps: str) -> list[tuple[int, int]]:
 
 
 def normaliser(url: str) -> str:
-    """Forme unique d'une adresse : https, sans www, sans port, sans barre finale,
+    """Forme unique d'une adresse : https, sans www, sans port, sans « /index.php », sans barre finale,
     sans paramètres de suivi, caractères décodés."""
     p = urllib.parse.urlsplit(url.strip())
     hote = (p.hostname or "").lower()
     if hote.startswith("www."):
         hote = hote[4:]
     chemin = urllib.parse.unquote(p.path or "/")
+    if chemin == "/index.php" or chemin.startswith("/index.php/"):   # même page avec ou sans « /index.php »
+        chemin = chemin[len("/index.php"):] or "/"
     if len(chemin) > 1:
         chemin = chemin.rstrip("/")
     q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if not PARAMS_SUIVI.match(k)]
