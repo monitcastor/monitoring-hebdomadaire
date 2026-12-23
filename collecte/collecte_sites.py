@@ -37,7 +37,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "1.5.0"  # 1.5.0 : cookies conservés pendant les redirections (majessc.gov.mr, boucle 301) ; adresses « /index.php/… » ramenées à la forme sans « /index.php » (23/12/2026)
+VERSION = "1.5.1"  # 1.5.1 : port par défaut (:443, :80) retiré des adresses de redirection (majessc.gov.mr : « Host: …:443 » relançait la redirection) ; 1.5.0 : cookies conservés pendant les redirections (majessc.gov.mr, boucle 301) ; adresses « /index.php/… » ramenées à la forme sans « /index.php » (23/12/2026)
 RACINE = Path(__file__).resolve().parent.parent
 DONNEES = RACINE / "data"
 ETAT = DONNEES / "etat_sites.json"
@@ -81,6 +81,22 @@ def texte(s: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
 
 
+def sans_port_defaut(url: str) -> str:
+    """Retire le port par défaut écrit dans une adresse (https://x:443/ → https://x/, http://x:80/ → http://x/).
+    urllib l'enverrait dans l'en-tête Host (« x:443 »), que certains sites ne reconnaissent pas et redirigent
+    de nouveau, jusqu'à la boucle (majessc.gov.mr : / → http://…/ar/ → https://…:443/ar/ → …)."""
+    p = urllib.parse.urlsplit(url)
+    if (p.scheme == "https" and p.port == 443) or (p.scheme == "http" and p.port == 80):
+        hote = p.hostname if ":" not in (p.hostname or "") else "[" + p.hostname + "]"
+        return urllib.parse.urlunsplit((p.scheme, hote, p.path, p.query, p.fragment))
+    return url
+
+
+class Redirection(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, sans_port_defaut(newurl))
+
+
 def ouvrir(url: str, delai: float, verifier: bool = True):
     ctx = ssl.create_default_context()
     if not verifier:
@@ -90,7 +106,7 @@ def ouvrir(url: str, delai: float, verifier: bool = True):
     # un pot à cookies propre à chaque ouverture : certains sites posent un cookie puis redirigent vers eux-mêmes
     # (majessc.gov.mr) ; sans lui, la redirection boucle et finit en « HTTP 301 »
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
-                                         urllib.request.HTTPSHandler(context=ctx))
+                                         urllib.request.HTTPSHandler(context=ctx), Redirection())
     debut = time.monotonic()
     with opener.open(req, timeout=delai) as r:
         corps = r.read(3_000_000)
