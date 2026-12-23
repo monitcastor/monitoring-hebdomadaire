@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.12.0"  # 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.13.0"  # 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -59,9 +59,12 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
       16/12/2026) compte dans le total de la semaine et dans la ligne du Conseil, jamais dans une fiche ni dans
       une activité commune, même si la ligne porte "activite_commune" ; ces couvertures sont réparties par
       séance du Conseil (voir seances_conseil) ;
-    - le total de la semaine compte chaque article une seule fois, même s'il concerne plusieurs départements."""
+    - le total de la semaine compte chaque article une seule fois, même s'il concerne plusieurs départements ;
+    - les couvertures propres portant "autorite_locale" (activités des walis, hakems, chefs d'arrondissement et
+      maires, rattachées à l'Intérieur depuis le 23/12/2026) sont aussi comptées à part (« autorites_locales »),
+      sous-ensemble des couvertures, jamais ajouté à elles."""
     f = dossier / "Donnees" / "Presse" / "collecte_rimnow.jsonl"
-    res = {n: {"couvertures": 0, "communes": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
+    res = {n: {"couvertures": 0, "communes": 0, "autorites_locales": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
     if not f.exists():
         return {"etat": NAQ, "structures": res, "articles": 0, "articles_communs": 0, "activites": [], "conseil": None}
     registre = {}
@@ -101,6 +104,8 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
         r = res[int(d["dept"])]
         r["couvertures"] += 1
         r["ar" if d.get("langue") == "ar" else "fr"] += 1
+        if d.get("autorite_locale"):  # activités des walis, hakems, chefs d'arrondissement et maires (décision du 23/12/2026)
+            r["autorites_locales"] += 1
     activites, hors_registre = [], []
     for ac, arts in arts_ac.items():
         info = registre.get(ac)

@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.12.0";  // 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.13.0";  // 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -251,6 +251,12 @@ function comparatif() {
       f ? vMil(f.interactions) : NAQ, f ? f.taux_median : NAQ, f ? f.taux_median_precedent : NAQ,
       String(presse(n).couvertures), String(presse(n).communes || 0)];
     lignes.push({ cellules: v.map((x, i) => cellule(x, L[i], { size: 16, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
+    // Sous-ligne de l'Intérieur (décision du 23/12/2026) : activités des autorités locales, comprises dans ses couvertures
+    if (n === 6) {
+      const al = C.presse && C.presse.etat !== NAQ ? String(presse(6).autorites_locales || 0) : NAQ;
+      const s = ["", "منها أنشطة للسلطات المحلية", "", "", "", "", "", "", "", al, ""];
+      lignes.push({ cellules: s.map((x, i) => cellule(x, L[i], { size: 15, color: K.gris, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
+    }
   }
   // Notes sous le tableau : celles du rapport 1, puis la note des activités communes
   const note = (s, o = {}) => para(s, { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: o.before ?? 0, after: o.after ?? 40 });
@@ -259,6 +265,7 @@ function comparatif() {
     note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00)."),
     note("القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
     note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة."),
+    note("يضم سطر «منها أنشطة للسلطات المحلية» تغطيات أنشطة الولاة والحكام ورؤساء المراكز الإدارية والعمد، وهي محتسبة ضمن التغطيات المنفردة لوزارة الداخلية وترقية اللامركزية والتنمية المحلية."),
     note("تضم أسطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بلاغ المجلس وقراراته، كل اجتماع على حدة وبتاريخ انعقاده، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى أي قطاع."),
     note("في غياب أهداف اتصالية محددة، فإن هذا الجدول يقارن دون أن يرتب.", { after: 160 }),
     ...activitesCommunes()];
