@@ -1,15 +1,14 @@
 {
  "collecte": "sites",
  "version": "1.5.1",
- "debut": "2026-12-23 23:54:48",
- "fin": "2026-12-23 23:55:46",
+ "debut": "2026-12-24 00:53:27",
+ "fin": "2026-12-24 00:54:35",
  "bilan": {
-  "accessibles": 21,
+  "accessibles": 22,
   "sites": 30,
-  "nouvelles_publications": 0,
-  "fiches_ouvertes": 0,
+  "nouvelles_publications": 11,
+  "fiches_ouvertes": 6,
   "inaccessibles": [
-   "majessc.gov.mr",
    "justice.gov.mr",
    "defense.gov.mr",
    "affairesislamiques.mr",
