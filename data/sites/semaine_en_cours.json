@@ -1,25 +1,19 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-24 23:55:22",
+ "calcule_le": "2026-12-25 00:54:26",
  "semaine": {
-  "debut": "2026-12-18 00:00:00",
-  "fin": "2026-12-25 00:00:00"
+  "debut": "2026-12-25 00:00:00",
+  "fin": "2027-01-01 00:00:00"
  },
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 12,
-   "dont_bilingues": 12,
+   "publications": 0,
+   "dont_bilingues": 0,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-21"
-   ],
-   "precision": {
-    "date du site (flux RSS)": 12
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "2": {
@@ -84,18 +78,12 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 4,
-   "dont_bilingues": 2,
-   "arabe_seul": 2,
+   "publications": 0,
+   "dont_bilingues": 0,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-22"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 4
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "10": {
@@ -200,16 +188,12 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 1,
+   "publications": 0,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [
-    "2026-12-21"
-   ],
-   "precision": {
-    "première détection (à 1 heure près)": 1
-   },
+   "jours_publication": [],
+   "precision": {},
    "douteux": 0
   },
   "21": {
@@ -304,18 +288,15 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 7,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 7,
+   "arabe_seul": 1,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-18",
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-22"
+    "2026-12-25"
    ],
    "precision": {
-    "date du site (flux RSS)": 7
+    "date du site (flux RSS)": 1
    },
    "douteux": 0
   },
@@ -336,249 +317,19 @@
   "menu ou page permanente": 57,
   "amorce sans date du site": 204,
   "autre domaine": 10,
-  "doublon (même titre, même jour)": 1,
-  "hors semaine": 400
+  "doublon (même titre, même jour)": 0,
+  "hors semaine": 425
  },
  "detail": [
   {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/907",
-   "titre": "ميزانية المواطن 2027",
-   "date": "2026-12-18 00:53:10",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
    "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/18/مفوض-حقوق-الإنسان-يتوجه-إلى-جدة",
-   "titre": "مفوض حقوق الإنسان يتوجه إلى جدة .",
-   "date": "2026-12-18 07:36:29",
+   "url": "https://cdhahrsc.gov.mr/2026/12/25/مفوض-حقوق-الإنسان-يعود-إلى-انواكشوط",
+   "titre": "مفوض حقوق الإنسان يعود إلى انواكشوط .",
+   "date": "2026-12-25 00:32:52",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2472",
-   "titre": "رئيس الجمهورية يستقبل رئيس الاتحاد الدولي لكرة القدم (فيفا)",
-   "date": "2026-12-18 14:37:40",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2477",
-   "titre": "رئيس الجمهورية يشرف على افتتاح الأيام الثقافية لجمعية \"تابيتال بولاكو موريتاني",
-   "date": "2026-12-18 17:03:28",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2476",
-   "titre": "رئيس الجمهورية: التنوع الثقافي رافد لتعزيز الوحدة الوطنية وترسيخ قيم المواطنة",
-   "date": "2026-12-18 18:39:56",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2474",
-   "titre": "رئيس الجمهورية يشرف على افتتاح النسخة الخامسة من الأيام الوطنية للصناعة التقليدية",
-   "date": "2026-12-18 21:25:14",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2475",
-   "titre": "رئيس الجمهورية يستقبل وزير الصناعة التقليدية والصناعة الفندقية والسياحة بجمهورية مالي",
-   "date": "2026-12-18 21:26:01",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2473",
-   "titre": "رئيس الجمهورية يثمن إنجاز موسوعة الصناعة التقليدية ودورها في توثيق الذاكرة الوطنية وصونها",
-   "date": "2026-12-19 00:19:16",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/index.php/ar/node/907",
-   "titre": "ميزانية المواطن 2027",
-   "date": "2026-12-19 13:06:57",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يشارك-في-افتتاح-الدو",
-   "titre": "مفوض حقوق الإنسان يشارك في افتتاح الدورة الثامنة والعشرين للهيئة الدائمة المستقلة لحقوق الإنسان ويوقع مذكرة تفاهم معها.",
-   "date": "2026-12-20 09:46:56",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-الأمين-العام",
-   "titre": "مفوض حقوق الإنسان يبحث مع الأمين العام لمنظمة التعاون الإسلامي سبل تعزيز التعاون في مجالي حقوق الإنسان والعمل الإنساني.",
-   "date": "2026-12-20 11:27:18",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-المدير-التنف",
-   "titre": "مفوض حقوق الإنسان يبحث مع المدير التنفيذي للهيئة الدائمة المستقلة لحقوق الإنسان سبل تفعيل التعاون المشترك.",
-   "date": "2026-12-20 13:56:40",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/20/مفوض-حقوق-الإنسان-يبحث-مع-الأمينة-العا",
-   "titre": "مفوض حقوق الإنسان يبحث مع الأمينة العامة لمنظمة التعاون الرقمي آفاق التعاون وانضمام بلادنا للمنظمة.",
-   "date": "2026-12-20 15:51:26",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2481",
-   "titre": "رئيس الجمهوربة يتوجه إلى العاصمة الغينية كوناكري",
-   "date": "2026-12-21 10:53:04",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/21/مفوض-حقوق-الإنسان-يستعرض-بجدة-التجربة",
-   "titre": "مفوض حقوق الإنسان يستعرض بجدة التجربة الموريتانية في مجال حماية حقوق الإنسان في العصر الرقمي.",
-   "date": "2026-12-21 11:34:26",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2482",
-   "titre": "رئيس الجمهورية يصل إلى العاصمة الغينية كوناكري",
-   "date": "2026-12-21 11:34:48",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2480",
-   "titre": "الوزير الأول يستقبل وزير المعادن المصري",
-   "date": "2026-12-21 13:13:17",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 20,
-   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-وزير-الصناعة-المصري=",
-   "titre": "معالي الوزيرة تستقبل وزير الصناعة المصري",
-   "date": "2026-12-21 15:53:11",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2483",
-   "titre": "رئيس الجمهورية يترأس القمة العشرين لمنظمة استثمار نهر السينغال",
-   "date": "2026-12-21 16:25:24",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2479",
-   "titre": "الوزير الأول يترأس اجتماعا للجنة الوزارية المكلفة بتطوير الشراكة بين القطاعين العام والخاص",
-   "date": "2026-12-21 19:12:25",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 1,
-   "url": "https://primature.gov.mr/ar/node/2484",
-   "titre": "رئيس الجمهورية يعود إلى نواكشوط",
-   "date": "2026-12-21 21:50:04",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": "https://primature.gov.mr/index.php/fr",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 31,
-   "url": "https://cdhahrsc.gov.mr/2026/12/22/مفوض-حقوق-الإنسان-يبرز-في-تصريح-لقناة",
-   "titre": "مفوض حقوق الإنسان يبرز في تصريح لقناة «الإخبارية» السعودية إسهام موريتانيا في أعمال الدورة الثامنة والعشرين للهيئة الدائمة المستقلة لحقوق الإنسان",
-   "date": "2026-12-22 09:10:53",
-   "precision": "date du site (flux RSS)",
-   "langue": "ar",
-   "paire": null,
-   "preuve_paire": null
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/ar/node/908",
-   "titre": "انطلاق أعمال ملتقى حول مراجعة التبويب الميزانوي والمحاسبي للدولة ( الملحق الثاني)",
-   "date": "2026-12-22 10:53:13",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/fr/node/908",
-   "preuve_paire": "déclarée par le site et vérifiée"
-  },
-  {
-   "n": 9,
-   "url": "https://finances.gov.mr/index.php/ar/node/906",
-   "titre": "وزارة المالية تنظم دورة تكوينية الصالح أطر وموظفي الخزينة العامة",
-   "date": "2026-12-22 10:53:13",
-   "precision": "première détection (à 1 heure près)",
-   "langue": "ar",
-   "paire": "https://finances.gov.mr/index.php/fr/node/906",
-   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
