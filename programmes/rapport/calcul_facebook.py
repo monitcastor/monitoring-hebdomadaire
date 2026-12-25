@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"  # 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
 NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
@@ -369,7 +369,8 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
     T = {"abonnes": 0, "pages_avec_abonnes": 0, "abonnes_paires": 0, "abonnes_prec_paires": 0, "pages_avec_donnees": 0,
          "publications": 0, "interactions": 0, "pages_sans_publication": 0, "pages_une_publication": 0,
          "pages_identite": 0, "pages_sans_badge": 0, "pages_nom_lu": 0, "pages_nom_different": 0,
-         "sans_mesure_definitive": 0, "mesures_provisoires_de_repli": 0}
+         "sans_mesure_definitive": 0, "mesures_provisoires_de_repli": 0,
+         "interactions_finales": 0, "pages_avec_finales": 0}
     for n in numeros:
         pubs_S = [p for p in P.pubs if p["page"] == n and dans(p, debut, fin)]
         pubs_S1 = [p for p in P.pubs if p["page"] == n and dans(p, debut - timedelta(days=7), debut)]
@@ -459,6 +460,9 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             T["interactions"] += ii or 0
             T["pages_sans_publication"] += (len(pubs_S) == 0)
             T["pages_une_publication"] += (len(pubs_S) == 1)
+        if dispo_S1 and ip is not None:
+            T["interactions_finales"] += ip
+            T["pages_avec_finales"] += 1
         if e["badge"] is not None:
             T["pages_identite"] += 1
             T["pages_sans_badge"] += (e["badge"] is False)
@@ -556,6 +560,43 @@ def phrase_identite(T: dict, total: int) -> str | None:
     return f"التوثيق والتسمية: {base}، {badge}، {nom}."
 
 
+MOIS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغشت", "سبتمبر", "أكتوبر", "نوفمبر", "دجمبر"]
+
+
+def periode_precedente(semaine: str | None) -> str:
+    """« من 11 إلى 17 دجمبر 2026 » pour la semaine qui précède celle du rapport."""
+    if not semaine:
+        return ""
+    d = datetime.strptime(semaine, "%Y-%m-%d") - timedelta(days=7)
+    f = d + timedelta(days=6)
+    if d.month == f.month:
+        return f"من {d.day:02d} إلى {f.day:02d} {MOIS_AR[f.month - 1]} {f.year}"
+    if d.year == f.year:
+        return f"من {d.day:02d} {MOIS_AR[d.month - 1]} إلى {f.day:02d} {MOIS_AR[f.month - 1]} {f.year}"
+    return f"من {d.day:02d} {MOIS_AR[d.month - 1]} {d.year} إلى {f.day:02d} {MOIS_AR[f.month - 1]} {f.year}"
+
+
+def phrase_finales(T: dict, total: int, semaine: str | None) -> str:
+    """Suite de la puce « التفاعل » : total définitif (mesure prise six jours au moins après la publication) des
+    interactions de la semaine précédente, avec ses limites (publications sans mesure définitive, pages sans donnée)."""
+    if not T.get("pages_avec_finales"):
+        return ""
+    per = periode_precedente(semaine)
+    per = f" ({per})" if per else ""
+    y = T["interactions_finales"]
+    if y:
+        t = f" أما منشورات الأسبوع السابق{per}، فقد سجلت إجماليا نهائيا قدره {quantite(y, 'تفاعل', objet=True)}"
+    else:
+        t = f" أما منشورات الأسبوع السابق{per}، فلم تسجل أي تفاعل في القياس النهائي"
+    k = T.get("sans_mesure_definitive", 0)
+    if k:
+        t += f"، دون احتساب {quantite(k, 'منشور', objet=True)} تعذر قياسه بعد ستة أيام من نشره" if k == 1 else \
+             f"، دون احتساب {quantite(k, 'منشور', objet=True)} تعذر قياسها بعد ستة أيام من نشرها"
+    if T["pages_avec_finales"] < total:
+        t += f"، وتخص هذه القيمة {quantite(T['pages_avec_finales'], 'صفحة', objet=True)} من أصل {total}"
+    return t + "."
+
+
 def phrases_resume(fb: dict) -> dict:
     """Phrases chiffrées Facebook du résumé exécutif."""
     if fb.get("etat") == NAQ:
@@ -603,6 +644,7 @@ def phrases_resume(fb: dict) -> dict:
             p["facebook_interaction"] = (f"التفاعل: وصل الإجمالي المؤقت لتفاعلات منشورات الأسبوع إلى {milliers(T['interactions'])}، "
                                          "على أن يُرصد الإجمالي النهائي بعد ستة أيام من النشر." if T["interactions"]
                                          else "التفاعل: لم تسجل منشورات الأسبوع أي تفاعل عند الإغلاق.")
+        p["facebook_interaction"] = p.get("facebook_interaction", "التفاعل:") + phrase_finales(T, total, fb.get("semaine"))
     ident = phrase_identite(T, total)
     if ident:
         p["facebook_identite"] = ident
