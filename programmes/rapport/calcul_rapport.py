@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.13.0"  # 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.14.0"  # 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -404,6 +404,31 @@ def _ecart_points(actuel, avant) -> str:
     return decimal(abs(d), 1) + ("+" if d > 0 else "-" if d < 0 else "")
 
 
+def _taux(t) -> float | None:
+    """« %0,03 » -> 0.03 ; toute autre valeur (ناقصة, لا منشورات, None) -> None."""
+    if not isinstance(t, str) or not t.startswith("%"):
+        return None
+    try:
+        return float(t[1:].rstrip("+-").replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _ecart_taux(actuel, avant) -> str:
+    """Écart d'un taux médian d'interaction, en points de pourcentage, deux décimales (« 0,02+ »)."""
+    if not isinstance(actuel, float) or not isinstance(avant, float):
+        return GM
+    d = round(actuel - avant, 2)
+    return decimal(abs(d), 2) + ("+" if d > 0 else "-" if d < 0 else "")
+
+
+def _ecart_pct(actuel, avant) -> str:
+    """Évolution relative des abonnés, à la manière de la colonne hebdomadaire (« %1,66+ »)."""
+    if not isinstance(actuel, int) or not isinstance(avant, int) or not avant:
+        return GM
+    return pourcent(100 * (actuel - avant) / avant, 2, signe=True)
+
+
 def _valeurs(c: dict, n: int) -> dict:
     """Valeurs d'une fiche telles que publiées dans un rapport produit par ce programme (calculs.json)."""
     fbs = c.get("facebook") or {}
@@ -421,6 +446,10 @@ def _valeurs(c: dict, n: int) -> dict:
         "communes": ps.get("communes", 0) if ps else None,
         "acces": a.get("accessibilite") if mesure else None,
         "acces_pointe": a.get("accessibilite_pointe") if mesure else None,
+        "abonnes": f.get("abonnes") if f else None,
+        "jours_sans_publication": f.get("jours_sans_publication") if f else None,
+        "interactions_finales": f.get("interactions_precedent") if f else None,
+        "taux_final": _taux(f.get("taux_median_precedent")) if f else None,
     }
 
 
@@ -434,33 +463,56 @@ def _valeurs_reference_0001(ref: dict | None, n: int) -> dict:
 
 
 def variations(r: dict, dossier: Path, numero: int) -> dict:
-    """Pour chaque fiche, écart avec la semaine précédente (« التغير الأسبوعي ») et avec la semaine 1, semaine
-    du 27/11 (« التغير التراكمي منذ 11/27 »), pour les publications Facebook, les publications du site et celles
-    en deux langues, les couvertures (activités propres et communes) et l'accès au site.
-    Base : les valeurs publiées dans le rapport précédent (Donnees/Rapport_NNNN/calculs.json, figé au moment du
-    rapport), et, pour la semaine 1, le rapport 0001 (reference_rapport_0001.json). Une valeur absente de part ou
-    d'autre donne « غ.م ». Les interactions n'ont pas de variation : la valeur de la semaine est provisoire."""
+    """Pour chaque fiche, écart avec la semaine précédente (« التغير الأسبوعي ») et avec la semaine de base
+    (« التغير التراكمي منذ 12/04 »). Base unique (décision du 25/12/2026) : la semaine du 04/12 au 10/12/2026,
+    première semaine de la collecte actuelle (presse lue depuis le 04/12, sites mesurés depuis le 05/12), telle
+    que recalculée avec les programmes en vigueur le 25/12/2026 et figée dans Donnees/reference_base_2026-12-04.json
+    (creer_base.py) ; à défaut, telle que publiée dans les rapports 0002 et 0003 (interactions définitives).
+    Indicateurs : abonnés (évolution en %), publications Facebook, publications du site et celles en deux langues,
+    jours sans publication, interactions définitives et leur médiane (en points), couvertures (activités propres
+    et communes), accès au site (en points). Une valeur absente de part ou d'autre donne « غ.م ». Les interactions
+    provisoires n'ont pas de variation (« لا ينطبق » dans le document)."""
     def charger(k: int) -> dict | None:
+        if k == numero:
+            return r
         f = dossier / "Donnees" / f"Rapport_{k:04d}" / "calculs.json"
         return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
     ref = r.get("reference")
     prec = charger(numero - 1) if numero > 2 else None
+    # Base figée (creer_base.py) : semaine du 04/12 recalculée avec les programmes en vigueur le 25/12/2026.
+    # À défaut, valeurs publiées dans les rapports 0002 (semaine) et 0003 (interactions définitives).
+    fb = dossier / "Donnees" / "reference_base_2026-12-04.json"
+    figee = json.loads(fb.read_text(encoding="utf-8")) if fb.exists() else None
+    base = None if figee else charger(2) if numero >= 2 else None
+    base_fin = None if figee else charger(3) if numero >= 3 else None
     out = {}
     for n in range(1, 33):
         v = _valeurs(r, n)
         p = _valeurs(prec, n) if prec else _valeurs_reference_0001(ref, n) if numero == 2 else {}
-        b = _valeurs_reference_0001(ref, n)
+        if figee:
+            b = bf = figee["structures"].get(str(n), {})
+        else:
+            b = _valeurs(base, n) if base else {}
+            bf = _valeurs(base_fin, n) if base_fin else {}
         e = {}
-        for k in ("publications_fb", "publications_site", "bilingues_site", "couvertures", "communes"):
+        for k in ("publications_fb", "publications_site", "bilingues_site", "jours_sans_publication", "couvertures", "communes"):
             e[k] = {"sem": _ecart(v.get(k), p.get(k)), "cum": _ecart(v.get(k), b.get(k))}
-        e["acces"] = {"sem": (GM if _ecart_points(v["acces"], p.get("acces")) == GM else
-                              _ecart_points(v["acces"], p.get("acces")) + " / " + _ecart_points(v["acces_pointe"], p.get("acces_pointe"))),
-                      "cum": GM}
+        e["abonnes"] = {"sem": _ecart_pct(v.get("abonnes"), p.get("abonnes")), "cum": _ecart_pct(v.get("abonnes"), b.get("abonnes"))}
+        e["interactions_finales"] = {"sem": _ecart(v.get("interactions_finales"), p.get("interactions_finales")),
+                                     "cum": _ecart(v.get("interactions_finales"), bf.get("interactions_finales"))}
+        e["taux_final"] = {"sem": _ecart_taux(v.get("taux_final"), p.get("taux_final")),
+                           "cum": _ecart_taux(v.get("taux_final"), bf.get("taux_final"))}
+
+        def acces(o):
+            x = _ecart_points(v["acces"], o.get("acces"))
+            return GM if x == GM else x + " / " + _ecart_points(v["acces_pointe"], o.get("acces_pointe"))
+        e["acces"] = {"sem": acces(p), "cum": acces(b)}
         out[str(n)] = e
     return {"base_semaine": (f"Rapport_{numero - 1:04d}/calculs.json" if prec else
                              "reference_rapport_0001.json" if numero == 2 else None),
-            "base_cumul": "reference_rapport_0001.json (publications Facebook seulement)",
+            "base_cumul": ("reference_base_2026-12-04.json (" + figee.get("source", "") + ")" if figee else
+                           "Rapport_0002/calculs.json (semaine du 04/12/2026) ; interactions définitives : Rapport_0003/calculs.json"),
             "structures": out}
 
 

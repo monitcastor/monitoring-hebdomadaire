@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.13.0";  // 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.14.0";  // 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -142,7 +142,7 @@ function nombreNom(n, nom) {
 }
 
 // ----------------------------------------------------------------- valeurs
-const NAQ = "ناقصة", GM = "غ.م";
+const NAQ = "ناقصة", GM = "غ.م", NA = "لا ينطبق";
 const mil = (n) => String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 // valeurs Facebook : une valeur absente (null) s'affiche « ناقصة », jamais 0
 const vMil = (x) => (x == null ? NAQ : mil(x));
@@ -290,26 +290,25 @@ function carte(n) {
   const axe = (t, coul, k) => cellule(t, L[0], { fond: coul, color: K.blanc, bold: true, rowSpan: k, size: 17 });
   const vide = () => cellule("", L[0], { fond: K.fond2 });
   const ligne = (premiere, ind, val, sem = GM, cum = GM) => ({ cellules: [premiere, cellule(ind, L[1], { align: AlignmentType.RIGHT }), cellule(val, L[2]), cellule(sem, L[3]), cellule(cum, L[4])] }).cellules.filter(Boolean);
-  const ent = { entete: true, cellules: ["المحور", "المؤشر", "القيمة", "التغير الأسبوعي", "التغير التراكمي منذ 11/27"].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 17 })) };
+  const ent = { entete: true, cellules: ["المحور", "المؤشر", "القيمة", "التغير الأسبوعي", "التغير التراكمي منذ 12/04"].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 17 })) };
   // Variations calculées par calcul_rapport (C.variations) ; « غ.م » quand la valeur manque d'un côté
   const V = ((C.variations || {}).structures || {})[n] || {};
   const sem = (k) => (V[k] && V[k].sem) || GM, cum = (k) => (V[k] && V[k].cum) || GM;
   const accTxt = !a || a.ecartee ? GM : a.tests ? `${pct(a.accessibilite)} / ${a.accessibilite_pointe == null ? GM : pct(a.accessibilite_pointe)}` : NAQ;
   const rows = [
     ent,
-    { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? varSemaine(f) : GM, f ? (f.variation_cumul || GM) : GM) },
+    { cellules: ligne(axe("الجمهور", K.vert), "عدد المتابعين", f ? vMil(f.abonnes) : NAQ, f ? varSemaine(f) : GM, cum("abonnes")) },
     { cellules: ligne(axe("الإنتاج", K.marine), "عدد منشورات الأسبوع على فيسبوك", f ? vTxt(f.publications) : NAQ, sem("publications_fb"), cum("publications_fb")) },
     { cellules: ligne(vide(), "عدد المنشورات الجديدة على الموقع", siteLu(n) ? String(pu.publications) : GM, sem("publications_site"), cum("publications_site")) },
     { cellules: ligne(vide(), "منها منشورات باللغتين", siteLu(n) ? String(pu.dont_bilingues) : GM, sem("bilingues_site"), cum("bilingues_site")) },
-    { cellules: ligne(vide(), "عدد الأيام دون نشر (كل القنوات)", f ? vTxt(f.jours_sans_publication) : NAQ) },
-    { cellules: ligne(axe("التفاعل (الأسبوع الحالي، مؤقت)", K.violet), "إجمالي ردود الفعل", f ? vMil(f.reactions) : NAQ) },
-    { cellules: ligne(vide(), "إجمالي التعليقات", f ? vMil(f.commentaires) : NAQ) },
-    { cellules: ligne(vide(), "إجمالي المشاركات", f ? vMil(f.partages) : NAQ) },
-    { cellules: ligne(vide(), "إجمالي التفاعلات", f ? vMil(f.interactions) : NAQ) },
-    { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median : NAQ) },
-    { cellules: ligne(axe("التفاعل (الأسبوع السابق، نهائي)", K.violet), "إجمالي التفاعلات", f ? vMil(f.interactions_precedent) : NAQ) },
-    { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median_precedent : NAQ) },
-    { cellules: ligne(axe("التجاوب", K.orange), "أسئلة المواطنين في التعليقات والرد عليها", NAQ) },
+    { cellules: ligne(vide(), "عدد الأيام دون نشر (كل القنوات)", f ? vTxt(f.jours_sans_publication) : NAQ, sem("jours_sans_publication"), cum("jours_sans_publication")) },
+    { cellules: ligne(axe("التفاعل (الأسبوع الحالي، مؤقت)", K.violet), "إجمالي ردود الفعل", f ? vMil(f.reactions) : NAQ, NA, NA) },
+    { cellules: ligne(vide(), "إجمالي التعليقات", f ? vMil(f.commentaires) : NAQ, NA, NA) },
+    { cellules: ligne(vide(), "إجمالي المشاركات", f ? vMil(f.partages) : NAQ, NA, NA) },
+    { cellules: ligne(vide(), "إجمالي التفاعلات", f ? vMil(f.interactions) : NAQ, NA, NA) },
+    { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median : NAQ, NA, NA) },
+    { cellules: ligne(axe("التفاعل (الأسبوع السابق، نهائي)", K.violet), "إجمالي التفاعلات", f ? vMil(f.interactions_precedent) : NAQ, sem("interactions_finales"), cum("interactions_finales")) },
+    { cellules: ligne(vide(), "وسيط نسبة التفاعل", f ? f.taux_median_precedent : NAQ, sem("taux_final"), cum("taux_final")) },
     { cellules: ligne(axe("المواقع الإخبارية الموريتانية الخاصة", K.rouge), "تغطيات أنشطة القطاع المنفردة", String(pr.couvertures), sem("couvertures"), cum("couvertures")) },
     { cellules: ligne(vide(), "تغطيات الأنشطة المشتركة (تُعرض منفصلة ولا تُجمع)", String(pr.communes || 0), sem("communes"), cum("communes")) },
     { cellules: ligne(axe("الموقع الإلكتروني للقطاع", K.canard), "نسبة إتاحة الموقع (كل الساعات / أوقات الذروة)", accTxt, sem("acces"), cum("acces")) },
@@ -384,8 +383,9 @@ function annexe() {
     "يتم جمع البيانات من مصادر متاحة للعموم.",
     "«ناقصة»: تعني عدم رصد المعطى لهذا الأسبوع.",
     "«غ.م»: يعني أن المعطى غير متاح أو أن القناة غير موجودة.",
-    "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة الأسبوع الأول (27 نوفمبر إلى 03 دجمبر 2026) حين تتوفر. ويُعبَّر عن تغير نسبة إتاحة الموقع بالنقاط المئوية. ولا يُحسب تغير للتفاعلات المؤقتة.",
+    "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة أسبوع الأساس، من 04 إلى 10 دجمبر 2026، وهو أول أسبوع شمله الرصد بقنواته الثلاث، وقد أعيد احتسابها وفق قواعد الاحتساب الحالية؛ وتُقارن التفاعلات النهائية بالقيم النهائية لذلك الأسبوع. ويُعبَّر عن تغير عدد المتابعين بالنسبة المئوية، وعن تغير نسبة إتاحة الموقع ووسيط نسبة التفاعل بالنقاط المئوية. ويشمل التغير التراكمي للتغطيات أثر تعديلات قواعد الاحتساب المبيَّنة في الأعداد السابقة.",
     "«لا منشورات»: يعني أن البحث لم يرصد أي منشور.",
+    "«لا ينطبق»: لا يُحسب تغير للتفاعلات المؤقتة، إذ لا تكتمل إلا بعد ستة أيام من النشر.",
   ];
   const L = [1600, 6800, 2400];
   const feuille = [["التقرير 11", "قنوات يوتيوب المؤسسية، والملفات المؤسسية القطاعية على موسوعة ويكيبيديا الحرة", 10],
