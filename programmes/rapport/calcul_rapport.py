@@ -327,9 +327,9 @@ def legende(r: dict, n: int) -> str:
         if len(acts) == 1:
             noms = NOMS_STRUCTURES
             avec = (" و".join(noms[str(d)] for d in part) if len(part) <= 2 else f"{quantite(len(part), 'قطاع', objet=True)} أخرى")
-            lien_ac = f"لنشاط القطاع المشترك مع {avec}"
+            lien_ac = f"لنشاط مشترك للقطاع مع {avec}"
         else:
-            lien_ac = "لأنشطة القطاع المشتركة مع قطاعات أخرى"
+            lien_ac = "لأنشطة مشتركة للقطاع مع قطاعات أخرى"
     if not presse_ok:
         pr = ""
     elif c and k:
