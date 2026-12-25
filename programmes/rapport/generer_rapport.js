@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.16.0";  // 1.16.0 : note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.16.0";  // 1.16.0 : seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -328,6 +328,7 @@ function carte(n) {
 
 // ----------------------------------------------------------------- IV. accessibilité
 function accessibiliteSites() {
+  const SEUIL = C.sites.seuil_acces == null ? 100 : C.sites.seuil_acces;
   const L = [450, 2500, 1700, 900, 900, 1000, 1000, 1100, 1250];
   const ent = ["م", "القطاع", "الموقع", "عدد الاختبارات", "الإتاحة الإجمالية", "الإتاحة في أوقات الذروة", "متوسط زمن الاستجابة", "أفق شهادة الأمان", "ملاحظات"];
   const lignes = [{ entete: true, cellules: ent.map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 15 })) }];
@@ -340,7 +341,7 @@ function accessibiliteSites() {
     else {
       const ex = a.certificat_expire ? a.certificat_expire.split("-").reverse().join("-")
         : a.https === "absent" ? "لا HTTPS" : a.https === "invalide" ? "شهادة غير صالحة" : "-";
-      const obs = a.redirection ? `يحيل إلى ${a.redirection.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}` : a.maintenance ? "صيانة" : a.accessibilite < 100 ? "أعطال" : "-";
+      const obs = a.redirection ? `يحيل إلى ${a.redirection.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}` : a.maintenance ? "صيانة" : a.accessibilite < SEUIL ? "أعطال" : a.accessibilite < 100 ? "انقطاع عابر" : "-";
       v = [String(n), NOMS[n], a.domaine, String(a.tests), pct(a.accessibilite), a.accessibilite_pointe == null ? "-" : pct(a.accessibilite_pointe),
         a.temps_moyen_s == null ? "-" : `${String(a.temps_moyen_s).replace(".", ",")} ث`, ex, obs];
     }
@@ -352,8 +353,9 @@ function accessibiliteSites() {
   const retard = debutMesure && (debutMesure - dt(debut)) > 2 * 3600 * 1000;
   return [
     bandeau("رابعا: إتاحة المواقع الإلكترونية للقطاعات"),
-    para("يتم اختبار إتاحة المواقع الإلكترونية المؤسسية للقطاعات، مرة للساعة طوال أيام الأسبوع، ويتعزز رصد القياس عند الساعة العاشرة صباحا والساعة الثامنة مساء، بوصفهما وقتي ذروة.", { align: AlignmentType.JUSTIFIED }),
-    para("الموقع «متاح» إذا عرض صفحته الرئيسية في أقل من 25 ثانية. وفي هذا السياق، يعتبر خضوع الموقع للصيانة عدم إتاحة.", { align: AlignmentType.JUSTIFIED }),
+    para("تُختبر إتاحة المواقع الإلكترونية المؤسسية للقطاعات كل ساعة طوال أيام الأسبوع، وتُحسب لها نسبة إتاحة إجمالية، ونسبة خاصة بوقتي الذروة: الساعة العاشرة صباحا والساعة الثامنة مساء.", { align: AlignmentType.JUSTIFIED }),
+    para("يُعد الموقع متاحا إذا عرض صفحته الرئيسية في أقل من 25 ثانية، وغير متاح ما دام خاضعا للصيانة.", { align: AlignmentType.JUSTIFIED }),
+    ...(SEUIL < 100 ? [para(`لا يُحتسب الموقع ضمن المواقع التي تواجه مشاكل في الوصول إلا إذا قلت نسبة إتاحته الإجمالية عن ${pct(SEUIL)}، أي إذا تعذر الوصول إليه أربع ساعات أو أكثر خلال أسبوع قياس كامل؛ أما الانقطاعات الأقصر فتظهر في نسبة الإتاحة، ويشير إليها الجدول بعبارة «انقطاع عابر».`, { align: AlignmentType.JUSTIFIED })] : []),
     para("تعد الملاحظات التالية معلومات عامة يمكن لأي زائر التحقق منها، ولا تتضمن أي اختبار أمني.", { align: AlignmentType.JUSTIFIED }),
     para(retard
       ? `بدأ رصد إتاحة المواقع الإلكترونية يوم ${dateLongue(pm.slice(0, 10))} عند الساعة ${pm.slice(11, 16)}؛ لذا تغطي نسب الإتاحة في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة، ولا تشمل منشورات الفترة السابقة إلا ما حدد الموقع تاريخ نشره.`

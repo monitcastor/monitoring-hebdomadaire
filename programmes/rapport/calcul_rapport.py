@@ -34,9 +34,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.15.0"  # 1.15.0 : doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.15.0"  # 1.15.0 : seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
+SEUIL_ACCES = 98.0   # décision du 25/12/2026 : un site n'a un « problème d'accès » que sous 98 % (sur 168 heures : 4 heures d'échec ou plus)
 NAQ = "ناقصة"
 NOMS_STRUCTURES = json.loads((Path(__file__).parent / "structures.json").read_text(encoding="utf-8"))["structures"]
 
@@ -261,7 +262,7 @@ def phrases_resume(r: dict) -> dict:
     """Phrases chiffrées du résumé, écrites par le programme (l'agent n'écrit aucun chiffre)."""
     p = dict(calcul_facebook.phrases_resume(r["facebook"]))
     acc = r["sites"]["accessibilite"]
-    pb = [n for n, a in acc.items() if a.get("tests") and a["accessibilite"] < 100]
+    pb = [n for n, a in acc.items() if a.get("tests") and a["accessibilite"] < SEUIL_ACCES]
     pub = r["sites"]["publications"]["structures"]
     tot = sum(v["publications"] for v in pub.values())
     bil = sum(v["dont_bilingues"] for v in pub.values())
@@ -369,23 +370,40 @@ def legende(r: dict, n: int) -> str:
                                 else "تعذر الوصول إلى الموقع الإلكتروني للقطاع") + " طوال فترة القياس.")
     elif a.get("tests"):                            # site joignable : ses publications, puis la presse
         k, b = pu["publications"], pu["dont_bilingues"]
-        if not k:
-            s = lien("لم يُرصد على الموقع الإلكتروني للقطاع أي منشور جديد" if (n // 2) % 2 == 0
-                     else "لم يضف الموقع الإلكتروني للقطاع أي منشور جديد")
+        if not k:                                   # tournure choisie par le rang de la fiche parmi celles sans publication
+            rang = sum(1 for m in range(1, n) if (r["sites"]["accessibilite"].get(m) or {}).get("tests")
+                       and r["sites"]["accessibilite"][m]["accessibilite"] > 0
+                       and not (r["sites"]["publications"]["structures"].get(str(m)) or {}).get("publications"))
+            v = rang % 5
+            if not pr:
+                phrases.append("لم يُرصد على الموقع الإلكتروني للقطاع أي منشور جديد.")
+            elif v == 0:
+                phrases.append(f"لم يُرصد على الموقع الإلكتروني للقطاع أي منشور جديد، فيما {pr}.")
+            elif v == 1:
+                phrases.append(f"{pr}، " + ("كما" if pr.startswith("لم ") else "في حين") + " لم يشهد الموقع الإلكتروني للقطاع أي منشور جديد.")
+            elif v == 2:
+                phrases.append(f"أما الموقع الإلكتروني للقطاع، فلم يُضف إليه أي منشور جديد، بينما {pr}.")
+            elif v == 3:
+                phrases.append(f"ظل الموقع الإلكتروني للقطاع دون منشورات جديدة طوال الأسبوع، و{pr}.")
+            else:
+                phrases.append(f"على صعيد الموقع الإلكتروني للقطاع، لم يُسجل أي منشور جديد. {pr}.")
+            s = None
         elif n % 3 == 0 and phrases:
             s = f"وعلى الموقع الإلكتروني للقطاع، نُشر {quantite(k, 'منشور')} {periode}"
         else:
             s = lien(f"نشر الموقع الإلكتروني للقطاع {quantite(k, 'منشور', objet=True)} {periode}")
-        if k and b:
-            s += f"، منها {quantite(b, 'منشور')} باللغتين"
-        phrases.append(s + (f"، فيما {pr}." if pr else "."))
+        if s is not None:
+            if k and b:
+                s += f"، منها {quantite(b, 'منشور')} باللغتين"
+            phrases.append(s + (f"، فيما {pr}." if pr else "."))
     elif pr:                                        # site sans mesure cette semaine
         phrases.append(lien(pr) + ".")
     if e and e.get("publications_precedent") and e.get("interactions_precedent") is not None:
         manque = e["publications_precedent"] - (e.get("publications_precedent_mesurees") or 0)
         if manque > 0:                              # décision du 25/12/2026 : la valeur nominale le signale
             phrases.append(f"ولا تشمل القيمة النهائية لتفاعلات الأسبوع السابق {quantite(manque, 'منشور', objet=True)} "
-                           + ("تعذر قياسه بعد ستة أيام من نشره." if manque == 1 else "تعذر قياسها بعد ستة أيام من نشرها."))
+                           + ("تعذر قياسه بعد ستة أيام من نشره." if manque == 1 else "تعذر قياسهما بعد ستة أيام من نشرهما." if manque == 2
+                              else "تعذر قياسها بعد ستة أيام من نشرها."))
     return " ".join(phrases)
 
 
@@ -571,7 +589,7 @@ def main() -> int:
         "presse": presse(dossier, debut, fin),
         "sites": {"accessibilite": accessibilite(mesures, domaines), "publications": publications_sites(depot, debut, dossier, a.figer),
                   "heures_mesurees": len({m["vu_a"][:13] for m in mesures} - heures_incident(mesures)),
-                  "heures_ecartees": sorted(heures_incident(mesures)),
+                  "heures_ecartees": sorted(heures_incident(mesures)), "seuil_acces": SEUIL_ACCES,
                   "premiere_mesure": min((m["vu_a"] for m in mesures), default=None)},
         "reference": json.loads(ref_f.read_text(encoding="utf-8")) if ref_f.exists() else None,
     }
