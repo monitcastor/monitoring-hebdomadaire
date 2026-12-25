@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.3.0"  # 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
+VERSION = "1.3.1"  # 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
 NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"

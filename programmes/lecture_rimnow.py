@@ -37,7 +37,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.2.0"  # 1.2.0 : dépêche datée sans heure (00:00:00, ex. Madar en français) datée à son heure de collecte
+VERSION = "1.3.0"  # 1.3.0 : doublons reconnus à la ponctuation près ; 1.2.0 : 1.2.0 : dépêche datée sans heure (00:00:00, ex. Madar en français) datée à son heure de collecte
 FMT = "%Y-%m-%d %H:%M:%S"
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 TROU_MAX = timedelta(minutes=70)        # au-delà, un passage de collecte manque
@@ -80,8 +80,10 @@ def debut_semaine(d: datetime) -> datetime:
 
 
 def norm(t: str) -> str:
-    t = re.sub(r"[ـً-ْ«»\"'“”‘’]", "", t or "")
-    return " ".join(t.lower().split())
+    """1.3.0 : ponctuation, signes et espaces retirés (deux titres d'un même journal qui ne diffèrent que par la
+    ponctuation sont un doublon, décision du 25/12/2026)."""
+    t = re.sub(r"[ـً-ْ]", "", t or "")
+    return "".join(ch for ch in t.lower() if ch.isalnum())
 
 
 def main() -> int:

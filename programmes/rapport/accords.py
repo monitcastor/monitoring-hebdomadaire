@@ -40,7 +40,7 @@ def pourcent(x: float, chiffres: int = 2, signe: bool = False) -> str:
     droite : en arabe, le signe se place devant le nombre (à sa droite) et « % » après (à sa gauche). Le
     générateur Word (generer_rapport.js) assure cet affichage quel que soit le lecteur."""
     s = "%" + decimal(abs(x), chiffres)
-    if signe:
+    if signe and decimal(abs(x), chiffres) != decimal(0, chiffres):   # un zéro arrondi ne porte pas de signe (25/12/2026)
         s += "+" if x > 0 else ("-" if x < 0 else "")
     return s
 

@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.14.0"  # 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.15.0"  # 1.15.0 : doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SANS_SITE = {6, 22}
@@ -85,11 +85,11 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
             continue
         if not (debut <= utc(d["date_publication"]) < fin):
             continue
-        cle = (d["dept"], d["titre"].strip(), d["source"].strip())
+        cle = (d["dept"], titre_cle(d["titre"]), d["source"].strip())
         if cle in vus:            # sécurité : une reprise = un journal, jamais deux fois
             continue
         vus.add(cle)
-        art = (d["titre"].strip(), d["source"].strip())
+        art = (titre_cle(d["titre"]), d["source"].strip())
         articles.add(art)
         if int(d["dept"]) == 0:   # Conseil des ministres : total de la semaine seulement
             j = d["date_publication"][:10]
@@ -382,6 +382,12 @@ def legende(r: dict, n: int) -> str:
     elif pr:                                        # site sans mesure cette semaine
         phrases.append(lien(pr) + ".")
     return " ".join(phrases)
+
+
+def titre_cle(t: str) -> str:
+    """Titre ramené à ses lettres et chiffres (ponctuation, signes et espaces retirés) : deux titres d'un même
+    journal qui ne diffèrent que par la ponctuation sont un seul article (décision du 25/12/2026)."""
+    return "".join(ch for ch in (t or "").lower() if ch.isalnum())
 
 
 # ---------------------------------------------------------------- variations des fiches
