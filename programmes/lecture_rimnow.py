@@ -37,7 +37,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.2.0"  # 1.2.0 : dépêche datée sans heure (00:00:00, ex. Madar en français) datée à son heure de collecte
+VERSION = "1.3.0"  # 1.3.0 : doublons reconnus à la ponctuation près ; autorités locales élargies (maires, hakems, chefs d'arrondissement, conseils régionaux, wilaya, moughataa, arrondissement, commune) ; apostrophe ’ = ' ; 1.2.0 : 1.2.0 : dépêche datée sans heure (00:00:00, ex. Madar en français) datée à son heure de collecte
 FMT = "%Y-%m-%d %H:%M:%S"
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 TROU_MAX = timedelta(minutes=70)        # au-delà, un passage de collecte manque
@@ -47,10 +47,25 @@ SOURCES_EXCLUES = {"329", "417", "602", "603"}   # AMI, AMI sport, TVM, Radio Ma
 REGLES = [
     ("porte-parole", re.compile(r"الناطق باسم الحكومة|الناطق الرسمي باسم الحكومة|ببانا|ببانه|Babana|[Pp]orte-parole du gouvernement")),
     ("conseil des ministres", re.compile(r"مجلس الوزراء|[Cc]onseil des [Mm]inistres|الحكومة (?:تصادق|تقر|تصدق)")),
-    ("wali", re.compile(r"(?<![\u0600-\u06FF])(?:ال)?والي(?![\u0600-\u06FF])|\b[Ww]ali\b")),
+    # Autorités locales (décisions des 23 et 25/12/2026) : wali, hakem, chef d'arrondissement, maire, président ou
+    # membre du conseil régional, et les structures elles-mêmes en tant qu'administrations (wilaya, moughataa,
+    # arrondissement, commune, conseil régional). Le titre est présenté à la lecture, qui décide du rattachement.
+    ("autorités locales", re.compile(
+        r"(?<![\u0600-\u06FF])(?:ال|لل|بال|وال)?(?:والي|والى|ولاة|حاكم|حكام|عمدة|عمدتي|عمداء)(?![\u0600-\u06FF])"
+        r"|(?<![\u0600-\u06FF])(?:ال|لل|بال|وال)(?:ولاية|مقاطعة)(?![\u0600-\u06FF])"
+        r"|(?<![\u0600-\u06FF])(?:ال|لل|بال|وال)?بلدي(?:ة|ات)(?![\u0600-\u06FF])"
+        r"|المركز الإداري|المراكز الإدارية|رئيس المركز|(?:ال)?مجلس (?:ال)?جهوي|المجالس الجهوية|(?:رئيس|رئيسة) (?:ال)?جهة"
+        r"|\b[Ww]alis?\b|\b[Hh]akems?\b|\b[Mm]aires?\b|\b[Mm]airie\b|\b[Cc]ommunes?\b|\b[Mm]oughataa\b"
+        r"|\b[Ww]ilaya\b|\b[Aa]rrondissement\b|[Cc]onseils? r[ée]giona|[Pp]r[ée]sident(?:e)? (?:du conseil r[ée]gional|de la r[ée]gion)")),
     ("gouvernement", re.compile(r"حكوم|[Gg]ouvernement")),
 ]
 RE_GOUV = REGLES[-1][1]
+PARTI = re.compile(r"(?:الحزب|حزب[^،.:]{0,30}|النظام|الأغلبية|السلطة|الطبقة)\s*الحاكمة?|الحاكمة")
+
+
+def apostrophe(t: str) -> str:
+    """Apostrophes et guillemets simples typographiques ramenés à « ' » (« ministre de l’Intérieur »)."""
+    return re.sub(r"[’‘ʼ`´]", "'", t or "")
 
 
 def utc(txt: str) -> datetime:
@@ -80,8 +95,10 @@ def debut_semaine(d: datetime) -> datetime:
 
 
 def norm(t: str) -> str:
-    t = re.sub(r"[ـً-ْ«»\"'“”‘’]", "", t or "")
-    return " ".join(t.lower().split())
+    """1.3.0 : ponctuation, signes et espaces retirés (deux titres d'un même journal qui ne diffèrent que par la
+    ponctuation sont un doublon, décision du 25/12/2026)."""
+    t = re.sub(r"[ـً-ْ]", "", t or "")
+    return "".join(ch for ch in t.lower() if ch.isalnum())
 
 
 def main() -> int:
@@ -98,7 +115,7 @@ def main() -> int:
     depart = curseur or debut_semaine(maintenant)
 
     ref = json.loads(Path(a.referentiel).read_text(encoding="utf-8"))
-    mots = [(d["n"], m) for d in ref["departements"] for m in d["mots"]]
+    mots = [(d["n"], apostrophe(m)) for d in ref["departements"] for m in d["mots"]]
     # Verrou (décision du 05/12/2026) : une expression exclue retire la structure des candidats
     exclusions = {int(k): v for k, v in ref.get("exclusions", {}).items()}
 
@@ -153,9 +170,11 @@ def main() -> int:
     # 3. Candidats par mots du référentiel ; titres « gouvernement » sans ministère nommé
     candidats, gouv = [], []
     for d in retenus:
-        t = d["titre"]
+        t = apostrophe(d["titre"])
         nums = sorted({n for n, m in mots if m in t and not any(x in t for x in exclusions.get(n, []))})
         regles = [nom for nom, rx in REGLES if rx.search(t)]
+        if "autorités locales" in regles and PARTI.search(t) and not REGLES[2][1].search(PARTI.sub(" ", t)):
+            regles.remove("autorités locales")     # « الحزب الحاكم » : le parti au pouvoir, pas un hakem
         if nums or (regles and regles != ["gouvernement"]):
             candidats.append((nums, regles, d))
         elif RE_GOUV.search(t):
