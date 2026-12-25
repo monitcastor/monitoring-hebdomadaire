@@ -1,13 +1,13 @@
 {
  "collecte": "sites",
  "version": "1.5.1",
- "debut": "2026-12-25 14:06:22",
- "fin": "2026-12-25 14:07:29",
+ "debut": "2026-12-25 14:53:13",
+ "fin": "2026-12-25 14:54:35",
  "bilan": {
   "accessibles": 22,
   "sites": 30,
-  "nouvelles_publications": 1,
-  "fiches_ouvertes": 1,
+  "nouvelles_publications": 0,
+  "fiches_ouvertes": 0,
   "inaccessibles": [
    "justice.gov.mr",
    "defense.gov.mr",
