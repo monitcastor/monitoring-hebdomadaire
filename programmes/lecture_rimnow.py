@@ -13,6 +13,7 @@ Usage :
 
 Le curseur porte sur l'heure de COLLECTE (vu_a), pas sur l'heure de
 publication : une dépêche collectée en retard n'est donc jamais perdue.
+Une dépêche datée sans heure (00:00:00) est datée à son heure de collecte (1.2.0).
 Curseur vide = premier passage : lecture depuis le début de la semaine
 en cours (vendredi 00h00 UTC).
 
@@ -36,7 +37,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"  # 1.2.0 : dépêche datée sans heure (00:00:00, ex. Madar en français) datée à son heure de collecte
 FMT = "%Y-%m-%d %H:%M:%S"
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 TROU_MAX = timedelta(minutes=70)        # au-delà, un passage de collecte manque
@@ -121,6 +122,15 @@ def main() -> int:
             if vu <= depart:
                 continue
             max_vu = max(max_vu, vu)
+            # 1.2.0 (décision du 25/12/2026) : une dépêche que Rimnow date sans heure (00:00:00) porte souvent la
+            # date de rédaction inscrite dans son adresse (ex. Madar en français, « …-editor-20261216 ») et non
+            # sa date de mise en ligne : elle est datée à son heure de collecte, au plus tard 30 minutes après sa
+            # parution, pour ne pas être écartée comme « trop ancienne » au changement de semaine.
+            if d["publie_a"].endswith(" 00:00:00") and vu > utc(d["publie_a"]):
+                d["publie_rimnow"] = d["publie_a"]
+                d["publie_a"] = d["vu_a"]
+                lundi = debut_semaine(vu)
+                d["frontiere"] = (vu - lundi < timedelta(hours=1)) or (lundi + timedelta(days=7) - vu < timedelta(hours=1))
             items.append(d)
 
     # 2. Filtrage : médias publics, doublons, déjà enregistrés, trop anciens
@@ -196,7 +206,8 @@ def main() -> int:
             champs.append("FRONTIERE")
         print(" | ".join(champs))
     print(f"BILAN: {len(items)} collectées, {n_exc} médias publics écartés, {n_dbl} doublons ou déjà enregistrées, "
-          f"{n_anc} trop anciennes, {len(candidats)} candidates, {len(gouv)} « gouvernement » sans ministère nommé")
+          f"{n_anc} trop anciennes, {len(candidats)} candidates, {len(gouv)} « gouvernement » sans ministère nommé, "
+          f"{sum(1 for d in items if d.get('publie_rimnow'))} datées à l'heure de collecte (date sans heure)")
     print(f"CURSEUR_SUIVANT: {iso(max_vu)}")
     return 0
 
