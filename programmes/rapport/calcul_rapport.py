@@ -34,11 +34,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.15.0"  # 1.15.0 : doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.15.0"  # 1.15.0 : doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
-SANS_SITE = {6, 22}
-HORS_GOV = {7, 30}
 NAQ = "ناقصة"
 NOMS_STRUCTURES = json.loads((Path(__file__).parent / "structures.json").read_text(encoding="utf-8"))["structures"]
 
@@ -272,8 +270,10 @@ def phrases_resume(r: dict) -> dict:
     else:
         s = (f"المواقع الإلكترونية: نشرت مواقع القطاعات {quantite(tot, 'منشور', objet=True)} خلال الأسبوع"
              + (f"، منها {quantite(bil, 'منشور')} باللغتين." if bil else "، ليس بينها أي منشور باللغتين."))
-    s += (f" ولا يملك {quantite(len(SANS_SITE), 'قطاع')} موقعا إلكترونيا مؤسسيا، "
-          f"ويقع {quantite(len(HORS_GOV), 'موقع')} خارج النطاق الحكومي gov.mr")
+    sans_site = [n for n in range(1, 33) if str(n) not in acc and n not in acc]      # déduits de la liste des sites
+    hors_gov = [n for n, a in acc.items() if not str(a.get("domaine", "")).endswith("gov.mr")]
+    s += (f" ولا يملك {quantite(len(sans_site), 'قطاع')} موقعا إلكترونيا مؤسسيا، "
+          f"ويقع {quantite(len(hors_gov), 'موقع')} خارج النطاق الحكومي gov.mr")
     s += (f"، فيما رُصدت مشاكل تتعلق بالوصول إلى {quantite(len(pb), 'موقع', objet=True)}." if pb else ".")
     p["sites"] = s
     p["publications_sites"] = ""          # fondu dans la phrase « المواقع الإلكترونية » ci-dessus
@@ -381,6 +381,11 @@ def legende(r: dict, n: int) -> str:
         phrases.append(s + (f"، فيما {pr}." if pr else "."))
     elif pr:                                        # site sans mesure cette semaine
         phrases.append(lien(pr) + ".")
+    if e and e.get("publications_precedent") and e.get("interactions_precedent") is not None:
+        manque = e["publications_precedent"] - (e.get("publications_precedent_mesurees") or 0)
+        if manque > 0:                              # décision du 25/12/2026 : la valeur nominale le signale
+            phrases.append(f"ولا تشمل القيمة النهائية لتفاعلات الأسبوع السابق {quantite(manque, 'منشور', objet=True)} "
+                           + ("تعذر قياسه بعد ستة أيام من نشره." if manque == 1 else "تعذر قياسها بعد ستة أيام من نشرها."))
     return " ".join(phrases)
 
 

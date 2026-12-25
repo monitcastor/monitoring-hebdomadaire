@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.15.0";  // 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.16.0";  // 1.16.0 : note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -265,7 +265,7 @@ function comparatif() {
     note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00)."),
     note("القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
     note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة."),
-    note("يضم سطر «منها أنشطة للسلطات المحلية» تغطيات أنشطة الولاة والحكام ورؤساء المراكز الإدارية والعمد، وهي محتسبة ضمن التغطيات المنفردة لوزارة الداخلية وترقية اللامركزية والتنمية المحلية."),
+    note("يضم سطر «منها أنشطة للسلطات المحلية» تغطيات أنشطة السلطات المحلية، أي الولايات والمقاطعات والمراكز الإدارية والبلديات والمجالس الجهوية، ومن يتولاها من ولاة وحكام ورؤساء مراكز إدارية وعمد ورؤساء مجالس جهوية وأعضائها، وهي محتسبة ضمن التغطيات المنفردة لوزارة الداخلية وترقية اللامركزية والتنمية المحلية."),
     note("تضم أسطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بلاغ المجلس وقراراته، كل اجتماع على حدة وبتاريخ انعقاده، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى أي قطاع."),
     note("في غياب أهداف اتصالية محددة، فإن هذا الجدول يقارن دون أن يرتب.", { after: 160 }),
     ...activitesCommunes()];

@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"  # 1.4.0 : contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -60,6 +60,33 @@ def main() -> int:
     ctl("aucun mot d'appréciation dans les textes rédigés", not mots, "، ".join(mots))
     ctl("aucune mention de Rimnow ou d'automatisation dans le document",
         not re.search(r"[Rr]imnow|موريتانيا الآن|الذكاء الاصطناعي|ذكاء اصطناعي|(?<![\u0600-\u06FF])(?:آلي|آليا|الآلي)(?![\u0600-\u06FF])", texte + redige))
+
+    # 1.4.0 (décision du 25/12/2026) : contrôles des chiffres
+    def sans_marques(x: str) -> str:
+        return re.sub(r"\s+", " ", x.replace("\u200f", "")).strip()
+    def ordre_signe(x: str) -> str:              # « %0,46+ » (notation des programmes) -> « +%0,46 » (document)
+        return re.sub(r"(%\d[\d.,]*|(?<![\d.,%])\d[\d.,]*)([+\-])(?!\d)", r"\2\1", x)
+    doc = sans_marques(" ".join(paragraphes))
+    fb = C.get("facebook") or {}
+    if fb.get("etat") != "ناقصة" and fb.get("structures"):
+        S, Tt = fb["structures"].values(), fb.get("totaux", {})
+        somme = lambda k: sum(v.get(k) or 0 for v in S)
+        ctl("Facebook : totaux = somme des pages (publications, interactions, abonnés)",
+            somme("publications") == Tt.get("publications") and somme("interactions") == Tt.get("interactions")
+            and somme("abonnes") == Tt.get("abonnes"))
+        if "interactions_finales" in Tt:
+            ctl("Facebook : total définitif = somme des pages", somme("interactions_precedent") == Tt["interactions_finales"])
+    pr = C.get("presse") or {}
+    if pr.get("etat") == "ok":
+        ctl("presse : activités communes = somme du registre",
+            sum(a["couvertures"] for a in pr.get("activites", [])) == pr.get("articles_communs"))
+        cs = pr.get("conseil") or {}
+        ctl("presse : Conseil des ministres = somme des séances",
+            sum(x["couvertures"] for x in cs.get("seances", [])) == cs.get("couvertures", 0))
+    absentes = [k for k, ph in (C.get("phrases") or {}).items() if ph and sans_marques(ordre_signe(ph)) not in doc]
+    ctl("phrases chiffrées du résumé présentes telles quelles", not absentes, ", ".join(absentes))
+    absentes = [n for n, ph in (C.get("legendes") or {}).items() if ph and sans_marques(ordre_signe(ph)) not in doc]
+    ctl("paragraphes chiffrés des fiches présents tels quels", not absentes, "fiches " + ", ".join(absentes))
 
     # Avis (sans effet sur le résultat) : même moule de phrase repris dans beaucoup de fiches. Les chiffres
     # sont neutralisés pour comparer les moules ; la phrase imposée « لم تُرصد معطيات كافية » est exclue.
