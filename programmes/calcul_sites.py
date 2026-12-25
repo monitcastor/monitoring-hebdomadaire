@@ -34,7 +34,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.5.0"  # 1.5.0 : adresses « /index.php » = même publication ; dates de page communes à tout un site écartées ; version « traduite » qui renvoie à l'accueil écartée
+VERSION = "1.6.0"  # 1.6.0 : seules les adresses détectées avant le vendredi de clôture à 07:00 UTC sont retenues (option --jusqua), pour qu’un recalcul redonne les mêmes chiffres (décision du 25/12/2026) ; 1.5.0 : adresses « /index.php » = même publication ; dates de page communes à tout un site écartées ; version « traduite » qui renvoie à l'accueil écartée
 FMT = "%Y-%m-%d %H:%M:%S"
 RE_ARABE = re.compile(r"[؀-ۿ]")
 RE_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
@@ -117,6 +117,8 @@ def main() -> int:
     ap.add_argument("--registre", default="", help="chemin du registre des publications comptées (sur le Mac, dans le dossier du projet)")
     ap.add_argument("--enregistrer", action="store_true",
                     help="au moment du rapport : inscrire les publications comptées au registre (data/sites/registre.json)")
+    ap.add_argument("--jusqua", default="", help="ne retenir que les adresses détectées avant ce moment (AAAA-MM-JJTHH:MM:SSZ) ; "
+                    "par défaut, le vendredi de clôture à 07:00 UTC, heure de la compilation : un recalcul ultérieur redonne les mêmes chiffres")
     a = ap.parse_args()
     depot = Path(a.depot)
     sites = json.loads((depot / "collecte" / "sites.json").read_text(encoding="utf-8"))["sites"]
@@ -127,6 +129,9 @@ def main() -> int:
     fin = debut + timedelta(days=7)
 
     pubs, fiches = charger(depot)
+    limite = utc(a.jusqua) if a.jusqua else fin + timedelta(hours=7)   # décision du 25/12/2026 : chiffres reproductibles
+    tardives = {k for k, d in pubs.items() if utc(d["vu_a"]) >= limite}
+    pubs = {k: d for k, d in pubs.items() if k not in tardives}
     chemin_registre = Path(a.registre) if a.registre else depot / "data" / "sites" / "registre.json"
     registre = json.loads(chemin_registre.read_text(encoding="utf-8")) if chemin_registre.exists() else {}
     cle_semaine = debut.strftime("%Y-%m-%d")
