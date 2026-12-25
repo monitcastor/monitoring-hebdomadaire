@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 25/12/2026 au 31/12/2026
 
-*Calcul du 25/12/2026 à 22:55 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 25/12/2026 à 23:51 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
