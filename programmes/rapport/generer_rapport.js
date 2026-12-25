@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.14.0";  // 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.15.0";  // 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -234,7 +234,7 @@ function comparatif() {
   // Conseil des ministres (département 0) : une ligne par séance, avec sa date, avant la ligne 1, sans numéro ni fiche ;
   // ses couvertures entrent dans le total du résumé
   const cm = C.presse && C.presse.conseil;
-  const lig0 = (titre, val) => lignes.push({ cellules: ["", titre, GM, GM, GM, GM, GM, GM, GM, val, GM].map((x, i) =>
+  const lig0 = (titre, val) => lignes.push({ cellules: ["", titre, NA, NA, NA, NA, NA, NA, NA, val, NA].map((x, i) =>
     cellule(x, L[i], { size: 16, fond: K.fond2, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
   const NOM_CM = "الاجتماع الأسبوعي لمجلس الوزراء";
   if (!cm) lig0(NOM_CM, NAQ);
@@ -385,7 +385,7 @@ function annexe() {
     "«غ.م»: يعني أن المعطى غير متاح أو أن القناة غير موجودة.",
     "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة أسبوع الأساس، من 04 إلى 10 دجمبر 2026، وهو أول أسبوع شمله الرصد بقنواته الثلاث، وقد أعيد احتسابها وفق قواعد الاحتساب الحالية؛ وتُقارن التفاعلات النهائية بالقيم النهائية لذلك الأسبوع. ويُعبَّر عن تغير عدد المتابعين بالنسبة المئوية، وعن تغير نسبة إتاحة الموقع ووسيط نسبة التفاعل بالنقاط المئوية. ويشمل التغير التراكمي للتغطيات أثر تعديلات قواعد الاحتساب المبيَّنة في الأعداد السابقة.",
     "«لا منشورات»: يعني أن البحث لم يرصد أي منشور.",
-    "«لا ينطبق»: لا يُحسب تغير للتفاعلات المؤقتة، إذ لا تكتمل إلا بعد ستة أيام من النشر.",
+    "«لا ينطبق»: تعني أن المؤشر لا يخص السطر المعني، كما في أسطر الاجتماع الأسبوعي لمجلس الوزراء، أو أن التغير لا يُحسب، كما في التفاعلات المؤقتة التي لا تكتمل إلا بعد ستة أيام من النشر.",
   ];
   const L = [1600, 6800, 2400];
   const feuille = [["التقرير 11", "قنوات يوتيوب المؤسسية، والملفات المؤسسية القطاعية على موسوعة ويكيبيديا الحرة", 10],
