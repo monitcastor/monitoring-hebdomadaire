@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-25 13:54:06",
+ "calcule_le": "2026-12-25 14:07:30",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -288,15 +288,15 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 1,
+   "publications": 2,
    "dont_bilingues": 0,
-   "arabe_seul": 1,
+   "arabe_seul": 2,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-25"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 2
    },
    "douteux": 0
   },
@@ -326,6 +326,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/25/مفوض-حقوق-الإنسان-يعود-إلى-انواكشوط",
    "titre": "مفوض حقوق الإنسان يعود إلى انواكشوط .",
    "date": "2026-12-25 00:32:52",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/25/مفوض-حقوق-الإنسان-والعمل-الإنساني-وال",
+   "titre": "مفوض حقوق الإنسان والعمل الإنساني والعلاقات مع المجتمع المدني يتفقد مركز الإيواء المؤقت للأجانب بنواكشوط",
+   "date": "2026-12-25 14:04:29",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
