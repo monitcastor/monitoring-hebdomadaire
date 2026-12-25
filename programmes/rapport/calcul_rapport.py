@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.15.0"  # 1.15.0 : seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.15.0"  # 1.15.0 : phrases alignées sur le rapport 0004 validé (activités communes, fiches) ; seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SEUIL_ACCES = 98.0   # décision du 25/12/2026 : un site n'a un « problème d'accès » que sous 98 % (sur 168 heures : 4 heures d'échec ou plus)
@@ -113,7 +113,8 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
             info = {}
         depts = sorted(set(int(x) for x in info.get("depts", [])) | depts_ac[ac])
         activites.append({"id": ac, "date": info.get("date") or min(dates_ac[ac]), "nature": info.get("nature") or "نشاط مشترك",
-                          "depts": depts, "couvertures": len(arts)})
+                          "depts": depts, "couvertures": len(arts),
+                          "precisions": {int(k): v for k, v in (info.get("precisions") or {}).items()}})   # ex. {6: "بلدية لكصر"}
         for n in depts:
             res[n]["communes"] += len(arts)
             res[n]["activites"].append(ac)
@@ -292,12 +293,12 @@ def phrases_resume(r: dict) -> dict:
             p["presse"] = s + "."
         if acts:
             if len(acts) == 1:
-                p["activites_communes"] = (f"الأنشطة المشتركة: رُصد هذا الأسبوع نشاط مشترك واحد بين {quantite(len(acts[0]['depts']), 'قطاع', objet=True)}، "
-                                           "وتُعرض تغطياته مرة واحدة في جدول الأنشطة المشتركة.")
+                p["activites_communes"] = (f"الأنشطة المشتركة: تم رصد نشاط مشترك واحد بين {quantite(len(acts[0]['depts']), 'قطاع', objet=True)} هذا الأسبوع، "
+                                           "وتعرض تغطياته مرة واحدة في جدول الأنشطة المشتركة.")
             else:
                 pron = "تغطياتهما" if len(acts) == 2 else "تغطياتها"
-                p["activites_communes"] = (f"الأنشطة المشتركة: رُصد هذا الأسبوع {quantite(len(acts), 'نشاط مشترك')} بين القطاعات، "
-                                           f"وتُعرض {pron} مرة واحدة في جدول الأنشطة المشتركة.")
+                p["activites_communes"] = (f"الأنشطة المشتركة: تم رصد {quantite(len(acts), 'نشاط مشترك')} بين القطاعات هذا الأسبوع، "
+                                           f"وتعرض {pron} مرة واحدة في جدول الأنشطة المشتركة.")
     return p
 
 
@@ -376,20 +377,20 @@ def legende(r: dict, n: int) -> str:
                        and not (r["sites"]["publications"]["structures"].get(str(m)) or {}).get("publications"))
             v = rang % 5
             if not pr:
-                phrases.append("لم يُرصد على الموقع الإلكتروني للقطاع أي منشور جديد.")
+                phrases.append("لم يتم رصد أي منشور جديد على الموقع الإلكتروني للقطاع.")
             elif v == 0:
-                phrases.append(f"لم يُرصد على الموقع الإلكتروني للقطاع أي منشور جديد، فيما {pr}.")
+                phrases.append(f"لم يتم رصد أي منشور جديد على الموقع الإلكتروني للقطاع، فيما {pr}.")
             elif v == 1:
-                phrases.append(f"{pr}، " + ("كما" if pr.startswith("لم ") else "في حين") + " لم يشهد الموقع الإلكتروني للقطاع أي منشور جديد.")
+                phrases.append(f"{pr}، " + ("كما" if pr.startswith("لم ") else "في حين") + " لم يعرف الموقع الإلكتروني للقطاع أي نشاط جديد.")
             elif v == 2:
-                phrases.append(f"أما الموقع الإلكتروني للقطاع، فلم يُضف إليه أي منشور جديد، بينما {pr}.")
+                phrases.append(f"أما الموقع الإلكتروني للقطاع، فلم يتضمن أي منشور جديد، بينما {pr}.")
             elif v == 3:
                 phrases.append(f"ظل الموقع الإلكتروني للقطاع دون منشورات جديدة طوال الأسبوع، و{pr}.")
             else:
-                phrases.append(f"على صعيد الموقع الإلكتروني للقطاع، لم يُسجل أي منشور جديد. {pr}.")
+                phrases.append(f"لم يتضمن الموقع الإلكتروني للقطاع أي منشور جديد. و{pr}.")
             s = None
         elif n % 3 == 0 and phrases:
-            s = f"وعلى الموقع الإلكتروني للقطاع، نُشر {quantite(k, 'منشور')} {periode}"
+            s = f"وعلى الموقع الإلكتروني للقطاع، تم نشر {quantite(k, 'منشور', objet=True)} {periode}"
         else:
             s = lien(f"نشر الموقع الإلكتروني للقطاع {quantite(k, 'منشور', objet=True)} {periode}")
         if s is not None:
@@ -401,7 +402,7 @@ def legende(r: dict, n: int) -> str:
     if e and e.get("publications_precedent") and e.get("interactions_precedent") is not None:
         manque = e["publications_precedent"] - (e.get("publications_precedent_mesurees") or 0)
         if manque > 0:                              # décision du 25/12/2026 : la valeur nominale le signale
-            phrases.append(f"ولا تشمل القيمة النهائية لتفاعلات الأسبوع السابق {quantite(manque, 'منشور', objet=True)} "
+            phrases.append(f"ولا تشمل القيمة النهائية لتفاعلات الأسبوع السابق {quantite(manque, 'منشور', objet=True)} على صفحة القطاع "
                            + ("تعذر قياسه بعد ستة أيام من نشره." if manque == 1 else "تعذر قياسهما بعد ستة أيام من نشرهما." if manque == 2
                               else "تعذر قياسها بعد ستة أيام من نشرها."))
     return " ".join(phrases)

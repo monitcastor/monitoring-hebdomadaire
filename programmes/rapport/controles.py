@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.4.0"  # 1.4.0 : contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
+VERSION = "1.4.0"  # 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -47,8 +47,8 @@ def main() -> int:
     mal = re.findall(r"(?<![\u200f+\-])%[0-9][0-9.,]*|[0-9][+\-](?![0-9])|(?<!\u200f)[+\-]%[0-9]", "\n".join(paragraphes))
     ctl("signes + / - devant le nombre et % après, selon la règle arabe", not mal, "، ".join(sorted(set(mal))[:5]))
     ctl("aucun —, · ou | dans le texte", not re.search(r"[—·|]", texte))
-    ctl("aucun « بلغ / يبلغ / ما عدده / مقابل » dans le document",
-        not re.search(r"(?<![\u0600-\u06FF])(?:بلغ|يبلغ|بلغت|تبلغ|ما عدده|مقابل)(?![\u0600-\u06FF])", texte))
+    ctl("aucun « بلغ / يبلغ / ما عدده » dans le document",
+        not re.search(r"(?<![\u0600-\u06FF])(?:بلغ|يبلغ|بلغت|تبلغ|ما عدده)(?![\u0600-\u06FF])", texte))
     comptes = re.findall(r"(?<![0-9.,%])[012] (?:منشور|تفاعل|تغطي|صفح|موقع|قطاع|متابع)", texte)
     ctl("aucun « 0 », « 1 » ou « 2 » en chiffre devant un nom compté", not comptes, "، ".join(sorted(set(comptes))))
     ctl("signature « محمد المشري الرباني »", "محمد المشري الرباني" in texte)

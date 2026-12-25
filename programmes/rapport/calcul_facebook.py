@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.3.1"  # 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
+VERSION = "1.3.2"  # 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
 NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
@@ -585,13 +585,13 @@ def phrase_finales(T: dict, total: int, semaine: str | None) -> str:
     per = f" ({per})" if per else ""
     y = T["interactions_finales"]
     if y:
-        t = f" أما منشورات الأسبوع السابق{per}، فقد سجلت إجماليا نهائيا قدره {quantite(y, 'تفاعل', objet=True)}"
+        t = f" وسجلت منشورات الأسبوع السابق{per} إجماليا نهائيا للتفاعلات قدره {milliers(y)}"
     else:
-        t = f" أما منشورات الأسبوع السابق{per}، فلم تسجل أي تفاعل في القياس النهائي"
+        t = f" ولم تسجل منشورات الأسبوع السابق{per} أي تفاعل في القياس النهائي"
     k = T.get("sans_mesure_definitive", 0)
     if k:
-        t += f"، دون احتساب {quantite(k, 'منشور', objet=True)} تعذر قياسه بعد ستة أيام من نشره" if k == 1 else \
-             f"، دون احتساب {quantite(k, 'منشور', objet=True)} تعذر قياسها بعد ستة أيام من نشرها"
+        t += f"، دون احتساب {quantite(k, 'منشور', objet=True)} " + ("تعذر قياسه بعد ستة أيام من نشره" if k == 1 else
+              "تعذر قياسهما بعد ستة أيام من نشرهما" if k == 2 else "تعذر قياسها بعد ستة أيام من نشرها")
     if T["pages_avec_finales"] < total:
         t += f"، وتخص هذه القيمة {quantite(T['pages_avec_finales'], 'صفحة', objet=True)} من أصل {total}"
     return t + "."
@@ -610,7 +610,7 @@ def phrases_resume(fb: dict) -> dict:
             taux = pourcent(100 * (T["abonnes_paires"] - prec) / prec, 2, signe=True)
             if T["abonnes_paires"] == T["abonnes"]:          # toutes les pages lues ont une valeur la semaine précédente
                 d = T["abonnes"] - prec
-                t += f"، وكان عددهم {quantite(prec, 'متابع')} قبل أسبوع"
+                t += f"، مقابل {quantite(prec, 'متابع')} قبل أسبوع"   # décision du 25/12/2026 : « مقابل » autorisé
                 if d == 0:
                     t += "، دون أي تغير"
                 else:
@@ -642,7 +642,7 @@ def phrases_resume(fb: dict) -> dict:
         p["facebook_production"] = t
         if T["publications"]:
             p["facebook_interaction"] = (f"التفاعل: وصل الإجمالي المؤقت لتفاعلات منشورات الأسبوع إلى {milliers(T['interactions'])}، "
-                                         "على أن يُرصد الإجمالي النهائي بعد ستة أيام من النشر." if T["interactions"]
+                                         "ويُرصد الإجمالي النهائي بعد ستة أيام من النشر." if T["interactions"]
                                          else "التفاعل: لم تسجل منشورات الأسبوع أي تفاعل عند الإغلاق.")
         p["facebook_interaction"] = p.get("facebook_interaction", "التفاعل:") + phrase_finales(T, total, fb.get("semaine"))
     ident = phrase_identite(T, total)

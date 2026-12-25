@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.16.0";  // 1.16.0 : seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.16.0";  // 1.16.0 : textes fixes alignés sur le rapport 0004 validé (titre de couverture en deux lignes, identification, notes du tableau comparatif, tableau des activités communes, notes des sites, annexe) ; seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -178,8 +178,8 @@ function pageGarde() {
     cadre(7300, 2360, 2700, C.numero),
     ...(ESSAI ? [para("نسخة تجريبية، ليست للإرسال", { size: 28, bold: true, color: K.rouge, align: AlignmentType.CENTER, before: 1400, after: 0 })] : []),
     para("", { after: ESSAI ? 900 : 2600 }),
-    para("التقرير الأسبوعي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 120, line: 520 }),
-    para("لرصد الحضور الرقمي المؤسسي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 240, line: 520 }),
+    para("التقرير الأسبوعي لرصد الحضور الرقمي المؤسسي", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 120, line: 520 }),
+    para("للقطاعات الممثلة في خلية الاستشاريات الاتصالية", { size: 52, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 120, line: 520 }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 300 },
       border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: K.orOrn, space: 4 } }, indent: { left: 3500, right: 3500 }, children: [] }),
     new Paragraph({ bidirectional: true, alignment: AlignmentType.CENTER, spacing: { before: 100, after: 200 }, indent: { left: 2600, right: 2600 },
@@ -201,8 +201,8 @@ function resume() {
   const out = [
     tableau([L[1], L[0]], [
       ident("الفترة المرجعية", `من ${PERIODE}`),
-      ident("تاريخ الإرسال", "يوم الجمعة، عبر البريد الإلكتروني وواتساب، ويوم الاثنين عبر السلم الإداري"),
-      ident("الجهة المرسل إليها", "معالي وزير التحول الرقمي وعصرنة الإدارة"),
+      ident("تاريخ الإرسال", `يوم الجمعة ${dateLongue(iso(envoi))}`),
+      ident("الجهة المرسل إليها", "معالي وزير التحول الرقمي وعصرنة الإدارة وفريق الاتصال بالوزارة، مع نسخة إلى منسق خلية الاستشاريات الاتصالية"),
       ident("الخطوة الموالية", `التقرير ${numeroCourt + 1} (يغطي الأسبوع: ${dateLongue(iso(suivant))} إلى ${dateLongue(iso(sf))})`),
     ]),
     para("", { after: 120 }),
@@ -254,7 +254,7 @@ function comparatif() {
     // Sous-ligne de l'Intérieur (décision du 23/12/2026) : activités des autorités locales, comprises dans ses couvertures
     if (n === 6) {
       const al = C.presse && C.presse.etat !== NAQ ? String(presse(6).autorites_locales || 0) : NAQ;
-      const s = ["", "منها أنشطة للسلطات المحلية", "", "", "", "", "", "", "", al, ""];
+      const s = ["", "منها أنشطة للسلطات المحلية (الإدارة الإقليمية والمنتخبون المحليون)", "", "", "", "", "", "", "", al, ""];
       lignes.push({ cellules: s.map((x, i) => cellule(x, L[i], { size: 15, color: K.gris, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
     }
   }
@@ -262,11 +262,10 @@ function comparatif() {
   const note = (s, o = {}) => para(s, { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: o.before ?? 0, after: o.after ?? 40 });
   return [bandeau("ثانيا: الجدول المقارن للقطاعات"), tableau(L, lignes),
     note("المصدر: الصفحات الرسمية للقطاعات على فيسبوك، ومواقعها الإلكترونية، والمواقع الإخبارية الموريتانية الخاصة.", { before: 80 }),
-    note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00)."),
-    note("القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
-    note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. وتُحتسب تغطيات النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة أدناه، وتظهر في سطر كل قطاع معني دون أن تُجمع مع تغطيات أنشطته المنفردة."),
+    note("القيم «المؤقتة» مقيسة لحظة إغلاق الأسبوع (الجمعة 00:00). القيم «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع."),
+    note("تخص التغطيات ما نشرته المواقع الإخبارية الموريتانية الخاصة. ويحتسب النشاط المشترك مرة واحدة في جدول الأنشطة المشتركة، ولا يدرج ضمن التغطيات القطاعية."),
+    note("يضم سطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بيانات المجلس وقراراته، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى قطاع معين."),
     note("يضم سطر «منها أنشطة للسلطات المحلية» تغطيات أنشطة السلطات المحلية، أي الولايات والمقاطعات والمراكز الإدارية والبلديات والمجالس الجهوية، ومن يتولاها من ولاة وحكام ورؤساء مراكز إدارية وعمد ورؤساء مجالس جهوية وأعضائها، وهي محتسبة ضمن التغطيات المنفردة لوزارة الداخلية وترقية اللامركزية والتنمية المحلية."),
-    note("تضم أسطر «الاجتماع الأسبوعي لمجلس الوزراء» تغطيات بلاغ المجلس وقراراته، كل اجتماع على حدة وبتاريخ انعقاده، وهي محتسبة في إجمالي التغطيات دون أن تُنسب إلى أي قطاع."),
     note("في غياب أهداف اتصالية محددة، فإن هذا الجدول يقارن دون أن يرتب.", { after: 160 }),
     ...activitesCommunes()];
 }
@@ -278,7 +277,7 @@ function activitesCommunes() {
   if (!A.length) return [titre, para("لم يُرصد خلال الأسبوع أي نشاط مشترك بين القطاعات.", { align: AlignmentType.JUSTIFIED })];
   const L = [500, 1500, 2200, 4800, 1100];
   const lignes = [{ entete: true, cellules: ["م", "التاريخ", "طبيعة النشاط", "القطاعات المعنية", "التغطيات"].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 16 })) }];
-  A.forEach((a, i) => lignes.push({ cellules: [String(i + 1), dateLongue(a.date), a.nature, a.depts.map((d) => NOMS[d]).join("، "), String(a.couvertures)]
+  A.forEach((a, i) => lignes.push({ cellules: [String(i + 1), dateLongue(a.date), a.nature, a.depts.map((d) => NOMS[d] + ((a.precisions || {})[d] ? ` (${a.precisions[d]})` : "")).join(" و"), String(a.couvertures)]
     .map((x, j) => cellule(x, L[j], { size: 16, align: j === 3 ? AlignmentType.RIGHT : AlignmentType.CENTER })) }));
   return [titre, tableau(L, lignes)];
 }
@@ -329,7 +328,7 @@ function carte(n) {
 // ----------------------------------------------------------------- IV. accessibilité
 function accessibiliteSites() {
   const SEUIL = C.sites.seuil_acces == null ? 100 : C.sites.seuil_acces;
-  const L = [450, 2500, 1700, 900, 900, 1000, 1000, 1100, 1250];
+  const L = [446, 2444, 1822, 893, 891, 986, 988, 1083, 1247];   // largeurs du rapport 0004 validé
   const ent = ["م", "القطاع", "الموقع", "عدد الاختبارات", "الإتاحة الإجمالية", "الإتاحة في أوقات الذروة", "متوسط زمن الاستجابة", "أفق شهادة الأمان", "ملاحظات"];
   const lignes = [{ entete: true, cellules: ent.map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 15 })) }];
   for (let n = 1; n <= 32; n++) {
@@ -362,8 +361,7 @@ function accessibiliteSites() {
       : `شمل القياس في هذا العدد ${nombreNom(h, "ساعة")} من أصل 168 ساعة في الأسبوع.`, { align: AlignmentType.JUSTIFIED }),
     tableau(L, lignes),
     // Notes sous le tableau, comme dans le rapport 1
-    ...["المصدر: قياسات ساعية لصفحات المواقع الرئيسية.", "«لا موقع»: القطاع لا يملك موقعا.", "«غير مقيس»: لم يتم قياسه خلال الفترة.",
-      ...(((C.sites || {}).mesures_ecartees || []).length ? ["«غ.م»: استُبعدت قياسات الموقع خلال الفترة بسبب خلل تقني في أداة القياس."] : [])]
+    ...["المصدر: قياسات صفحات المواقع الرئيسية على رأس كل ساعة."]
       .map((s, i) => para(s, { size: 16, color: K.gris, align: AlignmentType.JUSTIFIED, before: i ? 0 : 80, after: 40 })),
   ];
 }
@@ -372,22 +370,22 @@ function accessibiliteSites() {
 function annexe() {
   const puces = [
     "الأسبوع المرجعي من الجمعة 00:00 إلى الخميس 23:59.",
-    "المتابعون: يتم جرد العدد الدقيق لحظة إغلاق الأسبوع؛ وتُحسب التغيرات بالأرقام فقط دون أي وصف تقييمي.",
+    "المتابعون: يتم جرد العدد الدقيق لحظة إغلاق الأسبوع؛ وتحسب التغيرات بالأرقام فقط دون أي وصف تقييمي.",
     "التفاعل: يعني مجموع ردود الفعل والتعليقات والمشاركات.",
-    "نسبة التفاعل لكل منشور = تفاعلاته مقسومة على عدد متابعي الصفحة عند الإغلاق. ويُعرض وسيط هذه النسب.",
+    "نسبة التفاعل لكل منشور = تفاعلاته مقسومة على عدد متابعي الصفحة عند الإغلاق. ويعرض وسيط هذه النسب.",
     "القيمة «المؤقتة» مقيسة عند إغلاق الأسبوع.",
     "القيمة «النهائية» مقيسة بعد ستة أيام من النشر، وهي المعتمدة في المقارنة بين الأسابيع.",
     "الإنتاج: يعد المنشور الصادر باللغتين منشورا واحدا، ويُذكر ازدواج اللغة بوصفه مؤشرا نوعيا. وتحتسب أيام عدم النشر على كل القنوات مجتمعة (فيسبوك + الموقع).",
-    "يُعتمد في تأريخ منشورات المواقع الإلكترونية التاريخُ الذي يحدده الموقع نفسه، وعند غيابه يُعتمد وقت أول رصد للمنشور، إذ تُرصد المواقع مرة كل ساعة.",
-    "التغطيات: الأخبار المنشورة على المواقع الإخبارية الموريتانية الخاصة عن نشاط القطاع خلال الأسبوع؛ ويُعد الخبر الواحد تغطية واحدة لكل موقع.",
-    "الأنشطة المشتركة: النشاط الذي ينفذه قطاعان أو أكثر معا (إعلان مشترك، اجتماع، زيارة ميدانية، تظاهرة، توقيع). تُحتسب تغطياته مرة واحدة في جدول الأنشطة المشتركة، وتُعرض في بطاقة كل قطاع معني منفصلة عن تغطيات أنشطته المنفردة، دون أن تُجمع معها. ويُعد إجمالي التغطيات في الملخص كل تغطية مرة واحدة، ولو تعلقت بأكثر من قطاع.",
+    "تأريخ منشورات المواقع الإلكترونية يعتمد التاريخ الذي يحدده الموقع نفسه، وعند غيابه يُعتمد وقت أول رصد للمنشور، إذ يتم الرصد على رأس كل ساعة.",
+    "التغطيات: الأخبار المنشورة على المواقع الإخبارية الموريتانية الخاصة عن نشاط القطاع خلال الأسبوع؛ ويعد الخبر الواحد تغطية واحدة لكل موقع.",
+    "الأنشطة المشتركة: النشاط الذي ينفذه قطاعان أو أكثر بشكل تشاركي. تُحتسب تغطياته مرة واحدة في جدول الأنشطة المشتركة، وتعرض في بطاقة كل قطاع معني منفصلة عن تغطيات أنشطته المنفردة، دون أن تُجمع معها. ويُعد إجمالي التغطيات في الملخص كل تغطية مرة واحدة، ولو تعلقت بأكثر من قطاع.",
     "لا يستخدم التقرير معطيات ناجمة عن «القيمة الإعلانية المعادلة»، انسجاما مع مبادئ برشلونة 4.0 الصادرة عن الرابطة الدولية لقياس الاتصال وتقييمه.",
     "يتم جمع البيانات من مصادر متاحة للعموم.",
     "«ناقصة»: تعني عدم رصد المعطى لهذا الأسبوع.",
     "«غ.م»: يعني أن المعطى غير متاح أو أن القناة غير موجودة.",
-    "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة أسبوع الأساس، من 04 إلى 10 دجمبر 2026، وهو أول أسبوع شمله الرصد بقنواته الثلاث، وقد أعيد احتسابها وفق قواعد الاحتساب الحالية؛ وتُقارن التفاعلات النهائية بالقيم النهائية لذلك الأسبوع. ويُعبَّر عن تغير عدد المتابعين بالنسبة المئوية، وعن تغير نسبة إتاحة الموقع ووسيط نسبة التفاعل بالنقاط المئوية. ويشمل التغير التراكمي للتغطيات أثر تعديلات قواعد الاحتساب المبيَّنة في الأعداد السابقة.",
+    "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة أسبوع الأساس، من 04 إلى 10 دجمبر 2026، وهو أول أسبوع شمله الرصد بقنواته الثلاث، وقد أعيد احتسابها وفق قواعد الاحتساب الحالية؛ وتقارن التفاعلات النهائية بالقيم النهائية لذلك الأسبوع. ويُعبَّر عن تغير عدد المتابعين بالنسبة المئوية، وعن تغير نسبة إتاحة الموقع ووسيط نسبة التفاعل بالنقاط المئوية. ويشمل التغير التراكمي للتغطيات أثر تعديلات قواعد الاحتساب المبيَّنة في الأعداد السابقة.",
     "«لا منشورات»: يعني أن البحث لم يرصد أي منشور.",
-    "«لا ينطبق»: تعني أن المؤشر لا يخص السطر المعني، كما في أسطر الاجتماع الأسبوعي لمجلس الوزراء، أو أن التغير لا يُحسب، كما في التفاعلات المؤقتة التي لا تكتمل إلا بعد ستة أيام من النشر.",
+    "«لا ينطبق»: تعني أن المؤشر لا يخص السطر المعني (كما في أسطر الاجتماع الأسبوعي لمجلس الوزراء)، أو أن التغير لا يُحسب (كما في التفاعلات المؤقتة التي لا تكتمل إلا بعد ستة أيام من النشر).",
   ];
   const L = [1600, 6800, 2400];
   const feuille = [["التقرير 11", "قنوات يوتيوب المؤسسية، والملفات المؤسسية القطاعية على موسوعة ويكيبيديا الحرة", 10],
@@ -397,7 +395,7 @@ function annexe() {
   const reste = (k) => `بعد ${nombreNom(k - numeroCourt, "تقرير")}`;
   return [
     bandeau("ملحق: المنهجية"),
-    ...puces.map((s) => new Paragraph({ bidirectional: true, alignment: AlignmentType.RIGHT, spacing: { after: 100, line: 300 }, numbering: { reference: "puces", level: 0 }, children: runs(s) })),
+    ...puces.map((s) => new Paragraph({ bidirectional: true, alignment: AlignmentType.JUSTIFIED, spacing: { after: 100, line: 300 }, numbering: { reference: "puces", level: 0 }, children: runs(s) })),
     sautPage(),
     bandeau("خارطة طريق توسيع الرصد"),
     para("سيتوسع الرصد تدريجيا وفق الخارطة المعلنة في التقرير صفر (27 نوفمبر 2026).", { after: 200 }),
