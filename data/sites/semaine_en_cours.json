@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-28 07:54:22",
+ "calcule_le": "2026-12-28 08:54:34",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -8,12 +8,17 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 0,
-   "dont_bilingues": 0,
+   "publications": 2,
+   "dont_bilingues": 2,
    "arabe_seul": 0,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-25",
+    "2026-12-26"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 2
+   },
    "douteux": 0
   },
   "2": {
@@ -332,6 +337,16 @@
    "preuve_paire": null
   },
   {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2497",
+   "titre": "الوزير الأول يوشح عددا من المسؤولين والعمال",
+   "date": "2026-12-25 13:29:43",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
    "n": 31,
    "url": "https://cdhahrsc.gov.mr/2026/12/25/مفوض-حقوق-الإنسان-والعمل-الإنساني-وال",
    "titre": "مفوض حقوق الإنسان والعمل الإنساني والعلاقات مع المجتمع المدني يتفقد مركز الإيواء المؤقت للأجانب بنواكشوط",
@@ -340,6 +355,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2496",
+   "titre": "رئيس الجمهورية يبدأ عطلة لمدة أسبوع",
+   "date": "2026-12-26 14:00:35",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
