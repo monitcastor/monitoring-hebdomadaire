@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-30 15:54:11",
+ "calcule_le": "2026-12-30 16:07:14",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -8,16 +8,17 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 2,
-   "dont_bilingues": 2,
+   "publications": 3,
+   "dont_bilingues": 3,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-25",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-30"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -379,6 +380,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2498",
+   "titre": "الوزير الأول يترأس اجتماعا للجنة الوزارية المكلفة بتطوير الشراكة بين القطاعين العام والخاص",
+   "date": "2026-12-30 15:58:06",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
