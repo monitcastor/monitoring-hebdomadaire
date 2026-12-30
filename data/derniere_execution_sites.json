@@ -1,10 +1,10 @@
 {
  "collecte": "sites",
  "version": "1.5.1",
- "debut": "2026-12-30 05:15:29",
- "fin": "2026-12-30 05:16:44",
+ "debut": "2026-12-30 05:53:12",
+ "fin": "2026-12-30 05:54:22",
  "bilan": {
-  "accessibles": 18,
+  "accessibles": 21,
   "sites": 30,
   "nouvelles_publications": 0,
   "fiches_ouvertes": 0,
@@ -13,12 +13,9 @@
    "justice.gov.mr",
    "defense.gov.mr",
    "affairesislamiques.mr",
-   "mesrs.gov.mr",
    "sante.gov.mr",
    "energies-petrole.gov.mr",
    "fonctionpublique.gov.mr",
-   "mtnima.gov.mr",
-   "elevage.gov.mr",
    "transports.gov.mr",
    "culture.gov.mr"
   ]
