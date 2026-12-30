@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-30 17:59:21",
+ "calcule_le": "2026-12-30 18:54:33",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -298,15 +298,16 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 2,
+   "publications": 3,
    "dont_bilingues": 0,
-   "arabe_seul": 2,
+   "arabe_seul": 3,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-30"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -390,6 +391,16 @@
    "langue": "ar",
    "paire": "https://primature.gov.mr/fr",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/30/معالي-مفوض-حقوق-الانسان-يلتقى،-بالمنظ",
+   "titre": "معالي مفوض حقوق الانسان يلتقى، بالمنظمة الموريتانية، لدعم و دمج المهق.",
+   "date": "2026-12-30 18:30:05",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }
