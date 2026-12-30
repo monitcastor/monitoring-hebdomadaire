@@ -1,10 +1,10 @@
 {
  "collecte": "sites",
  "version": "1.5.1",
- "debut": "2026-12-30 20:53:11",
- "fin": "2026-12-30 20:54:58",
+ "debut": "2026-12-30 20:58:51",
+ "fin": "2026-12-30 21:00:19",
  "bilan": {
-  "accessibles": 14,
+  "accessibles": 16,
   "sites": 30,
   "nouvelles_publications": 0,
   "fiches_ouvertes": 0,
@@ -22,9 +22,7 @@
    "commerce.gov.mr",
    "habitat.gov.mr",
    "transports.gov.mr",
-   "culture.gov.mr",
-   "environnement.gov.mr",
-   "cdhahrsc.gov.mr"
+   "culture.gov.mr"
   ]
  }
 }
