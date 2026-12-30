@@ -1,13 +1,13 @@
 {
  "collecte": "sites",
  "version": "1.5.1",
- "debut": "2026-12-30 09:53:12",
- "fin": "2026-12-30 09:54:06",
+ "debut": "2026-12-30 10:04:48",
+ "fin": "2026-12-30 10:05:39",
  "bilan": {
-  "accessibles": 21,
+  "accessibles": 8,
   "sites": 30,
-  "nouvelles_publications": 0,
-  "fiches_ouvertes": 0,
+  "nouvelles_publications": 19,
+  "fiches_ouvertes": 6,
   "inaccessibles": [
    "majessc.gov.mr",
    "justice.gov.mr",
@@ -16,8 +16,21 @@
    "sante.gov.mr",
    "energies-petrole.gov.mr",
    "fonctionpublique.gov.mr",
+   "mtnima.gov.mr",
+   "agriculture.gov.mr",
+   "mmi.gov.mr",
+   "peches.gov.mr",
+   "elevage.gov.mr",
+   "commerce.gov.mr",
+   "habitat.gov.mr",
    "transports.gov.mr",
-   "culture.gov.mr"
+   "culture.gov.mr",
+   "masef.gov.mr",
+   "environnement.gov.mr",
+   "msgg.gov.mr",
+   "taazour.mr",
+   "cdhahrsc.gov.mr",
+   "csa.gov.mr"
   ]
  }
 }
