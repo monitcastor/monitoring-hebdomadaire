@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-30 21:00:19",
+ "calcule_le": "2026-12-30 21:54:42",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -164,15 +164,16 @@
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 1,
-   "dont_bilingues": 0,
+   "publications": 2,
+   "dont_bilingues": 1,
    "arabe_seul": 1,
    "francais_seul": 0,
    "jours_publication": [
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
    ],
    "precision": {
-    "date du site (flux RSS)": 1
+    "date du site (flux RSS)": 2
    },
    "douteux": 0
   },
@@ -401,6 +402,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 17,
+   "url": "https://mtnima.gov.mr/لعگود-تنضم-إلى-بوابة-خِدماتي-بعشر",
+   "titre": "«لعگود» تنضم إلى بوابة «خِدماتي» بعشر خدمات عقارية رقمية",
+   "date": "2026-12-30 21:25:29",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://mtnima.gov.mr/fr/leegoud-rejoint-le-portail-khidmaty-avec-dix-services-fonciers-numeriques",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
