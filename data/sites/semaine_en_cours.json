@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-31 13:54:26",
+ "calcule_le": "2026-12-31 14:15:55",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -64,16 +64,17 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 3,
+   "publications": 4,
    "dont_bilingues": 0,
-   "arabe_seul": 3,
+   "arabe_seul": 4,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-25",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-31"
    ],
    "precision": {
-    "date du site (flux RSS)": 3
+    "date du site (flux RSS)": 4
    },
    "douteux": 0
   },
@@ -492,6 +493,16 @@
    "url": "https://cdhahrsc.gov.mr/2026/12/31/معالي-مفوض-حقوق-الانسان-و-العمل-الانس-11",
    "titre": "معالي مفوض حقوق الانسان و العمل الانساني و العلاقات مع المجتمع المدني يترأس اجتماع مجلس الرقابة",
    "date": "2026-12-31 13:28:28",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2039",
+   "titre": "كلمة معالي الوزير سيدي الحاج الداه ابّ عين خلال إشرافه على افتتاح الملتقي التكويني لصالح شيوخ المحاظر بالنعمة",
+   "date": "2026-12-31 14:05:49",
    "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
