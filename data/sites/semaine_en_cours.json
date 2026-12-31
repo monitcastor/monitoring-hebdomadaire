@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-31 13:19:40",
+ "calcule_le": "2026-12-31 13:54:26",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -312,16 +312,17 @@
   },
   "31": {
    "domaine": "cdhahrsc.gov.mr",
-   "publications": 3,
+   "publications": 4,
    "dont_bilingues": 0,
-   "arabe_seul": 3,
+   "arabe_seul": 4,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-25",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
    "precision": {
-    "date du site (flux RSS)": 3
+    "date du site (flux RSS)": 4
    },
    "douteux": 0
   },
@@ -482,6 +483,16 @@
    "titre": "معالي الوزيرة تستقبل ممثل ومدير برنامج الأغذية العالمي في موريتانيا",
    "date": "2026-12-31 12:53:13",
    "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 31,
+   "url": "https://cdhahrsc.gov.mr/2026/12/31/معالي-مفوض-حقوق-الانسان-و-العمل-الانس-11",
+   "titre": "معالي مفوض حقوق الانسان و العمل الانساني و العلاقات مع المجتمع المدني يترأس اجتماع مجلس الرقابة",
+   "date": "2026-12-31 13:28:28",
+   "precision": "date du site (flux RSS)",
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
