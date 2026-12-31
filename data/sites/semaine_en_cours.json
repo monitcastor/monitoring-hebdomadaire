@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-31 21:55:33",
+ "calcule_le": "2026-12-31 22:54:42",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -174,16 +174,17 @@
   },
   "17": {
    "domaine": "mtnima.gov.mr",
-   "publications": 2,
-   "dont_bilingues": 1,
+   "publications": 3,
+   "dont_bilingues": 2,
    "arabe_seul": 1,
    "francais_seul": 0,
    "jours_publication": [
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
    "precision": {
-    "date du site (flux RSS)": 2
+    "date du site (flux RSS)": 3
    },
    "douteux": 0
   },
@@ -507,6 +508,16 @@
    "langue": "ar",
    "paire": null,
    "preuve_paire": null
+  },
+  {
+   "n": 17,
+   "url": "https://mtnima.gov.mr/خدمة-تأمين-المركبات-تُتاح-عبر-بوابة",
+   "titre": "خدمة «تأمين المركبات» تُتاح عبر بوابة «خِدماتي»",
+   "date": "2026-12-31 22:31:00",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://mtnima.gov.mr/fr/le-service-assurance-auto-desormais-disponible-sur-le-portail-khidmaty",
+   "preuve_paire": "déclarée par le site et vérifiée"
   }
  ]
 }
