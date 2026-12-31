@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-31 12:54:24",
+ "calcule_le": "2026-12-31 13:19:40",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -64,12 +64,17 @@
   },
   "7": {
    "domaine": "affairesislamiques.mr",
-   "publications": 0,
+   "publications": 3,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 3,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-25",
+    "2026-12-29"
+   ],
+   "precision": {
+    "date du site (flux RSS)": 3
+   },
    "douteux": 0
   },
   "8": {
@@ -352,6 +357,26 @@
    "preuve_paire": null
   },
   {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2036",
+   "titre": "معالي الوزير يؤدى زيارة تفقد واطلاع للمديرية الجهوية للوزارة وبعض المصالح التابعة للقطاع",
+   "date": "2026-12-25 12:55:42",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2037",
+   "titre": "النعمة: معالي الوزير يطلق الملتقى التكويني الثالث لصالح شيوخ المحاظر بالحوض الشرقي",
+   "date": "2026-12-25 12:59:34",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
    "n": 1,
    "url": "https://primature.gov.mr/ar/node/2497",
    "titre": "الوزير الأول يوشح عددا من المسؤولين والعمال",
@@ -380,6 +405,16 @@
    "langue": "ar",
    "paire": "https://primature.gov.mr/fr",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 7,
+   "url": "https://affairesislamiques.mr/?q=node/2038",
+   "titre": "الفائزون في النسخة السابعة من مسابقة رئيس الجمهورية لحفظ وفهم المتون المحظرية",
+   "date": "2026-12-29 13:10:56",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   },
   {
    "n": 17,
