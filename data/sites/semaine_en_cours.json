@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2026-12-31 11:59:12",
+ "calcule_le": "2026-12-31 12:54:24",
  "semaine": {
   "debut": "2026-12-25 00:00:00",
   "fin": "2027-01-01 00:00:00"
@@ -8,8 +8,8 @@
  "structures": {
   "1": {
    "domaine": "primature.gov.mr",
-   "publications": 3,
-   "dont_bilingues": 3,
+   "publications": 4,
+   "dont_bilingues": 4,
    "arabe_seul": 0,
    "francais_seul": 0,
    "jours_publication": [
@@ -18,7 +18,7 @@
     "2026-12-30"
    ],
    "precision": {
-    "date du site (flux RSS)": 3
+    "date du site (flux RSS)": 4
    },
    "douteux": 0
   },
@@ -84,12 +84,16 @@
   },
   "9": {
    "domaine": "finances.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-31"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 1
+   },
    "douteux": 0
   },
   "10": {
@@ -199,12 +203,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 0,
+   "publications": 1,
    "dont_bilingues": 0,
-   "arabe_seul": 0,
+   "arabe_seul": 1,
    "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "jours_publication": [
+    "2026-12-31"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 1
+   },
    "douteux": 0
   },
   "21": {
@@ -404,6 +412,16 @@
    "preuve_paire": null
   },
   {
+   "n": 1,
+   "url": "https://primature.gov.mr/ar/node/2499",
+   "titre": "الوزير الأول يترأس اجتماع اللجنة الوزارية المكلفة بعملية رمضان 2027",
+   "date": "2026-12-30 21:19:43",
+   "precision": "date du site (flux RSS)",
+   "langue": "ar",
+   "paire": "https://primature.gov.mr/fr",
+   "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
    "n": 17,
    "url": "https://mtnima.gov.mr/لعگود-تنضم-إلى-بوابة-خِدماتي-بعشر",
    "titre": "«لعگود» تنضم إلى بوابة «خِدماتي» بعشر خدمات عقارية رقمية",
@@ -412,6 +430,26 @@
    "langue": "ar",
    "paire": "https://mtnima.gov.mr/fr/leegoud-rejoint-le-portail-khidmaty-avec-dix-services-fonciers-numeriques",
    "preuve_paire": "déclarée par le site et vérifiée"
+  },
+  {
+   "n": 9,
+   "url": "https://finances.gov.mr/ar/node/910",
+   "titre": "تهنئة معالي الوزير بمناسبة حلول العام الجديد 2027",
+   "date": "2026-12-31 12:53:13",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/?معالي-الوزيرة-تستقبل-ممثل-ومدير-برنامج-الأغذية-العالمي-في-موريتانيا=",
+   "titre": "معالي الوزيرة تستقبل ممثل ومدير برنامج الأغذية العالمي في موريتانيا",
+   "date": "2026-12-31 12:53:13",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "ar",
+   "paire": null,
+   "preuve_paire": null
   }
  ]
 }

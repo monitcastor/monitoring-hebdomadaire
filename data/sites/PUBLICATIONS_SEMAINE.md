@@ -1,17 +1,17 @@
 # Publications des sites — semaine du 25/12/2026 au 31/12/2026
 
-*Calcul du 31/12/2026 à 11:59 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 31/12/2026 à 12:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
-| 1 | primature.gov.mr | 3 | 3 | 3 | 0 |
+| 1 | primature.gov.mr | 4 | 4 | 3 | 0 |
 | 2 | majessc.gov.mr | 0 | 0 | 0 | 0 |
 | 3 | justice.gov.mr | 0 | 0 | 0 | 0 |
 | 4 | diplomatie.gov.mr | 0 | 0 | 0 | 0 |
 | 5 | defense.gov.mr | 0 | 0 | 0 | 0 |
 | 7 | affairesislamiques.mr | 0 | 0 | 0 | 0 |
 | 8 | economie.gov.mr | 0 | 0 | 0 | 0 |
-| 9 | finances.gov.mr | 0 | 0 | 0 | 0 |
+| 9 | finances.gov.mr | 1 | 0 | 1 | 0 |
 | 10 | mfpam.gov.mr | 0 | 0 | 0 | 0 |
 | 11 | education.gov.mr | 0 | 0 | 0 | 0 |
 | 12 | mesrs.gov.mr | 0 | 0 | 0 | 0 |
@@ -22,7 +22,7 @@
 | 17 | mtnima.gov.mr | 2 | 1 | 2 | 0 |
 | 18 | agriculture.gov.mr | 0 | 0 | 0 | 0 |
 | 19 | mmi.gov.mr | 0 | 0 | 0 | 0 |
-| 20 | peches.gov.mr | 0 | 0 | 0 | 0 |
+| 20 | peches.gov.mr | 1 | 0 | 1 | 0 |
 | 21 | elevage.gov.mr | 0 | 0 | 0 | 0 |
 | 23 | commerce.gov.mr | 0 | 0 | 0 | 0 |
 | 24 | habitat.gov.mr | 0 | 0 | 0 | 0 |
