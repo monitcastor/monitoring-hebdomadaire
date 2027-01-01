@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.3.2"  # 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
+VERSION = "1.3.3"  # 1.3.3 : « دون احتساب منشور واحد » (nom au génitif après le nom verbal, même règle que « تم نشر منشور واحد », décision du 2027/01/01) ; 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
 NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
@@ -590,7 +590,7 @@ def phrase_finales(T: dict, total: int, semaine: str | None) -> str:
         t = f" ولم تسجل منشورات الأسبوع السابق{per} أي تفاعل في القياس النهائي"
     k = T.get("sans_mesure_definitive", 0)
     if k:
-        t += f"، دون احتساب {quantite(k, 'منشور', objet=True)} " + ("تعذر قياسه بعد ستة أيام من نشره" if k == 1 else
+        t += f"، دون احتساب {quantite(k, 'منشور', objet=k != 1)} " + ("تعذر قياسه بعد ستة أيام من نشره" if k == 1 else
               "تعذر قياسهما بعد ستة أيام من نشرهما" if k == 2 else "تعذر قياسها بعد ستة أيام من نشرها")
     if T["pages_avec_finales"] < total:
         t += f"، وتخص هذه القيمة {quantite(T['pages_avec_finales'], 'صفحة', objet=True)} من أصل {total}"

@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.16.0";  // 1.16.0 : textes fixes alignés sur le rapport 0004 validé (titre de couverture en deux lignes, identification, notes du tableau comparatif, tableau des activités communes, notes des sites, annexe) ; seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.17.0";  // 1.17.0 : alignement sur le rapport 0005 envoyé (décisions du 2027/01/01) : identification « الفترة المرجعية للرصد » et « وجهة التقرير » ; premier jour du mois « فاتح » ; année écrite une seule fois quand les deux dates d'une période sont de la même année (couverture et tableau d'identification) ; dates en chiffres au format aaaa/mm/jj, écrites dans une portion de gauche à droite pour que Word ne les inverse pas (couverture, en-tête des fiches « منذ 2026/12/04 », certificats des sites) ; « لا ينطبق » dans les cases vides de la sous-ligne des autorités locales ; annexe « (كالاجتماع…) » et « (كالتفاعلات…) » ; 1.16.0 : textes fixes alignés sur le rapport 0004 validé (titre de couverture en deux lignes, identification, notes du tableau comparatif, tableau des activités communes, notes des sites, annexe) ; seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -43,12 +43,22 @@ const AR = "Louguiya", FR = "LouguiyaFR";
 const MOIS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغشت", "سبتمبر", "أكتوبر", "نوفمبر", "دجمبر"];
 const dt = (s) => new Date(s + "T00:00:00Z");
 const p2 = (n) => String(n).padStart(2, "0");
-const dateLongue = (s) => { const d = dt(s); return `${p2(d.getUTCDate())} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+// Premier jour du mois : « فاتح يناير » (rapport 0005 envoyé) ; sinon « 07 يناير »
+const jourMois = (d) => `${d.getUTCDate() === 1 ? "فاتح" : p2(d.getUTCDate())} ${MOIS[d.getUTCMonth()]}`;
+const dateLongue = (s) => { const d = dt(s); return `${jourMois(d)} ${d.getUTCFullYear()}`; };
+// Période dont les deux dates sont de la même année : l'année n'est écrite qu'une fois (« فاتح يناير إلى 07 يناير 2027 »)
+const periodeCourte = (a, b) => (dt(a).getUTCFullYear() === dt(b).getUTCFullYear()
+  ? `${jourMois(dt(a))} إلى ${dateLongue(b)}` : `${dateLongue(a)} إلى ${dateLongue(b)}`);
+// Date en chiffres, format arabe aaaa/mm/jj (décision du 2027/01/01)
+const dateChiffres = (s) => s.slice(0, 10).replace(/-/g, "/");
+// Base des variations cumulées des fiches : semaine du 2026/12/04 (décision du 25/12/2026)
+const DATE_BASE = "2026-12-04";
 const debut = C.semaine.debut, fin = C.semaine.fin;
 const envoi = (() => { const d = dt(fin); d.setUTCDate(d.getUTCDate() + 1); return d; })();
-const dateEnvoi = `${envoi.getUTCFullYear()}/${p2(envoi.getUTCMonth() + 1)}/${p2(envoi.getUTCDate())}`;
+const dateEnvoi = dateChiffres(envoi.toISOString());
 const numeroCourt = parseInt(C.numero, 10);
 const PERIODE = `${dateLongue(debut)} إلى ${dateLongue(fin)}`;
+const PERIODE_COURTE = periodeCourte(debut, fin);   // couverture et tableau d'identification
 
 // ----------------------------------------------------------------- texte arabe / latin
 // Découpe une chaîne en passages arabes (rtl, Louguiya) et latins (ltr, LouguiyaFR).
@@ -60,7 +70,9 @@ const RE_LAT = /[A-Za-zÀ-ÿ,•@]/;
 // Word comme tout autre lecteur l'affiche ainsi, quel que soit le contexte (phrase arabe ou cellule), le
 // nombre est écrit dans une portion de gauche à droite, encadrée de deux marques de droite à gauche
 // (U+200F, invisibles), le signe étant placé avant le nombre dans une portion de droite à gauche.
-const RE_NOMBRE_SIGNE = /%\d[\d.,]*[+\-]?|(?<![\d.,])\d[\d.,]*[+\-](?!\d)/g;
+const RE_NOMBRE_SIGNE = /\d{4}\/\d{2}\/\d{2}|%\d[\d.,]*[+\-]?|(?<![\d.,])\d[\d.,]*[+\-](?!\d)/g;
+// Une date aaaa/mm/jj (1.17.0) suit le même chemin, sans signe : écrite de gauche à droite entre deux marques,
+// sinon Word l'inverse dans un paragraphe arabe (« 01/01/2027 »).
 const RLM = "\u200F";
 function runs(texte, o = {}) {
   const out = [];
@@ -68,7 +80,7 @@ function runs(texte, o = {}) {
   let i = 0;
   for (const m of s.matchAll(RE_NOMBRE_SIGNE)) {
     out.push(...runsSimples(s.slice(i, m.index), o));
-    const signe = /[+\-]$/.test(m[0]) ? m[0].slice(-1) : "";
+    const signe = /^\d{4}\//.test(m[0]) ? "" : /[+\-]$/.test(m[0]) ? m[0].slice(-1) : "";
     const corps = signe ? m[0].slice(0, -1) : m[0];
     const portion = (txt, rtl) => new TextRun({ text: txt, bold: o.bold, size: o.size || 22, color: o.color || K.encre, rightToLeft: rtl,
       font: { ascii: FR, hAnsi: FR, cs: FR, eastAsia: FR }, sizeComplexScript: o.size || 22, boldComplexScript: o.bold });
@@ -184,7 +196,7 @@ function pageGarde() {
       border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: K.orOrn, space: 4 } }, indent: { left: 3500, right: 3500 }, children: [] }),
     new Paragraph({ bidirectional: true, alignment: AlignmentType.CENTER, spacing: { before: 100, after: 200 }, indent: { left: 2600, right: 2600 },
       shading: { type: ShadingType.CLEAR, color: "auto", fill: K.vertCouv }, children: runs(`العدد ${numeroCourt}`, { size: 30, bold: true, color: K.blanc }) }),
-    para(`الفترة من ${PERIODE}`, { size: 26, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 1900 }),
+    para(`الفترة من ${PERIODE_COURTE}`, { size: 26, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 1900 }),
     new Paragraph({ indent: { left: 2000, right: 2000 }, border: { top: { style: BorderStyle.SINGLE, size: 4, color: K.filet, space: 6 } }, children: [] }),
     para("إعداد:", { size: 18, color: K.gris, align: AlignmentType.CENTER, after: 60 }),
     para("محمد المشري الرباني", { size: 26, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 60 }),
@@ -200,10 +212,10 @@ function resume() {
   const iso = (d) => d.toISOString().slice(0, 10);
   const out = [
     tableau([L[1], L[0]], [
-      ident("الفترة المرجعية", `من ${PERIODE}`),
+      ident("الفترة المرجعية للرصد", `من ${PERIODE_COURTE}`),
       ident("تاريخ الإرسال", `يوم الجمعة ${dateLongue(iso(envoi))}`),
-      ident("الجهة المرسل إليها", "معالي وزير التحول الرقمي وعصرنة الإدارة وفريق الاتصال بالوزارة، مع نسخة إلى منسق خلية الاستشاريات الاتصالية"),
-      ident("الخطوة الموالية", `التقرير ${numeroCourt + 1} (يغطي الأسبوع: ${dateLongue(iso(suivant))} إلى ${dateLongue(iso(sf))})`),
+      ident("وجهة التقرير", "معالي وزير التحول الرقمي وعصرنة الإدارة وفريق الاتصال بالوزارة، مع نسخة إلى منسق خلية الاستشاريات الاتصالية"),
+      ident("الخطوة الموالية", `التقرير ${numeroCourt + 1} (يغطي الأسبوع: ${periodeCourte(iso(suivant), iso(sf))})`),
     ]),
     para("", { after: 120 }),
     bandeau("أولا: الملخص التنفيذي"),
@@ -254,7 +266,7 @@ function comparatif() {
     // Sous-ligne de l'Intérieur (décision du 23/12/2026) : activités des autorités locales, comprises dans ses couvertures
     if (n === 6) {
       const al = C.presse && C.presse.etat !== NAQ ? String(presse(6).autorites_locales || 0) : NAQ;
-      const s = ["", "منها أنشطة للسلطات المحلية (الإدارة الإقليمية والمنتخبون المحليون)", "", "", "", "", "", "", "", al, ""];
+      const s = ["", "منها أنشطة للسلطات المحلية (الإدارة الإقليمية والمنتخبون المحليون)", NA, NA, NA, NA, NA, NA, NA, al, NA];   // 1.17.0 : « لا ينطبق » (rapport 0005 envoyé)
       lignes.push({ cellules: s.map((x, i) => cellule(x, L[i], { size: 15, color: K.gris, align: i === 1 ? AlignmentType.RIGHT : AlignmentType.CENTER })) });
     }
   }
@@ -289,7 +301,7 @@ function carte(n) {
   const axe = (t, coul, k) => cellule(t, L[0], { fond: coul, color: K.blanc, bold: true, rowSpan: k, size: 17 });
   const vide = () => cellule("", L[0], { fond: K.fond2 });
   const ligne = (premiere, ind, val, sem = GM, cum = GM) => ({ cellules: [premiere, cellule(ind, L[1], { align: AlignmentType.RIGHT }), cellule(val, L[2]), cellule(sem, L[3]), cellule(cum, L[4])] }).cellules.filter(Boolean);
-  const ent = { entete: true, cellules: ["المحور", "المؤشر", "القيمة", "التغير الأسبوعي", "التغير التراكمي منذ 12/04"].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 17 })) };
+  const ent = { entete: true, cellules: ["المحور", "المؤشر", "القيمة", "التغير الأسبوعي", `التغير التراكمي منذ ${dateChiffres(DATE_BASE)}`].map((e, i) => cellule(e, L[i], { fond: K.marine, color: K.blanc, bold: true, size: 17 })) };
   // Variations calculées par calcul_rapport (C.variations) ; « غ.م » quand la valeur manque d'un côté
   const V = ((C.variations || {}).structures || {})[n] || {};
   const sem = (k) => (V[k] && V[k].sem) || GM, cum = (k) => (V[k] && V[k].cum) || GM;
@@ -338,7 +350,7 @@ function accessibiliteSites() {
     else if (a.ecartee) v = [String(n), NOMS[n], a.domaine, GM, GM, GM, GM, GM, GM];
     else if (!a.tests) v = [String(n), NOMS[n], a.domaine, "0", "غير مقيس", "غير مقيس", "-", "-", "-"];
     else {
-      const ex = a.certificat_expire ? a.certificat_expire.split("-").reverse().join("-")
+      const ex = a.certificat_expire ? dateChiffres(a.certificat_expire)
         : a.https === "absent" ? "لا HTTPS" : a.https === "invalide" ? "شهادة غير صالحة" : "-";
       const obs = a.redirection ? `يحيل إلى ${a.redirection.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}` : a.maintenance ? "صيانة" : a.accessibilite < SEUIL ? "أعطال" : a.accessibilite < 100 ? "انقطاع عابر" : "-";
       v = [String(n), NOMS[n], a.domaine, String(a.tests), pct(a.accessibilite), a.accessibilite_pointe == null ? "-" : pct(a.accessibilite_pointe),
@@ -385,7 +397,7 @@ function annexe() {
     "«غ.م»: يعني أن المعطى غير متاح أو أن القناة غير موجودة.",
     "التغير الأسبوعي: الفرق بين قيمة الأسبوع والقيمة المنشورة في التقرير السابق. والتغير التراكمي: الفرق مع قيمة أسبوع الأساس، من 04 إلى 10 دجمبر 2026، وهو أول أسبوع شمله الرصد بقنواته الثلاث، وقد أعيد احتسابها وفق قواعد الاحتساب الحالية؛ وتقارن التفاعلات النهائية بالقيم النهائية لذلك الأسبوع. ويُعبَّر عن تغير عدد المتابعين بالنسبة المئوية، وعن تغير نسبة إتاحة الموقع ووسيط نسبة التفاعل بالنقاط المئوية. ويشمل التغير التراكمي للتغطيات أثر تعديلات قواعد الاحتساب المبيَّنة في الأعداد السابقة.",
     "«لا منشورات»: يعني أن البحث لم يرصد أي منشور.",
-    "«لا ينطبق»: تعني أن المؤشر لا يخص السطر المعني (كما في أسطر الاجتماع الأسبوعي لمجلس الوزراء)، أو أن التغير لا يُحسب (كما في التفاعلات المؤقتة التي لا تكتمل إلا بعد ستة أيام من النشر).",
+    "«لا ينطبق»: تعني أن المؤشر لا يخص السطر المعني (كالاجتماع الأسبوعي لمجلس الوزراء)، أو أن التغير لا يُحسب (كالتفاعلات المؤقتة التي لا تكتمل إلا بعد ستة أيام من النشر).",
   ];
   const L = [1600, 6800, 2400];
   const feuille = [["التقرير 11", "قنوات يوتيوب المؤسسية، والملفات المؤسسية القطاعية على موسوعة ويكيبيديا الحرة", 10],

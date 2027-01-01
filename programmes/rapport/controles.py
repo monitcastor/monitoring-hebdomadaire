@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.4.0"  # 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
+VERSION = "1.5.0"  # 1.5.0 : règles du rapport 0005 envoyé (décisions du 2027/01/01) : dates en chiffres au format aaaa/mm/jj, écrites de gauche à droite ; « فاتح » pour le premier jour du mois ; année écrite une fois dans les périodes de la couverture et du tableau d'identification ; libellés d'identification ; « لا ينطبق » dans la sous-ligne des autorités locales ; tournures corrigées (« تم نشر منشور واحد »، « دون احتساب منشور واحد »، « منشورا على صفحة القطاع »، « فيما تم رصد مشاكل »، « كالاجتماع… »، « كالتفاعلات… ») ; 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -87,6 +87,35 @@ def main() -> int:
     ctl("phrases chiffrées du résumé présentes telles quelles", not absentes, ", ".join(absentes))
     absentes = [n for n, ph in (C.get("legendes") or {}).items() if ph and sans_marques(ordre_signe(ph)) not in doc]
     ctl("paragraphes chiffrés des fiches présents tels quels", not absentes, "fiches " + ", ".join(absentes))
+
+    # 1.5.0 (décisions du 2027/01/01, rapport 0005 envoyé)
+    tout = texte + " " + "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", entete))
+    dates_num = re.findall(r"(?<![\d/])\d+(?:/\d+)+(?![\d/])|(?<![\d-])\d+-\d+-\d+(?![\d-])", tout)
+    mauvaises = [d for d in dates_num if not re.fullmatch(r"\d{4}/\d{2}/\d{2}", d)]
+    ctl("dates en chiffres au format aaaa/mm/jj", not mauvaises, "، ".join(sorted(set(mauvaises))[:5]))
+    inversables = []
+    for r in re.findall(r"<w:r>.*?</w:r>|<w:r [^>]*>.*?</w:r>", xml + entete, re.S):
+        t = "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", r))
+        if re.search(r"\d{4}/\d{2}/\d{2}", t) and (re.search(r"<w:rtl/>|<w:rtl w:val=\"(?:1|true)\"/>", r) or re.search(r"[^\d/]", t.strip())):
+            inversables.append(t)
+    ctl("dates aaaa/mm/jj écrites seules, de gauche à droite (Word ne les inverse pas)", not inversables, "، ".join(inversables[:3]))
+    MOIS = "يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغشت|سبتمبر|أكتوبر|نوفمبر|دجمبر"
+    ctl("« فاتح » pour le premier jour du mois", not re.search(rf"(?<![\d.,])0?1 (?:{MOIS})", tout))
+    ctl("libellés d'identification « الفترة المرجعية للرصد » et « وجهة التقرير »",
+        "الفترة المرجعية للرصد" in texte and "وجهة التقرير" in texte and "الجهة المرسل إليها" not in texte)
+    sem = C.get("semaine") or {}
+    if sem.get("debut", "")[:4] and sem.get("debut", "")[:4] == sem.get("fin", "")[:4]:
+        an = sem["debut"][:4]
+        periodes = [p for p in paragraphes if re.match(r"\s*(?:الفترة من|من) ", p) and "إلى" in p and len(p) < 60]
+        ctl("année écrite une fois dans les périodes de la couverture et de l'identification",
+            len(periodes) >= 2 and all(p.count(an) == 1 for p in periodes), " | ".join(periodes[:3]))
+    fautes = [f for f in ("تم نشر منشورا", "احتساب منشورا واحدا", "منشورا واحدا على صفحة القطاع", "رُصدت مشاكل",
+                          "كما في أسطر الاجتماع", "كما في التفاعلات") if f in texte]
+    ctl("tournures du rapport 0005 envoyé", not fautes, "، ".join(fautes))
+    ligne_al = next((r for r in re.findall(r"<w:tr[ >].*?</w:tr>", xml, re.S) if "منها أنشطة للسلطات المحلية" in r), None)
+    if ligne_al:
+        cases = ["".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", c)).strip() for c in re.findall(r"<w:tc>.*?</w:tc>", ligne_al, re.S)]
+        ctl("« لا ينطبق » dans la sous-ligne des autorités locales", all(cases[1:]), f"{cases.count('') - 1} case(s) vide(s)")
 
     # Avis (sans effet sur le résultat) : même moule de phrase repris dans beaucoup de fiches. Les chiffres
     # sont neutralisés pour comparer les moules ; la phrase imposée « لم تُرصد معطيات كافية » est exclue.

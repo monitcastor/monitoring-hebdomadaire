@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.15.0"  # 1.15.0 : phrases alignées sur le rapport 0004 validé (activités communes, fiches) ; seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.16.0"  # 1.16.0 : phrases alignées sur le rapport 0005 envoyé (décisions du 2027/01/01) : « فيما تم رصد مشاكل » (puce des sites) ; « تم نشر منشور واحد » (nom au génitif après le nom verbal) ; « منشورا على صفحة القطاع تعذر قياسه » sans « واحدا » ; 1.15.0 : phrases alignées sur le rapport 0004 validé (activités communes, fiches) ; seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SEUIL_ACCES = 98.0   # décision du 25/12/2026 : un site n'a un « problème d'accès » que sous 98 % (sur 168 heures : 4 heures d'échec ou plus)
@@ -276,7 +276,7 @@ def phrases_resume(r: dict) -> dict:
     hors_gov = [n for n, a in acc.items() if not str(a.get("domaine", "")).endswith("gov.mr")]
     s += (f" ولا يملك {quantite(len(sans_site), 'قطاع')} موقعا إلكترونيا مؤسسيا، "
           f"ويقع {quantite(len(hors_gov), 'موقع')} خارج النطاق الحكومي gov.mr")
-    s += (f"، فيما رُصدت مشاكل تتعلق بالوصول إلى {quantite(len(pb), 'موقع', objet=True)}." if pb else ".")
+    s += (f"، فيما تم رصد مشاكل تتعلق بالوصول إلى {quantite(len(pb), 'موقع', objet=True)}." if pb else ".")
     p["sites"] = s
     p["publications_sites"] = ""          # fondu dans la phrase « المواقع الإلكترونية » ci-dessus
     pr = r["presse"]
@@ -390,7 +390,7 @@ def legende(r: dict, n: int) -> str:
                 phrases.append(f"لم يتضمن الموقع الإلكتروني للقطاع أي منشور جديد. و{pr}.")
             s = None
         elif n % 3 == 0 and phrases:
-            s = f"وعلى الموقع الإلكتروني للقطاع، تم نشر {quantite(k, 'منشور', objet=True)} {periode}"
+            s = f"وعلى الموقع الإلكتروني للقطاع، تم نشر {quantite(k, 'منشور', objet=k != 1)} {periode}"   # 1.16.0 : « منشور واحد » au génitif
         else:
             s = lien(f"نشر الموقع الإلكتروني للقطاع {quantite(k, 'منشور', objet=True)} {periode}")
         if s is not None:
@@ -402,7 +402,7 @@ def legende(r: dict, n: int) -> str:
     if e and e.get("publications_precedent") and e.get("interactions_precedent") is not None:
         manque = e["publications_precedent"] - (e.get("publications_precedent_mesurees") or 0)
         if manque > 0:                              # décision du 25/12/2026 : la valeur nominale le signale
-            phrases.append(f"ولا تشمل القيمة النهائية لتفاعلات الأسبوع السابق {quantite(manque, 'منشور', objet=True)} على صفحة القطاع "
+            phrases.append(f"ولا تشمل القيمة النهائية لتفاعلات الأسبوع السابق {'منشورا' if manque == 1 else quantite(manque, 'منشور', objet=True)} على صفحة القطاع "
                            + ("تعذر قياسه بعد ستة أيام من نشره." if manque == 1 else "تعذر قياسهما بعد ستة أيام من نشرهما." if manque == 2
                               else "تعذر قياسها بعد ستة أيام من نشرها."))
     return " ".join(phrases)
