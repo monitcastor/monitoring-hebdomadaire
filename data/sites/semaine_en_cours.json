@@ -1,6 +1,6 @@
 {
  "programme": "calcul_sites v1.4.0",
- "calcule_le": "2027-01-01 11:57:58",
+ "calcule_le": "2027-01-01 12:54:10",
  "semaine": {
   "debut": "2027-01-01 00:00:00",
   "fin": "2027-01-08 00:00:00"
@@ -188,12 +188,16 @@
   },
   "20": {
    "domaine": "peches.gov.mr",
-   "publications": 0,
+   "publications": 10,
    "dont_bilingues": 0,
    "arabe_seul": 0,
-   "francais_seul": 0,
-   "jours_publication": [],
-   "precision": {},
+   "francais_seul": 10,
+   "jours_publication": [
+    "2027-01-01"
+   ],
+   "precision": {
+    "première détection (à 1 heure près)": 10
+   },
    "douteux": 0
   },
   "21": {
@@ -310,11 +314,112 @@
  "douteux": [],
  "ecartees": {
   "déjà comptée dans un autre rapport": 0,
-  "menu ou page permanente": 77,
+  "menu ou page permanente": 92,
   "amorce sans date du site": 212,
   "autre domaine": 10,
   "doublon (même titre, même jour)": 0,
   "hors semaine": 464
  },
- "detail": []
+ "detail": [
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{calculator.emiAttr.href}}",
+   "titre": "{{calculator.emiAttr.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{upgrade.learnMoreCta.href}}",
+   "titre": "{{upgrade.learnMoreCta.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{offerFinance.learnMoreCta.href}}",
+   "titre": "{{offerFinance.learnMoreCta.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{galaxyForever.learnMoreCta.href}}",
+   "titre": "{{galaxyForever.learnMoreCta.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{tradeIn.learnMoreCta.href}}",
+   "titre": "{{tradeIn.learnMoreCta.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{tradeIn.yesAttr.href}}",
+   "titre": "{{tradeIn.yesAttr.text}} {{tradeIn.yesAttr.subText}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{newAssuredBuyBack.learnMoreCta.href}}",
+   "titre": "{{newAssuredBuyBack.learnMoreCta.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{care.learnMoreCta.href}}",
+   "titre": "{{care.learnMoreCta.text}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{warrantyVd.learnMoreCta.learnMoreHref}}",
+   "titre": "{{warrantyVd.learnMoreCta.learnMoreText}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  },
+  {
+   "n": 20,
+   "url": "https://peches.gov.mr/{{message.item.linkUrl}}",
+   "titre": "{{message.item.linkText}}",
+   "date": "2027-01-01 12:53:09",
+   "precision": "première détection (à 1 heure près)",
+   "langue": "fr",
+   "paire": null,
+   "preuve_paire": null
+  }
+ ]
 }
