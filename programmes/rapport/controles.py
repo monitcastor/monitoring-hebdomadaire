@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.5.0"  # 1.5.0 : règles du rapport 0005 envoyé (décisions du 2027/01/01) : dates en chiffres au format aaaa/mm/jj, écrites de gauche à droite ; « فاتح » pour le premier jour du mois ; année écrite une fois dans les périodes de la couverture et du tableau d'identification ; libellés d'identification ; « لا ينطبق » dans la sous-ligne des autorités locales ; tournures corrigées (« تم نشر منشور واحد »، « دون احتساب منشور واحد »، « منشورا على صفحة القطاع »، « فيما تم رصد مشاكل »، « كالاجتماع… »، « كالتفاعلات… ») ; 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
+VERSION = "1.6.0"  # 1.6.0 : année écrite une fois dans toute période dont les deux dates sont de la même année, en-tête des pages compris (décision du 2027/01/01) ; 1.5.0 : règles du rapport 0005 envoyé (décisions du 2027/01/01) : dates en chiffres au format aaaa/mm/jj, écrites de gauche à droite ; « فاتح » pour le premier jour du mois ; année écrite une fois dans les périodes de la couverture et du tableau d'identification ; libellés d'identification ; « لا ينطبق » dans la sous-ligne des autorités locales ; tournures corrigées (« تم نشر منشور واحد »، « دون احتساب منشور واحد »، « منشورا على صفحة القطاع »، « فيما تم رصد مشاكل »، « كالاجتماع… »، « كالتفاعلات… ») ; 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -103,12 +103,10 @@ def main() -> int:
     ctl("« فاتح » pour le premier jour du mois", not re.search(rf"(?<![\d.,])0?1 (?:{MOIS})", tout))
     ctl("libellés d'identification « الفترة المرجعية للرصد » et « وجهة التقرير »",
         "الفترة المرجعية للرصد" in texte and "وجهة التقرير" in texte and "الجهة المرسل إليها" not in texte)
-    sem = C.get("semaine") or {}
-    if sem.get("debut", "")[:4] and sem.get("debut", "")[:4] == sem.get("fin", "")[:4]:
-        an = sem["debut"][:4]
-        periodes = [p for p in paragraphes if re.match(r"\s*(?:الفترة من|من) ", p) and "إلى" in p and len(p) < 60]
-        ctl("année écrite une fois dans les périodes de la couverture et de l'identification",
-            len(periodes) >= 2 and all(p.count(an) == 1 for p in periodes), " | ".join(periodes[:3]))
+    jour = rf"(?:\d{{1,2}}|فاتح) (?:{MOIS})"
+    doubles = [m.group(0) for m in re.finditer(rf"{jour} (\d{{4}}) إلى {jour} (\d{{4}})", tout) if m.group(1) == m.group(2)]
+    ctl("année écrite une fois dans les périodes d'une même année (tout le document, en-tête compris)", not doubles,
+        "، ".join(sorted(set(doubles))[:3]))
     fautes = [f for f in ("تم نشر منشورا", "احتساب منشورا واحدا", "منشورا واحدا على صفحة القطاع", "رُصدت مشاكل",
                           "كما في أسطر الاجتماع", "كما في التفاعلات") if f in texte]
     ctl("tournures du rapport 0005 envoyé", not fautes, "، ".join(fautes))

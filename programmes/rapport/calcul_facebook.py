@@ -44,11 +44,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.3.3"  # 1.3.3 : « دون احتساب منشور واحد » (nom au génitif après le nom verbal, même règle que « تم نشر منشور واحد », décision du 2027/01/01) ; 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
+VERSION = "1.3.4"  # 1.3.4 (décisions du 2027/01/01) : registre des doublons confirmés (Referentiel/doublons_facebook.json), dont les deux adresses sont fusionnées ; identifiant du média ("ident_media" des captures : photo, vidéo, reel) reconnu comme identité de la publication, sauf pour un partage ; doublons probables signalés ("doublons_probables"), sans fusion ; 1.3.3 : « دون احتساب منشور واحد » (nom au génitif après le nom verbal, même règle que « تم نشر منشور واحد », décision du 2027/01/01) ; 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
 NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
 SIX_JOURS = timedelta(hours=144)
+FMT_MIN = "%Y-%m-%dT%H:%MZ"
 SEMAINE_1 = "2026-11-27"                    # semaine du rapport 1, relevée par la chaîne précédente
 REPLI_APRES_CLOTURE = timedelta(hours=6)    # mesure provisoire de repli : relevé pris avant F + 6 h
 ESPACES = "  "
@@ -187,6 +188,7 @@ class Publications:
         self.par_url: dict[str, dict] = {}
         self.par_num: dict[tuple, dict] = {}
         self.par_minute: dict[tuple, list] = {}
+        self.par_media: dict[tuple, dict] = {}      # 1.3.4 : (page, identifiant du média) -> publication
 
     @classmethod
     def compatible(cls, p: dict, num: str | None, fmt: str | None, url: str | None = None,
@@ -202,9 +204,11 @@ class Publications:
         return True
 
     def trouver(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None,
-                capture: str | None = None, lu: datetime | None = None) -> dict | None:
+                capture: str | None = None, lu: datetime | None = None, media: str | None = None) -> dict | None:
         if url and url in self.par_url:
             return self.par_url[url]
+        if media and (page, media) in self.par_media:
+            return self.par_media[(page, media)]
         num = ident_num(url)
         if num and (page, num) in self.par_num:
             return self.par_num[(page, num)]
@@ -215,8 +219,8 @@ class Publications:
         return None
 
     def ajouter(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None,
-                capture: str | None = None, lu: datetime | None = None) -> dict:
-        p = self.trouver(page, url, date_post, precision, fmt, capture, lu)
+                capture: str | None = None, lu: datetime | None = None, media: str | None = None) -> dict:
+        p = self.trouver(page, url, date_post, precision, fmt, capture, lu, media)
         if p is None:
             p = {"page": page, "urls": set(), "nums": set(), "date_post": None, "precision": None, "lectures": [],
                  "format": None, "langue": None, "disparu": False, "a_verifier": False, "source": set(), "lus": []}
@@ -230,6 +234,8 @@ class Publications:
             if num:
                 p["nums"].add(num)
                 self.par_num[(page, num)] = p
+        if media:
+            self.par_media[(page, media)] = p
         if fmt and not p["format"]:
             p["format"] = fmt
         if date_post and (p["date_post"] is None or (precision == "minute" and p["precision"] != "minute")):
@@ -239,6 +245,29 @@ class Publications:
             if p not in lst:
                 lst.append(p)
         return p
+
+
+def fusionner(P: "Publications", garder: dict, ecarter: dict) -> None:
+    """1.3.4 : réunit deux publications reconnues comme une seule (registre des doublons) ; la première garde sa date."""
+    garder["lectures"] += ecarter["lectures"]
+    garder["lus"] += ecarter["lus"]
+    garder["urls"] |= ecarter["urls"]
+    garder["nums"] |= ecarter["nums"]
+    garder["a_verifier"] |= ecarter["a_verifier"]
+    garder["disparu"] = garder["disparu"] and ecarter["disparu"]
+    garder["source"] |= ecarter["source"]
+    for u in ecarter["urls"]:
+        P.par_url[u] = garder
+    for k, v in list(P.par_num.items()) + list(P.par_media.items()):
+        if v is ecarter:
+            (P.par_num if k in P.par_num else P.par_media)[k] = garder
+    P.pubs.remove(ecarter)
+
+
+def media_de(l: dict) -> str | None:
+    """Identifiant du média relevé par la capture (photo, vidéo, reel), jamais pour un partage."""
+    m = str(l.get("ident_media") or "").strip()
+    return m if re.fullmatch(r"\d{6,}", m) and (l.get("format") or "") != "partage" else None
 
 
 def compteurs(l: dict) -> tuple[int, int, int] | None:
@@ -291,7 +320,7 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
         page = int(l.get("page") or l.get("dept") or 0)
         p = P.ajouter(page, l.get("post_url"), iso(l.get("date_post")), l.get("precision"),
                       l.get("format") if l.get("role") == "enregistrement" else None,
-                      l.get("capture"), iso(l.get("date_iso")))
+                      l.get("capture"), iso(l.get("date_iso")), media_de(l))
         p["source"].add("captures")
         p["a_verifier"] |= bool(l.get("a_verifier"))
         role = l.get("role")
@@ -310,6 +339,17 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
             controles["lectures_remplacees"] += 1
             continue
         p["lectures"].append({"lu": lu, "inter": sum(c), "c": c, "capture": l.get("capture"), "semaine_capture": l.get("semaine_capture")})
+
+    # 1.3.4 : doublons confirmés par l'utilisateur (même publication relevée sous deux adresses)
+    fdoub = dossier / "Referentiel" / "doublons_facebook.json"
+    if fdoub.exists():
+        for d in json.loads(fdoub.read_text(encoding="utf-8")).get("doublons", []):
+            if d.get("registre", "structures") != registre:
+                continue
+            a, b = P.par_url.get(d.get("garder")), P.par_url.get(d.get("ecarter"))
+            if a is not None and b is not None and a is not b:
+                fusionner(P, a, b)
+                controles["doublons_fusionnes"] = controles.get("doublons_fusionnes", 0) + 1
 
     # Semaine 1 : la liste des publications vient du relevé transmis par l'utilisateur (ses mesures ne sont pas reprises)
     if legs_s1:
@@ -476,6 +516,27 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
                 T["abonnes_paires"] += a
                 T["abonnes_prec_paires"] += a_prec
 
+    # 1.3.4 : doublons probables, signalés sans fusion (l'utilisateur confirme et les inscrit au registre) : même page,
+    # publiées dans la semaine ou la précédente à moins de 4 jours d'écart, jamais lues par une même capture, avec deux lectures à moins de 72 h
+    # d'intervalle qui donnent le même nombre de partages (3 au moins) et des réactions à 10 % près
+    probables = []
+    fen = [q for q in P.pubs if q["date_post"] and debut - timedelta(days=7) <= q["date_post"] < fin and q["lectures"]]
+    for i, a_ in enumerate(fen):
+        for b_ in fen[i + 1:]:
+            if a_["page"] != b_["page"]:
+                continue
+            if abs(a_["date_post"] - b_["date_post"]) > timedelta(days=4):
+                continue
+            if any(x["capture"] == y["capture"] and abs(x["lu"] - y["lu"]) < timedelta(hours=12)
+                   for x in a_["lectures"] for y in b_["lectures"]):
+                continue                    # lues au cours d'une même capture : deux publications distinctes
+            proche = any(abs(x["lu"] - y["lu"]) <= timedelta(hours=72) and x["c"][2] == y["c"][2] >= 3
+                         and abs(x["c"][0] - y["c"][0]) <= max(2, 0.1 * max(x["c"][0], y["c"][0]))
+                         for x in a_["lectures"] for y in b_["lectures"])
+            if proche:
+                probables.append({"page": a_["page"], "adresses": [sorted(a_["urls"])[0], sorted(b_["urls"])[0]],
+                                  "dates": [a_["date_post"].strftime(FMT_MIN), b_["date_post"].strftime(FMT_MIN)]})
+
     return {
         "etat": "ok" if temoin else "partielle",
         "programme": f"calcul_facebook v{VERSION}",
@@ -484,6 +545,7 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
         "pages": len(numeros),
         "totaux": T,
         "controles": controles,
+        "doublons_probables": probables,
         "structures": struct,
     }
 

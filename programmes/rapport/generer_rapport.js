@@ -18,7 +18,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType, FrameAnchorType,
 } = require("docx");
 
-const VERSION = "1.17.0";  // 1.17.0 : alignement sur le rapport 0005 envoyé (décisions du 2027/01/01) : identification « الفترة المرجعية للرصد » et « وجهة التقرير » ; premier jour du mois « فاتح » ; année écrite une seule fois quand les deux dates d'une période sont de la même année (couverture et tableau d'identification) ; dates en chiffres au format aaaa/mm/jj, écrites dans une portion de gauche à droite pour que Word ne les inverse pas (couverture, en-tête des fiches « منذ 2026/12/04 », certificats des sites) ; « لا ينطبق » dans les cases vides de la sous-ligne des autorités locales ; annexe « (كالاجتماع…) » et « (كالتفاعلات…) » ; 1.16.0 : textes fixes alignés sur le rapport 0004 validé (titre de couverture en deux lignes, identification, notes du tableau comparatif, tableau des activités communes, notes des sites, annexe) ; seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
+const VERSION = "1.18.0";  // 1.18.0 : année écrite une seule fois dans toute période dont les deux dates sont de la même année, partout dans le document : en-tête des pages et phrase du résumé comprises (décision du 2027/01/01) ; 1.17.0 : alignement sur le rapport 0005 envoyé (décisions du 2027/01/01) : identification « الفترة المرجعية للرصد » et « وجهة التقرير » ; premier jour du mois « فاتح » ; année écrite une seule fois quand les deux dates d'une période sont de la même année (couverture et tableau d'identification) ; dates en chiffres au format aaaa/mm/jj, écrites dans une portion de gauche à droite pour que Word ne les inverse pas (couverture, en-tête des fiches « منذ 2026/12/04 », certificats des sites) ; « لا ينطبق » dans les cases vides de la sous-ligne des autorités locales ; annexe « (كالاجتماع…) » et « (كالتفاعلات…) » ; 1.16.0 : textes fixes alignés sur le rapport 0004 validé (titre de couverture en deux lignes, identification, notes du tableau comparatif, tableau des activités communes, notes des sites, annexe) ; seuil d'accès (98 %) expliqué dans la partie رابعا, « انقطاع عابر » sous ce seuil ; introduction de la partie رابعا reformulée ; note des autorités locales élargie (conseils régionaux, structures locales) ; 1.15.0 : ligne du Conseil des ministres du tableau comparatif, « لا ينطبق » au lieu de « غ.م » ; 1.14.0 : fiches, colonne « التغير التراكمي منذ 12/04 » (base unique, semaine du 04/12), variations des abonnés, des jours sans publication et des interactions définitives, « لا ينطبق » pour les interactions provisoires, ligne « التجاوب » retirée ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » sous la ligne de l'Intérieur du tableau comparatif ; 1.12.0 : site aux mesures écartées affiché « غ.م » partout (1.11.0 : « غ.م » pour les publications d'un site jamais joignable)
 const [, , fCalc, fTextes, fEntete, fSortie, option] = process.argv;
 const ESSAI = option === "--essai";   // répétition : mention « نسخة تجريبية » sur chaque page
 const C = JSON.parse(fs.readFileSync(fCalc, "utf8"));
@@ -57,8 +57,7 @@ const debut = C.semaine.debut, fin = C.semaine.fin;
 const envoi = (() => { const d = dt(fin); d.setUTCDate(d.getUTCDate() + 1); return d; })();
 const dateEnvoi = dateChiffres(envoi.toISOString());
 const numeroCourt = parseInt(C.numero, 10);
-const PERIODE = `${dateLongue(debut)} إلى ${dateLongue(fin)}`;
-const PERIODE_COURTE = periodeCourte(debut, fin);   // couverture et tableau d'identification
+const PERIODE = periodeCourte(debut, fin);   // année écrite une fois si les deux dates sont de la même année (partout, décision du 2027/01/01)
 
 // ----------------------------------------------------------------- texte arabe / latin
 // Découpe une chaîne en passages arabes (rtl, Louguiya) et latins (ltr, LouguiyaFR).
@@ -196,7 +195,7 @@ function pageGarde() {
       border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: K.orOrn, space: 4 } }, indent: { left: 3500, right: 3500 }, children: [] }),
     new Paragraph({ bidirectional: true, alignment: AlignmentType.CENTER, spacing: { before: 100, after: 200 }, indent: { left: 2600, right: 2600 },
       shading: { type: ShadingType.CLEAR, color: "auto", fill: K.vertCouv }, children: runs(`العدد ${numeroCourt}`, { size: 30, bold: true, color: K.blanc }) }),
-    para(`الفترة من ${PERIODE_COURTE}`, { size: 26, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 1900 }),
+    para(`الفترة من ${PERIODE}`, { size: 26, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 1900 }),
     new Paragraph({ indent: { left: 2000, right: 2000 }, border: { top: { style: BorderStyle.SINGLE, size: 4, color: K.filet, space: 6 } }, children: [] }),
     para("إعداد:", { size: 18, color: K.gris, align: AlignmentType.CENTER, after: 60 }),
     para("محمد المشري الرباني", { size: 26, bold: true, color: K.titre, align: AlignmentType.CENTER, after: 60 }),
@@ -212,7 +211,7 @@ function resume() {
   const iso = (d) => d.toISOString().slice(0, 10);
   const out = [
     tableau([L[1], L[0]], [
-      ident("الفترة المرجعية للرصد", `من ${PERIODE_COURTE}`),
+      ident("الفترة المرجعية للرصد", `من ${PERIODE}`),
       ident("تاريخ الإرسال", `يوم الجمعة ${dateLongue(iso(envoi))}`),
       ident("وجهة التقرير", "معالي وزير التحول الرقمي وعصرنة الإدارة وفريق الاتصال بالوزارة، مع نسخة إلى منسق خلية الاستشاريات الاتصالية"),
       ident("الخطوة الموالية", `التقرير ${numeroCourt + 1} (يغطي الأسبوع: ${periodeCourte(iso(suivant), iso(sf))})`),
