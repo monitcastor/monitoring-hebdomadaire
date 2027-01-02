@@ -1,6 +1,6 @@
 # Publications des sites — semaine du 01/01/2027 au 07/01/2027
 
-*Calcul du 02/01/2027 à 08:54 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
+*Calcul du 02/01/2027 à 09:00 (heure de Nouakchott), programme calcul_sites v1.4.0. Un article publié en arabe et en français compte pour une publication.*
 
 | N° | Site | Publications | dont bilingues | Jours avec publication | Cas douteux |
 |---|---|---|---|---|---|
