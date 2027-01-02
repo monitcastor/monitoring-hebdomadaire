@@ -13,7 +13,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.6.0"  # 1.6.0 : année écrite une fois dans toute période dont les deux dates sont de la même année, en-tête des pages compris (décision du 2027/01/01) ; 1.5.0 : règles du rapport 0005 envoyé (décisions du 2027/01/01) : dates en chiffres au format aaaa/mm/jj, écrites de gauche à droite ; « فاتح » pour le premier jour du mois ; année écrite une fois dans les périodes de la couverture et du tableau d'identification ; libellés d'identification ; « لا ينطبق » dans la sous-ligne des autorités locales ; tournures corrigées (« تم نشر منشور واحد »، « دون احتساب منشور واحد »، « منشورا على صفحة القطاع »، « فيما تم رصد مشاكل »، « كالاجتماع… »، « كالتفاعلات… ») ; 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
+VERSION = "1.7.0"  # 1.7.0 : sous-ligne « منها اجتماعات للجان وزارية » vérifiée (présence, « لا ينطبق », nombre égal aux calculs) (décision du 2027/01/02) ; 1.6.0 : année écrite une fois dans toute période dont les deux dates sont de la même année, en-tête des pages compris (décision du 2027/01/01) ; 1.5.0 : règles du rapport 0005 envoyé (décisions du 2027/01/01) : dates en chiffres au format aaaa/mm/jj, écrites de gauche à droite ; « فاتح » pour le premier jour du mois ; année écrite une fois dans les périodes de la couverture et du tableau d'identification ; libellés d'identification ; « لا ينطبق » dans la sous-ligne des autorités locales ; tournures corrigées (« تم نشر منشور واحد »، « دون احتساب منشور واحد »، « منشورا على صفحة القطاع »، « فيما تم رصد مشاكل »، « كالاجتماع… »، « كالتفاعلات… ») ; 1.4.0 : « مقابل » autorisé (décision du 25/12/2026) ; contrôles des chiffres (totaux = sommes ; phrases chiffrées et paragraphes des fiches présents tels quels dans le document)
 POLICES = {"Louguiya", "LouguiyaFR"}
 APPRECIATION = ["ارتفاع", "انخفاض", "تراجع", "تحسن", "ضعف", "قوة", "ملحوظ", "لافت", "ممتاز", "استقرار",
                 "أفضل", "أسوأ", "مميز", "متميز", "جيد", "سيئ", "ضعيف", "قوي", "كبير", "هام", "مهم"]
@@ -114,6 +114,16 @@ def main() -> int:
     if ligne_al:
         cases = ["".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", c)).strip() for c in re.findall(r"<w:tc>.*?</w:tc>", ligne_al, re.S)]
         ctl("« لا ينطبق » dans la sous-ligne des autorités locales", all(cases[1:]), f"{cases.count('') - 1} case(s) vide(s)")
+    ligne_cm = next((r for r in re.findall(r"<w:tr[ >].*?</w:tr>", xml, re.S) if "منها اجتماعات للجان وزارية" in r), None)
+    ctl("sous-ligne « منها اجتماعات للجان وزارية » sous la ligne du Premier Ministère", ligne_cm is not None)
+    if ligne_cm:
+        cases = ["".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", c)).strip() for c in re.findall(r"<w:tc>.*?</w:tc>", ligne_cm, re.S)]
+        ctl("« لا ينطبق » dans la sous-ligne des comités interministériels", all(cases[1:]), f"{cases.count('') - 1} case(s) vide(s)")
+        p1 = (C.get("presse") or {}).get("structures", {}).get("1") or {}
+        if (C.get("presse") or {}).get("etat") != "ناقصة" and "comites_ministeriels" in p1:
+            att = p1["comites_ministeriels"]
+            ctl("sous-ligne des comités interministériels = calculs, au plus les couvertures de la Primature",
+                str(att) in cases and att <= p1.get("couvertures", 0), f"attendu {att}")
 
     # Avis (sans effet sur le résultat) : même moule de phrase repris dans beaucoup de fiches. Les chiffres
     # sont neutralisés pour comparer les moules ; la phrase imposée « لم تُرصد معطيات كافية » est exclue.

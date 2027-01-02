@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from accords import controle_chiffres, decimal, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 import calcul_facebook  # noqa: E402
 
-VERSION = "1.16.0"  # 1.16.0 : phrases alignées sur le rapport 0005 envoyé (décisions du 2027/01/01) : « فيما تم رصد مشاكل » (puce des sites) ; « تم نشر منشور واحد » (nom au génitif après le nom verbal) ; « منشورا على صفحة القطاع تعذر قياسه » sans « واحدا » ; 1.15.0 : phrases alignées sur le rapport 0004 validé (activités communes, fiches) ; seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
+VERSION = "1.17.0"  # 1.17.0 : couvertures des réunions présidées par le Premier ministre avec au moins un ministre (lignes "comite_ministeriel" de la Primature) comptées à part, pour la sous-ligne « منها اجتماعات للجان وزارية » (décision du 2027/01/02) ; 1.16.0 : phrases alignées sur le rapport 0005 envoyé (décisions du 2027/01/01) : « فيما تم رصد مشاكل » (puce des sites) ; « تم نشر منشور واحد » (nom au génitif après le nom verbal) ; « منشورا على صفحة القطاع تعذر قياسه » sans « واحدا » ; 1.15.0 : phrases alignées sur le rapport 0004 validé (activités communes, fiches) ; seuil des problèmes d'accès aux sites, taux d'accès inférieur à 98 % (décision du 25/12/2026) ; tournures variées des fiches sans publication sur le site ; doublon d'un même journal reconnu à la ponctuation près ; zéro arrondi sans signe (accords.pourcent) ; fiche : publications de la semaine précédente sans mesure définitive signalées ; sites absents et hors gov.mr déduits de la liste des sites ; 1.14.0 : variations des fiches sur une base unique, la semaine du 04/12 (rapport 0002) : abonnés, jours sans publication, interactions définitives et leur médiane ajoutés ; 1.13.0 : sous-ligne « منها أنشطة للسلطات المحلية » (lignes portant "autorite_locale", décision du 23/12/2026) ; 1.12.0 : mesures d'accès écartées (Referentiel/mesures_sites_ecartees.json) et heures d'incident de l'outil (DNS) écartées ; 1.11.0 : publications d'un site jamais joignable inconnues
 FMT = "%Y-%m-%d %H:%M:%S"
 HEURES_POINTE = {10, 20}
 SEUIL_ACCES = 98.0   # décision du 25/12/2026 : un site n'a un « problème d'accès » que sous 98 % (sur 168 heures : 4 heures d'échec ou plus)
@@ -61,9 +61,12 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
     - le total de la semaine compte chaque article une seule fois, même s'il concerne plusieurs départements ;
     - les couvertures propres portant "autorite_locale" (activités des walis, hakems, chefs d'arrondissement et
       maires, rattachées à l'Intérieur depuis le 23/12/2026) sont aussi comptées à part (« autorites_locales »),
-      sous-ensemble des couvertures, jamais ajouté à elles."""
+      sous-ensemble des couvertures, jamais ajouté à elles ;
+    - les couvertures propres de la Primature (département 1) portant "comite_ministeriel" (réunions présidées
+      par le Premier ministre avec au moins un ministre, décision du 2027/01/02) sont aussi comptées à part
+      (« comites_ministeriels »), sous-ensemble des couvertures, jamais ajouté à elles."""
     f = dossier / "Donnees" / "Presse" / "collecte_rimnow.jsonl"
-    res = {n: {"couvertures": 0, "communes": 0, "autorites_locales": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
+    res = {n: {"couvertures": 0, "communes": 0, "autorites_locales": 0, "comites_ministeriels": 0, "ar": 0, "fr": 0, "activites": []} for n in range(1, 33)}
     if not f.exists():
         return {"etat": NAQ, "structures": res, "articles": 0, "articles_communs": 0, "activites": [], "conseil": None}
     registre = {}
@@ -105,6 +108,8 @@ def presse(dossier: Path, debut: datetime, fin: datetime) -> dict:
         r["ar" if d.get("langue") == "ar" else "fr"] += 1
         if d.get("autorite_locale"):  # activités des walis, hakems, chefs d'arrondissement et maires (décision du 23/12/2026)
             r["autorites_locales"] += 1
+        if d.get("comite_ministeriel") and int(d["dept"]) == 1:  # réunions présidées par le Premier ministre avec des ministres (décision du 2027/01/02)
+            r["comites_ministeriels"] += 1
     activites, hors_registre = [], []
     for ac, arts in arts_ac.items():
         info = registre.get(ac)
