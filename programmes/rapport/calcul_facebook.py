@@ -37,6 +37,7 @@ import re
 import statistics
 import sys
 import unicodedata
+import urllib.parse as URLP
 from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -44,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from accords import forme, milliers, nombre_nom, pourcent, quantite  # noqa: E402
 
-VERSION = "1.3.4"  # 1.3.4 (décisions du 2027/01/01) : registre des doublons confirmés (Referentiel/doublons_facebook.json), dont les deux adresses sont fusionnées ; identifiant du média ("ident_media" des captures : photo, vidéo, reel) reconnu comme identité de la publication, sauf pour un partage ; doublons probables signalés ("doublons_probables"), sans fusion ; 1.3.3 : « دون احتساب منشور واحد » (nom au génitif après le nom verbal, même règle que « تم نشر منشور واحد », décision du 2027/01/01) ; 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
+VERSION = "1.3.5"  # 1.3.5 (décisions du 2027/01/02) : adresse de la publication d'origine d'un partage ("ident_partage" des captures) reconnue comme identité, quel que soit le format noté ; identifiant du média et adresse d'origine ne réunissent que deux publications datées à moins de 2 jours d'intervalle (une photo reprise plus tard dans une nouvelle publication reste une autre publication) ; 1.3.4 (décisions du 2027/01/01) : registre des doublons confirmés (Referentiel/doublons_facebook.json), dont les deux adresses sont fusionnées ; identifiant du média ("ident_media" des captures : photo, vidéo, reel) reconnu comme identité de la publication, sauf pour un partage ; doublons probables signalés ("doublons_probables"), sans fusion ; 1.3.3 : « دون احتساب منشور واحد » (nom au génitif après le nom verbal, même règle que « تم نشر منشور واحد », décision du 2027/01/01) ; 1.3.2 : « مقابل » dans la puce « الجمهور » ; puce « التفاعل » alignée sur le rapport 0004 validé (25/12/2026), accord du duel ; 1.3.1 : zéro arrondi sans signe (accords.pourcent) ; 1.3.0 : total définitif des interactions de la semaine précédente dans la puce « التفاعل » du résumé
 NOMS_0001 = json.loads((Path(__file__).parent / "noms_rapport_0001.json").read_text(encoding="utf-8"))["structures"]
 NAQ = "ناقصة"
 AUCUNE = "لا منشورات"
@@ -188,7 +189,14 @@ class Publications:
         self.par_url: dict[str, dict] = {}
         self.par_num: dict[tuple, dict] = {}
         self.par_minute: dict[tuple, list] = {}
-        self.par_media: dict[tuple, dict] = {}      # 1.3.4 : (page, identifiant du média) -> publication
+        self.par_media: dict[tuple, list] = {}      # 1.3.4 : (page, identifiant du média) -> publications
+        self.par_orig: dict[tuple, list] = {}       # 1.3.5 : (page, adresse d'origine d'un partage) -> publications
+
+    PROCHE = timedelta(days=2)                      # 1.3.5 : écart de dates admis pour l'identifiant du média et l'origine
+
+    @classmethod
+    def proche(cls, p: dict, date_post: datetime | None) -> bool:
+        return bool(p["date_post"] and date_post and abs(p["date_post"] - date_post) <= cls.PROCHE)
 
     @classmethod
     def compatible(cls, p: dict, num: str | None, fmt: str | None, url: str | None = None,
@@ -204,11 +212,15 @@ class Publications:
         return True
 
     def trouver(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None,
-                capture: str | None = None, lu: datetime | None = None, media: str | None = None) -> dict | None:
+                capture: str | None = None, lu: datetime | None = None, media: str | None = None,
+                orig: str | None = None) -> dict | None:
         if url and url in self.par_url:
             return self.par_url[url]
-        if media and (page, media) in self.par_media:
-            return self.par_media[(page, media)]
+        for cle, table in ((media, self.par_media), (orig, self.par_orig)):
+            if cle:
+                cands = [p for p in table.get((page, cle), []) if self.proche(p, date_post)]
+                if len(cands) == 1:
+                    return cands[0]
         num = ident_num(url)
         if num and (page, num) in self.par_num:
             return self.par_num[(page, num)]
@@ -219,8 +231,9 @@ class Publications:
         return None
 
     def ajouter(self, page: int, url: str | None, date_post: datetime | None, precision: str | None, fmt: str | None = None,
-                capture: str | None = None, lu: datetime | None = None, media: str | None = None) -> dict:
-        p = self.trouver(page, url, date_post, precision, fmt, capture, lu, media)
+                capture: str | None = None, lu: datetime | None = None, media: str | None = None,
+                orig: str | None = None) -> dict:
+        p = self.trouver(page, url, date_post, precision, fmt, capture, lu, media, orig)
         if p is None:
             p = {"page": page, "urls": set(), "nums": set(), "date_post": None, "precision": None, "lectures": [],
                  "format": None, "langue": None, "disparu": False, "a_verifier": False, "source": set(), "lus": []}
@@ -234,8 +247,11 @@ class Publications:
             if num:
                 p["nums"].add(num)
                 self.par_num[(page, num)] = p
-        if media:
-            self.par_media[(page, media)] = p
+        for cle, table in ((media, self.par_media), (orig, self.par_orig)):
+            if cle:
+                lst = table.setdefault((page, cle), [])
+                if p not in lst:
+                    lst.append(p)
         if fmt and not p["format"]:
             p["format"] = fmt
         if date_post and (p["date_post"] is None or (precision == "minute" and p["precision"] != "minute")):
@@ -258,9 +274,13 @@ def fusionner(P: "Publications", garder: dict, ecarter: dict) -> None:
     garder["source"] |= ecarter["source"]
     for u in ecarter["urls"]:
         P.par_url[u] = garder
-    for k, v in list(P.par_num.items()) + list(P.par_media.items()):
+    for k, v in list(P.par_num.items()):
         if v is ecarter:
-            (P.par_num if k in P.par_num else P.par_media)[k] = garder
+            P.par_num[k] = garder
+    for table in (P.par_media, P.par_orig):
+        for k, lst in table.items():
+            table[k] = [garder if q is ecarter else q for q in lst]
+            table[k] = [q for i, q in enumerate(table[k]) if q not in table[k][:i]]
     P.pubs.remove(ecarter)
 
 
@@ -268,6 +288,17 @@ def media_de(l: dict) -> str | None:
     """Identifiant du média relevé par la capture (photo, vidéo, reel), jamais pour un partage."""
     m = str(l.get("ident_media") or "").strip()
     return m if re.fullmatch(r"\d{6,}", m) and (l.get("format") or "") != "partage" else None
+
+
+def orig_de(l: dict) -> str | None:
+    """1.3.5 : adresse permanente de la publication d'origine d'un partage, relevée par la capture, sans paramètres de suivi."""
+    s = str(l.get("ident_partage") or "").strip()
+    if not s.startswith("http"):
+        return None
+    u = URLP.urlsplit(s)
+    garde = [(k, v) for k, v in URLP.parse_qsl(u.query) if k in ("story_fbid", "id", "fbid", "v")]
+    return f"{u.netloc.lower().replace('m.facebook.com', 'www.facebook.com')}{u.path.rstrip('/')}" + (
+        "?" + URLP.urlencode(garde) if garde else "")
 
 
 def compteurs(l: dict) -> tuple[int, int, int] | None:
@@ -320,7 +351,7 @@ def calculer(dossier: Path, debut: datetime, jours_sites: dict | None = None, re
         page = int(l.get("page") or l.get("dept") or 0)
         p = P.ajouter(page, l.get("post_url"), iso(l.get("date_post")), l.get("precision"),
                       l.get("format") if l.get("role") == "enregistrement" else None,
-                      l.get("capture"), iso(l.get("date_iso")), media_de(l))
+                      l.get("capture"), iso(l.get("date_iso")), media_de(l), orig_de(l))
         p["source"].add("captures")
         p["a_verifier"] |= bool(l.get("a_verifier"))
         role = l.get("role")
